@@ -33,6 +33,11 @@ try:
 except (OSError, ImportError) as err:
     logger.debug("Cannot import pyfrctc. Error details below.")
     logger.debug(err)
+try:
+    from facturx import get_data_dict_copy_for_logs
+except (OSError, ImportError) as err:
+    logger.debug("Cannot import facturx. Error details below.")
+    logger.debug(err)
 
 
 class FrEinvoicingFlow(models.Model):
@@ -384,7 +389,7 @@ class FrEinvoicingFlow(models.Model):
             "state": "generated",
             "file_bin": file_b64,
             "filename": filename,
-            "data_dict": data_dict,
+            "data_dict": get_data_dict_copy_for_logs(data_dict),
         }
         self.sudo().write(vals)
         msg = (
