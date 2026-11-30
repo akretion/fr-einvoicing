@@ -13,11 +13,6 @@ logger = logging.getLogger(__name__)
 
 
 try:
-    from facturx import get_data_dict_copy_for_logs
-except (OSError, ImportError) as err:
-    logger.debug("Cannot import facturx. Error details below.")
-    logger.debug(err)
-try:
     from pyfrctc import get_flow
 except (OSError, ImportError) as err:
     logger.debug("Cannot import pyfrctc. Error details below.")
@@ -116,9 +111,8 @@ class FrEinvoicingFlow(models.Model):
                             invoice_format = xml_has_readable and "ubl_pdf" or "ubl"
                         elif xml_flavor == "factur-x":
                             invoice_format = xml_has_readable and "cii_pdf" or "cii"
-            data_dict_for_log = get_data_dict_copy_for_logs(data_dict)
             flow_vals = {
-                "data_dict": data_dict_for_log,
+                "data_dict": data_dict,
                 "invoice_format": invoice_format,
                 "in_invoice_scenario": scenario,
             }
