@@ -274,7 +274,8 @@ class FrEinvoicingFlow(models.Model):
             if isinstance(vals["data_dict"], dict):
                 # for txt, I used pformat() instead of json.dumps to have
                 # a nice display of accented chararacters
-                vals["data_dict_txt"] = pformat(vals["data_dict"])
+                log_data_dict = get_data_dict_copy_for_logs(vals["data_dict"])
+                vals["data_dict_txt"] = pformat(log_data_dict)
             else:
                 vals["data_dict_txt"] = False
             vals.pop("data_dict")
@@ -389,7 +390,7 @@ class FrEinvoicingFlow(models.Model):
             "state": "generated",
             "file_bin": file_b64,
             "filename": filename,
-            "data_dict": get_data_dict_copy_for_logs(data_dict),
+            "data_dict": data_dict,
         }
         self.sudo().write(vals)
         msg = (
