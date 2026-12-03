@@ -68,16 +68,15 @@ class FrEinvoicingFlow(models.Model):
         [  # flowType
             ("CustomerInvoice", "Customer Invoice/Refund"),
             ("SupplierInvoice", "Supplier Invoice/Refund"),
-            ("StateInvoice", "Customer Invoice To Chorus ???"),
             ("CustomerInvoiceLC", "Life Cycle for Customer Invoice/Refund"),
             ("SupplierInvoiceLC", "Life Cycle for Supplier Invoice/Refund"),
             (
                 "StateCustomerInvoiceLC",
-                "Life Cycle for Customer Invoice/Refund sent to Chorus Pro",
+                "Life Cycle for B2G Customer Invoice/Refund",
             ),
             (
                 "StateSupplierInvoiceLC",
-                "Life Cycle for Supplier Invoice/Refund from Chorus Pro",
+                "Life Cycle for B2G Supplier Invoice/Refund",
             ),
             (
                 "AggregatedCustomerTransactionReport",
@@ -97,6 +96,14 @@ class FrEinvoicingFlow(models.Model):
                 "E-reporting of B2Bi Purchases (flow 10.1)",
             ),
             ("MultiFlowReport", "eReporting with at least 2 flow types"),
+            ("StateCustomerInvoice", "B2G Customer Invoice/Refund"),
+            ("StateSupplierInvoice", "B2G Supplier Invoice/Refund"),
+            # I don't know what the entries below are used for...
+            ("StateTransactionReport", "B2G Transaction Report"),
+            ("StateTransactionReportLC", "Life Cycle for B2G Transaction Report"),
+            ("StatePaymentReport", "B2G Payment Report"),
+            ("StatePaymentReportLC", "Life Cycle for B2G Payment Report"),
+            ("Undefined", "Undefined"),
         ],
         readonly=True,
     )
@@ -709,7 +716,7 @@ class FrEinvoicingFlow(models.Model):
             return
         msg = f"Start to process flow {self.display_name} ID {self.id} type {self.type}"
         log_obj._info_log(result, msg)
-        if self.type == "SupplierInvoice":
+        if self.type in ("SupplierInvoice", "StateSupplierInvoice"):
             move = error = backtrace_str = None
             flow_vals = {}
             try:

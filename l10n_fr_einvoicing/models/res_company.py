@@ -379,10 +379,10 @@ class ResCompany(models.Model):
             #  Error code: PARAMS_ERROR. Error message: json: cannot unmarshal
             #  into Go model.AfnorFlowType within "/where/flowType/3":
             #  invalid flowType : 'StateCustomerInvoiceLC'
-            # "StateSupplierInvoiceLC",
+            "StateSupplierInvoiceLC",
         ]
         if self.fr_ctc_get_in_invoice:
-            types_to_get.append("SupplierInvoice")
+            types_to_get += ["SupplierInvoice", "StateSupplierInvoice"]
         logger.debug(f"types_to_get for search flows: {types_to_get}")
         res_search = search_flows_parsed(session, updated_after, ["in"], types_to_get)
         msg = f"Got {len(res_search)} flows updated after {updated_after} UTC"
