@@ -48,18 +48,21 @@ class ResCompany(models.Model):
             errors += tax._en16931_check_sale_tax()
         dpo = self.env["decimal.precision"]
         price_prec = dpo.precision_get("Product Price")
-        # Source : AFNOR XP Z12-012 PDF, section 4.4.1 Types de données
-        # "Il n'y a pas de règle de nombre de décimales, mais l'usage et surtout la
-        # révision de la norme EN16931 limitent les prix unitaires à 4 décimales"
-        if price_prec > 4:
+        # Source : BR-FR-DEC-03
+        # "The amount in an invoice is expressed as a number with 19 digits and cannot
+        # have more than 6 decimal places."
+        if price_prec > 6:
             errors.append(
                 self.env._(
                     "Price decimal precision is %s. For EN16931, "
-                    "the maximum value is 4.",
+                    "the maximum value is 6.",
                     price_prec,
                 )
             )
         qty_prec = dpo.precision_get("Product Unit of Measure")
+        # Source : BR-FR-DEC-02
+        # "The quantity invoiced in an invoice is expressed as a number with 19 digits
+        # and cannot have more than 4 decimal places."
         if qty_prec > 4:
             errors.append(
                 self.env._(
