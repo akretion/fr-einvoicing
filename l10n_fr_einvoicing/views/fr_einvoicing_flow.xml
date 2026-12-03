@@ -163,6 +163,10 @@
                                 attrs="{'invisible': [('ap_error_details', '=', False)]}"
                             />
                             <field
+                                name="event_infos"
+                                attrs="{'invisible': [('event_infos', '=', False)]}"
+                            />
+                            <field
                                 name="cancel_comment"
                                 attrs="{'invisible': [('state', '!=', 'cancel')]}"
                             />
@@ -174,13 +178,6 @@
                         attrs="{'invisible': ['|', ('move_ids', '=', []), ('move_id', '!=', False)]}"
                     >
                         <field name="move_ids" nolabel="1" colspan="2" />
-                    </group>
-                    <group
-                        name="events"
-                        string="Events"
-                        attrs="{'invisible': ['|', ('event_ids', '=', []), ('event_id', '!=', False)]}"
-                    >
-                        <field name="event_ids" nolabel="1" colspan="2" />
                     </group>
                     <group
                         name="odoo_error_details"

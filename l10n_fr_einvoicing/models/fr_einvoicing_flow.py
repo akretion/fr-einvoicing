@@ -9,13 +9,12 @@ import traceback
 from pprint import pformat
 
 from markupsafe import Markup
-from stdnum.fr.siren import is_valid as siren_is_valid
-from stdnum.fr.siren import to_tva as siren_to_vat
-from stdnum.fr.siret import is_valid as siret_is_valid
-
 from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools.misc import format_date
+from stdnum.fr.siren import is_valid as siren_is_valid
+from stdnum.fr.siren import to_tva as siren_to_vat
+from stdnum.fr.siret import is_valid as siret_is_valid
 
 from .res_partner import SUPERPDP_SANDBOX_SIREN
 
@@ -194,6 +193,7 @@ class FrEinvoicingFlow(models.Model):
     event_id = fields.Many2one(
         "fr.einvoicing.event", compute="_compute_move_event", store=True
     )
+    event_infos = fields.Html(related="event_id.infos")
     partner_id = fields.Many2one(
         "res.partner", compute="_compute_move_event", store=True
     )
