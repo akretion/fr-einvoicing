@@ -31,18 +31,26 @@ class AccountDashboardBannerCell(models.Model):
             action = self.env["ir.actions.actions"]._for_xml_id(
                 "l10n_fr_einvoicing.fr_einvoicing_flow_action"
             )
-            domain = [("company_id", "=", company.id)]
             if cell_type == "fr_einvoicing_flows_error":
-                domain.append(("state", "=", "error"))
+                states = ["error"]
                 tooltip = self.env._("Number of eInvoicing flows in 'Error' state.")
             elif cell_type == "fr_einvoicing_flows_in_progress":
-                domain.append(("state", "not in", ("cancel", "error", "done")))
+                states = ["created", "generated", "downloaded", "sent", "ap_unknown"]
                 tooltip = self.env._(
                     "Number of eInvoicing flows in state other than 'Cancelled', "
                     "'Error' or 'Done'."
                 )
-            action["domain"] = domain
-            count = self.env["fr.einvoicing.flow"].search_count(domain)
+            domain_company = [("company_id", "=", company.id)]
+            action.update(
+                {
+                    # We pass the states as filters instead of domain for ergonomy
+                    "context": {f"search_default_state_{state}": 1 for state in states},
+                    "domain": domain_company,
+                }
+            )
+            count = self.env["fr.einvoicing.flow"].search_count(
+                domain_company + [("state", "in", states)]
+            )
             if cell_type == "fr_einvoicing_flows_error" and count > 0 and self.warn:
                 warn = True
             res = {

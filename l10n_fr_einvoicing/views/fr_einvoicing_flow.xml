@@ -144,6 +144,7 @@
                                 name="ap_error_details"
                                 invisible="not ap_error_details"
                             />
+                            <field name="event_infos" invisible="not event_infos" />
                             <field
                                 name="cancel_comment"
                                 invisible="state != 'cancel'"
@@ -156,13 +157,6 @@
                         invisible="not move_ids or move_id"
                     >
                         <field name="move_ids" nolabel="1" colspan="2" />
-                    </group>
-                    <group
-                        name="events"
-                        string="Events"
-                        invisible="not event_ids or event_id"
-                    >
-                        <field name="event_ids" nolabel="1" colspan="2" />
                     </group>
                     <group
                         name="odoo_error_details"

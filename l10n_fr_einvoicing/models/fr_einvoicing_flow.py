@@ -201,6 +201,7 @@ class FrEinvoicingFlow(models.Model):
     event_id = fields.Many2one(
         "fr.einvoicing.event", compute="_compute_move_event", store=True
     )
+    event_infos = fields.Html(related="event_id.infos")
     partner_id = fields.Many2one(
         "res.partner", compute="_compute_move_event", store=True
     )
