@@ -379,7 +379,8 @@ class ResCompany(models.Model):
             #  Error code: PARAMS_ERROR. Error message: json: cannot unmarshal
             #  into Go model.AfnorFlowType within "/where/flowType/3":
             #  invalid flowType : 'StateCustomerInvoiceLC'
-            "StateSupplierInvoiceLC",
+            # It seems that StateSupplierInvoiceLC is the LC of PPF for B2B invoices
+            # "StateSupplierInvoiceLC",
         ]
         if self.fr_ctc_get_in_invoice:
             types_to_get += ["SupplierInvoice", "StateSupplierInvoice"]
