@@ -203,6 +203,13 @@
                             options="{'mode': 'python'}"
                         />
                     </group>
+                    <group
+                        name="events"
+                        string="Events"
+                        groups="base.group_no_one"
+                    >
+                        <field name="event_ids" nolabel="1" colspan="2" />
+                    </group>
                 </sheet>
                 <chatter />
             </form>
