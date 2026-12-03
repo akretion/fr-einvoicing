@@ -72,11 +72,11 @@ class FrEinvoicingFlow(models.Model):
             ("SupplierInvoiceLC", "Life Cycle for Supplier Invoice/Refund"),
             (
                 "StateCustomerInvoiceLC",
-                "Life Cycle for B2G Customer Invoice/Refund",
+                "Life Cycle for Customer Invoice/Refund to PPF",
             ),
             (
                 "StateSupplierInvoiceLC",
-                "Life Cycle for B2G Supplier Invoice/Refund",
+                "Life Cycle for Supplier Invoice/Refund to PPF",
             ),
             (
                 "AggregatedCustomerTransactionReport",
@@ -96,13 +96,13 @@ class FrEinvoicingFlow(models.Model):
                 "E-reporting of B2Bi Purchases (flow 10.1)",
             ),
             ("MultiFlowReport", "eReporting with at least 2 flow types"),
-            ("StateCustomerInvoice", "B2G Customer Invoice/Refund"),
-            ("StateSupplierInvoice", "B2G Supplier Invoice/Refund"),
+            ("StateCustomerInvoice", "Customer Invoice/Refund to PPF"),
+            ("StateSupplierInvoice", "Supplier Invoice/Refund to PPF"),
             # I don't know what the entries below are used for...
-            ("StateTransactionReport", "B2G Transaction Report"),
-            ("StateTransactionReportLC", "Life Cycle for B2G Transaction Report"),
-            ("StatePaymentReport", "B2G Payment Report"),
-            ("StatePaymentReportLC", "Life Cycle for B2G Payment Report"),
+            ("StateTransactionReport", "Transaction Report to PPF"),
+            ("StateTransactionReportLC", "Life Cycle Transaction Report to PPF"),
+            ("StatePaymentReport", "Payment Report to PPF"),
+            ("StatePaymentReportLC", "Life Cycle for Payment Report to PPF"),
             ("Undefined", "Undefined"),
         ],
         readonly=True,
