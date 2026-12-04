@@ -4,7 +4,7 @@
 
 {
     "name": "Invoice EN16931",
-    "version": "18.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Accounting",
     "license": "AGPL-3",
     "summary": "Base module to generate electronic invoices",
@@ -12,16 +12,12 @@
     "maintainers": ["alexis-via"],
     "website": "https://github.com/akretion/fr-einvoicing",
     "depends": [
-        "account_tax_unece",
-        "uom_unece",
-        "account_payment_unece",
-        "base_vat",
+        "account_edi_ubl_cii",
         "intrastat_base",
     ],
-    "excludes": ["account_einvoice_generate"],
     "external_dependencies": {"python": ["factur-x>=7.9", "packaging"]},
     "data": [
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "wizards/account_invoice_en16931_generate_view.xml",
         "views/account_move.xml",
         "views/res_partner.xml",

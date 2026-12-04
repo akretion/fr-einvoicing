@@ -87,14 +87,21 @@ class AccountMoveLine(models.Model):
                         count=len(vat_tax),
                     )
                 )
-            assert vat_tax.unece_categ_code
-            vat_dict = {"categ_code": vat_tax.unece_categ_code}
-            if vat_tax.unece_categ_code != "O":
+            assert vat_tax.ubl_cii_tax_category_code
+            vat_dict = {"categ_code": vat_tax.ubl_cii_tax_category_code}
+            if vat_tax.ubl_cii_tax_category_code != "O":
                 vat_dict["vat_rate"] = vat_tax.amount
-            if vat_tax.unece_categ_code in ("E", "G", "K", "O", "AE"):
-                assert vat_tax.unece_vatex_code
-                vat_dict["vatex_code"] = vat_tax.unece_vatex_code
-                vat_dict["vatex_label"] = vat_tax.unece_vatex_id.name
+            if vat_tax.ubl_cii_requires_exemption_reason:
+                if vat_tax.ubl_cii_tax_exemption_reason_code:
+                    vat_dict["vatex_code"] = vat_tax.ubl_cii_tax_exemption_reason_code
+                    vat_dict["vatex_label"] = dict(
+                        vat_tax._fields[
+                            "ubl_cii_tax_exemption_reason_code"
+                        ]._description_selection(self.env)
+                    ).get(vat_tax.ubl_cii_tax_exemption_reason_code)
+                elif vat_tax.ubl_cii_tax_exemption_reason:
+                    vat_dict["vatex_label"] = vat_tax.ubl_cii_tax_exemption_reason
+                    vat_dict["vatex_code"] = False
 
         base_line = self.move_id._prepare_product_base_line_for_taxes_computation(self)
         self.env["account.tax"]._add_tax_details_in_base_lines(

@@ -13,7 +13,7 @@
                 <group
                     name="fr_einvoicing"
                     string="eInvoicing for France"
-                    invisible="parent_id or not is_france_country"
+                    invisible="parent_id or not l10n_fr_is_french"
                 >
                     <field
                         name="fr_directory_entity_type"
@@ -81,7 +81,7 @@
                 <group
                     name="fr_einvoicing_child"
                     string="eInvoicing for France"
-                    invisible="not parent_id or not is_france_country"
+                    invisible="not parent_id or not l10n_fr_is_french"
                 >
                     <field
                         name="default_fr_directory_line_id"
@@ -105,7 +105,7 @@
                 />
                 <field name="fr_directory_line_show" invisible="1" />
             </xpath>
-            <div name="warning_company" position="after">
+            <div name="warning_tax" position="after">
                 <div
                     name="fr_directory_closed"
                     invisible="not fr_directory_show_warning_closed"

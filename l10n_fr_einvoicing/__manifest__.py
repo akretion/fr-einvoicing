@@ -4,7 +4,7 @@
 
 {
     "name": "France eInvoicing",
-    "version": "18.0.1.3.0",
+    "version": "20.0.1.0.0",
     "category": "Accounting",
     "license": "AGPL-3",
     "summary": "Community implementation of the e-invoicing reform for France",
@@ -17,8 +17,7 @@
     "excludes": ["l10n_fr_pdp"],
     "external_dependencies": {"python": ["packaging", "pyfrctc>=0.25"]},
     "data": [
-        "security/ir.model.access.csv",
-        "security/ir_rule.xml",
+        "security/ir.access.csv",
         "data/ir_cron.xml",
         "data/mail_activity_type.xml",
         "data/ir_actions_server.xml",

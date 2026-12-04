@@ -2,7 +2,6 @@
 # @author: Alexis de Lattre <alexis.delattre@akretion.com>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-import base64
 import logging
 
 from markupsafe import Markup
@@ -33,7 +32,7 @@ class FrEinvoicingFlow(models.Model):
             }
             inv_import_obj = self.env["account.invoice.import"]
             data_dict = inv_import_obj.parse_invoice(
-                base64.b64decode(self.file_bin), self.filename, import_config
+                self.file_bin.content, self.filename, import_config
             )
             xml_has_readable = False
             for attach_dict in data_dict.get("BG-24") or []:

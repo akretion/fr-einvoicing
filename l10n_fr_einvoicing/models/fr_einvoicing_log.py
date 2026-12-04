@@ -53,19 +53,9 @@ class FrEinvoicingLog(models.Model):
     def _gc_old_logs(self):
         """Method automatically called by the autovacuum internal data cron"""
         config_key = "fr_einvoicing.log_days"
-        days_str = (
-            self.env["ir.config_parameter"]
-            .sudo()
-            .get_param(config_key, default=str(DEFAULT_LOG_VACUUM_DAYS))
+        days = self.env["ir.config_parameter"].get_int(
+            config_key, default=DEFAULT_LOG_VACUUM_DAYS
         )
-        try:
-            days = int(days_str)
-        except Exception:
-            days = DEFAULT_LOG_VACUUM_DAYS
-            logger.warning(
-                f"Failed to convert ir.config_parameter {config_key} ({days_str}) "
-                f"to integer. Using default value {days} days"
-            )
         limit_date = fields.Datetime.now() - timedelta(days)
         logger.info(f"Autovacuum of FR eInvoicing logs older than {days} days")
         self.search([("create_date", "<", limit_date)]).unlink()

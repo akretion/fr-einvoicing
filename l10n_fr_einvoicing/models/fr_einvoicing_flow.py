@@ -2,7 +2,6 @@
 # @author: Alexis de Lattre <alexis.delattre@akretion.com>
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
-import base64
 import logging
 import time
 import traceback
@@ -15,6 +14,7 @@ from stdnum.fr.siret import is_valid as siret_is_valid
 
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools.binary import BinaryBytes
 from odoo.tools.misc import format_date
 
 from .res_partner import SUPERPDP_SANDBOX_SIREN
@@ -68,16 +68,15 @@ class FrEinvoicingFlow(models.Model):
         [  # flowType
             ("CustomerInvoice", "Customer Invoice/Refund"),
             ("SupplierInvoice", "Supplier Invoice/Refund"),
-            ("StateInvoice", "Customer Invoice To Chorus ???"),
             ("CustomerInvoiceLC", "Life Cycle for Customer Invoice/Refund"),
             ("SupplierInvoiceLC", "Life Cycle for Supplier Invoice/Refund"),
             (
                 "StateCustomerInvoiceLC",
-                "Life Cycle for Customer Invoice/Refund sent to Chorus Pro",
+                "Life Cycle for Customer Invoice/Refund to PPF",
             ),
             (
                 "StateSupplierInvoiceLC",
-                "Life Cycle for Supplier Invoice/Refund from Chorus Pro",
+                "Life Cycle for Supplier Invoice/Refund to PPF",
             ),
             (
                 "AggregatedCustomerTransactionReport",
@@ -97,6 +96,13 @@ class FrEinvoicingFlow(models.Model):
                 "E-reporting of B2Bi Purchases (flow 10.1)",
             ),
             ("MultiFlowReport", "eReporting with at least 2 flow types"),
+            ("StateCustomerInvoice", "Customer Invoice/Refund to PPF"),
+            ("StateSupplierInvoice", "Supplier Invoice/Refund to PPF"),
+            ("StateTransactionReport", "Transaction Report to PPF"),
+            ("StateTransactionReportLC", "Life Cycle Transaction Report to PPF"),
+            ("StatePaymentReport", "Payment Report to PPF"),
+            ("StatePaymentReportLC", "Life Cycle for Payment Report to PPF"),
+            ("Undefined", "Undefined"),
         ],
         readonly=True,
     )
@@ -212,13 +218,10 @@ class FrEinvoicingFlow(models.Model):
     # initial M2M
     # O2M
 
-    _sql_constraints = [
-        (
-            "identifier_company_uniq",
-            "unique(company_id, identifier)",
-            "This flow identifier already exists in this company.",
-        )
-    ]
+    _identifier_company_uniq = models.UniqueIndex(
+        "(company_id, identifier)",
+        "This flow identifier already exists in this company.",
+    )
 
     @api.model
     def _fr_directory_line_peppol_status_selection(self):
@@ -333,13 +336,14 @@ class FrEinvoicingFlow(models.Model):
         if self.event_ids:
             assert len(self.event_ids) == 1
             event = self.event_ids
-            saxon_server_url = move_obj._get_specific_saxon_server_url()
+            saxon_server_config = move_obj._get_saxon_server_config()
             try:
                 data_dict = event._prepare_xml_data()
-                xml_bytes = generate_cdar(
-                    data_dict, check_schematron=True, saxon_server_url=saxon_server_url
+                file_bin = generate_cdar(
+                    data_dict,
+                    check_schematron=True,
+                    saxon_server_url=saxon_server_config["saxon_server_url"],
                 )
-                file_b64 = base64.encodebytes(xml_bytes)
             except Exception as err:
                 msg = (
                     f"Error in the generation of CDAR file for "
@@ -363,8 +367,8 @@ class FrEinvoicingFlow(models.Model):
             if self.syntax in ("Factur-X", "UBL", "CII"):
                 filename = move._prepare_en16931_filename(self.invoice_format)
                 try:
-                    file_b64, data_dict = move._get_en16931_invoice_bin(
-                        self.invoice_format, b64=True
+                    file_bin, data_dict = move._get_en16931_invoice_bin(
+                        self.invoice_format
                     )
                 except Exception as err:
                     msg = (
@@ -388,7 +392,7 @@ class FrEinvoicingFlow(models.Model):
             )
         vals = {
             "state": "generated",
-            "file_bin": file_b64,
+            "file_bin": BinaryBytes(file_bin, filename=filename),
             "filename": filename,
             "data_dict": data_dict,
         }
@@ -534,7 +538,7 @@ class FrEinvoicingFlow(models.Model):
             )
             log_obj._warning_log(result, msg)
             return
-        file_bin = base64.decodebytes(self.file_bin)
+        file_bin = self.file_bin.content
         try:
             res = send_flow_parsed(
                 session, file_bin, self.filename, self.syntax, self.processing_rule
@@ -635,14 +639,13 @@ class FrEinvoicingFlow(models.Model):
             )
             log_obj._error_log(result, msg)
             return
-        file_b64 = base64.encodebytes(file_bin)
         if self.syntax == "Factur-X":
             filename = f"{self.identifier}.pdf"
         else:
             filename = f"{self.identifier}.xml"
         self.sudo().write(
             {
-                "file_bin": file_b64,
+                "file_bin": BinaryBytes(file_bin, filename=filename),
                 "filename": filename,
                 "state": "downloaded",
             }
@@ -783,7 +786,7 @@ class FrEinvoicingFlow(models.Model):
             # its LC
             event_dict = None
             try:
-                xml_bytes = base64.decodebytes(self.file_bin)
+                xml_bytes = self.file_bin.content
                 data_dict = parse_cdar_raw(xml_bytes)
                 event_dict = parse_cdar_from_raw(data_dict)
                 logger.debug(
@@ -901,7 +904,7 @@ class FrEinvoicingFlow(models.Model):
                     log_obj._warning_log(result, msg)
                 else:
                     partner = self.env["res.partner"].search(
-                        base_domain + [("siren", "=", siren)], limit=1
+                        base_domain + [("l10n_fr_siren", "=", siren)], limit=1
                     )
                     if partner:
                         msg = (
@@ -948,7 +951,7 @@ class FrEinvoicingFlow(models.Model):
                 attach = self.env["ir.attachment"].create(
                     {
                         "name": event_attach.name,
-                        "raw": event_attach.raw,
+                        "raw": BinaryBytes(event_attach.raw.content),
                         "res_model": "account.move",
                         "res_id": move.id,
                         "company_id": self.company_id.id,

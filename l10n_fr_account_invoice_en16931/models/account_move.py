@@ -3,7 +3,6 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 
-import base64
 from io import BytesIO
 
 from odoo import api, fields, models
@@ -243,7 +242,7 @@ class AccountMove(models.Model):
                         tax_line["BT-121"] = None
         return bg23, bt110, bt111
 
-    def _get_en16931_invoice_bin(self, invoice_format, b64=False):
+    def _get_en16931_invoice_bin(self, invoice_format):
         self.ensure_one()
         if invoice_format == "facturx_old_chorus":
             pdf_invoice_bin = self._get_pdf_invoice_bin()
@@ -255,7 +254,5 @@ class AccountMove(models.Model):
                 )
                 pdf_bytesio.seek(0)
                 invoice_bin = pdf_bytesio.read()
-            if b64:
-                invoice_bin = base64.encodebytes(invoice_bin)
             return invoice_bin, data_dict
-        return super()._get_en16931_invoice_bin(invoice_format, b64=b64)
+        return super()._get_en16931_invoice_bin(invoice_format)

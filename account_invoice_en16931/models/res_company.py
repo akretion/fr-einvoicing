@@ -2,7 +2,7 @@
 # @author: Alexis de Lattre <alexis.delattre@akretion.com>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 
@@ -19,15 +19,22 @@ class ResCompany(models.Model):
         default="facturx",
         string="Default PDF Invoice Generation",
     )
+    # TODO v20: new native field 'vat_disabled'... maybe we should use it?
     no_vat_taxes = fields.Boolean(
         compute="_compute_no_vat_taxes", string="Company has no VAT Taxes"
     )
-    no_vat_taxes_vatex_id = fields.Many2one(
-        "unece.code.list",
+    no_vat_taxes_vatex_code = fields.Selection(
+        "_no_vat_taxes_vatex_code_selection",
         string="Company VAT Exemption Reason",
-        domain=[("type", "=", "tax_vatex")],
-        ondelete="restrict",
     )
+
+    @api.model
+    def _no_vat_taxes_vatex_code_selection(self):
+        return (
+            self.env["account.tax"]
+            ._fields["ubl_cii_tax_exemption_reason_code"]
+            ._description_selection(self.env)
+        )
 
     def _compute_no_vat_taxes(self):
         rg_res = self.env["account.tax"]._read_group(

@@ -2,6 +2,7 @@
 # @author: Alexis de Lattre <alexis.delattre@akretion.com>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+import configparser
 import logging
 import os
 from datetime import datetime, timedelta
@@ -138,13 +139,23 @@ class ResCompany(models.Model):
                 company.fr_ctc_client_id = False
                 company.fr_ctc_client_secret = False
 
+    def _fr_ctc_key_from_config_file(self, key):
+        config_file = tools.config.get("config")
+        if not config_file:
+            raise UserError(self.env._("Missing Odoo server config file."))
+        parser = configparser.ConfigParser()
+        parser.read(config_file)
+        if parser.has_option("fr_ctc", key):
+            return parser.get("fr_ctc", key)
+        return None
+
     @api.model
     def default_get(self, fields_list):
         res = super().default_get(fields_list)
         platform = res.get("fr_ctc_accredited_platform")
         if platform:
-            client_id_key = f"fr_ctc_{platform}_client_id"
-            client_id = tools.config.get(client_id_key)
+            client_id_key = f"{platform}_client_id"
+            client_id = self._fr_ctc_key_from_config_file(client_id_key)
             if client_id:
                 res["fr_ctc_auth_method"] = "authorization_code"
         return res
@@ -189,12 +200,13 @@ class ResCompany(models.Model):
                 )
         elif self.fr_ctc_auth_method == "authorization_code":
             client_secret = False
-            client_id_key = f"fr_ctc_{platform}_client_id"
-            client_id = tools.config.get(client_id_key)
+            client_id_key = f"{platform}_client_id"
+            client_id = self._fr_ctc_key_from_config_file(client_id_key)
             if not client_id:
                 raise UserError(
                     self.env._(
-                        "Missing key '%s' in the Odoo server configuration file.",
+                        "Missing key '%s' in the Odoo server configuration file "
+                        "in the [fr_ctc] section.",
                         client_id_key,
                     )
                 )
@@ -373,13 +385,6 @@ class ResCompany(models.Model):
         types_to_get = [
             "CustomerInvoiceLC",
             "SupplierInvoiceLC",
-            # "StateCustomerInvoiceLC",  gives error :
-            #  RuntimeError: POST request on
-            #  https://api.superpdp.tech/afnor-flow/v1/flows/search failed (400).
-            #  Error code: PARAMS_ERROR. Error message: json: cannot unmarshal
-            #  into Go model.AfnorFlowType within "/where/flowType/3":
-            #  invalid flowType : 'StateCustomerInvoiceLC'
-            # "StateSupplierInvoiceLC",
         ]
         if self.fr_ctc_get_in_invoice:
             types_to_get.append("SupplierInvoice")
@@ -543,7 +548,7 @@ class ResCompany(models.Model):
         return action
 
     def _fr_ctc_redirect_uri(self):
-        base_url = self.env["ir.config_parameter"].get_param("web.base.url")
+        base_url = self.env["ir.config_parameter"].get_str("web.base.url")
         if base_url.startswith("http://"):
             os.environ["OAUTHLIB_INSECURE_TRANSPORT"] = "1"
         return urljoin(base_url, CALLBACK_PATH)
@@ -559,7 +564,7 @@ class ResCompany(models.Model):
             optional_uri_params = {"superpdp_company_number": siren}
             if running_env in ("test", "dev") or self.env[
                 "ir.config_parameter"
-            ].sudo().get_param("database.is_neutralized"):
+            ].get_bool("database.is_neutralized"):
                 optional_uri_params["superpdp_company_number_scheme"] = "sandbox"
             else:
                 optional_uri_params["superpdp_company_number_scheme"] = "fr_siren"
@@ -616,7 +621,7 @@ class ResCompany(models.Model):
         # so you MUST customize the 2 arguments
         logger.info("Start to create a SUPER PDP sandbox")
         running_env = tools.config.get("running_env", False)
-        if not running_env and not self.env["ir.config_parameter"].sudo().get_param(
+        if not running_env and not self.env["ir.config_parameter"].get_bool(
             "database.is_neutralized"
         ):
             logger.warning(
@@ -647,8 +652,7 @@ class ResCompany(models.Model):
             """
             UPDATE res_partner
             SET vat='FR18000000002',
-            siren='000000002',
-            siret='000000002*****',
+            additional_identifiers='{"FR_SIREN": "000000002", "FR_SIRET": "00000000200012"}'::jsonb,
             fr_directory_entity_type='private',
             fr_directory_name='Burger Queen',
             fr_directory_siren='000000002',
@@ -656,9 +660,6 @@ class ResCompany(models.Model):
             WHERE id=%s
             """,
             (last_sync_date, burger_queen_partner.id),
-        )
-        self.env.cr.execute(
-            "UPDATE res_company SET siren='000000002' WHERE id=%s", (burger_queen.id,)
         )
         self.env["fr.directory.line"].create(
             {
@@ -687,8 +688,7 @@ class ResCompany(models.Model):
             """
             UPDATE res_partner
             SET vat='FR15000000001',
-            siren='000000001',
-            siret='000000001*****',
+            additional_identifiers='{"FR_SIREN": "000000001", "FR_SIRET": "00000000100011"}'::jsonb,
             fr_directory_entity_type='private',
             fr_directory_name='Tricatel',
             fr_directory_siren='000000001',
@@ -696,9 +696,6 @@ class ResCompany(models.Model):
             WHERE id=%s
             """,
             (last_sync_date, tricatel_partner.id),
-        )
-        self.env.cr.execute(
-            "UPDATE res_company SET siren='000000001' WHERE id=%s", (tricatel.id,)
         )
         self.env["fr.directory.line"].create(
             {
@@ -717,7 +714,7 @@ class ResCompany(models.Model):
         companies = self.env["res.company"].search(
             [
                 ("partner_id.country_id", "=", self.env.ref("base.fr").id),
-                ("siren", "in", ("000000001", "000000002")),
+                ("l10n_fr_siren", "in", ("000000001", "000000002")),
             ]
         )
         if len(companies) != 2:
@@ -728,16 +725,18 @@ class ResCompany(models.Model):
         tax_domain = [
             ("type_tax_use", "=", "sale"),
             ("unece_type_code", "=", "VAT"),
-            ("unece_categ_code", "=", "E"),
-            ("unece_vatex_id", "=", False),
+            ("ubl_cii_tax_category_code", "=", "E"),
+            ("ubl_cii_tax_exemption_reason_code", "=", False),
+            ("ubl_cii_tax_exemption_reason", "=", False),
             ("active", "=", True),
         ]
-        sample_vatex_id = self.env.ref("account_tax_unece.tax_vatex_fr_cgi261c_3").id
         exempt_vat_taxes = (
             self.env["account.tax"]
             .sudo()
             .search([("company_id", "in", companies.ids)] + tax_domain)
         )
         if exempt_vat_taxes:
-            exempt_vat_taxes.write({"unece_vatex_id": sample_vatex_id})
+            exempt_vat_taxes.write(
+                {"ubl_cii_tax_exemption_reason_code": "VATEX-FR-CGI261C-1"}
+            )
             logger.info("VATEX set on taxes IDs %s", exempt_vat_taxes.ids)

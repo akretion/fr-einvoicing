@@ -12,8 +12,8 @@ class ResConfigSettings(models.TransientModel):
         related="company_id.en16931_default_pdf_invoice", readonly=False
     )
     no_vat_taxes = fields.Boolean(related="company_id.no_vat_taxes")
-    no_vat_taxes_vatex_id = fields.Many2one(
-        related="company_id.no_vat_taxes_vatex_id", readonly=False
+    no_vat_taxes_vatex_code = fields.Selection(
+        related="company_id.no_vat_taxes_vatex_code", readonly=False
     )
     saxon_server_url = fields.Char(
         string="Specific Saxon Server URL", config_parameter="en16931.saxon_server_url"

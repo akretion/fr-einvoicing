@@ -2,13 +2,13 @@
 # @author: Alexis de Lattre <alexis.delattre@akretion.com>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-import base64
 import tarfile
 import zipfile
 from io import BytesIO
 
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools.binary import BinaryBytes
 
 
 class AccountInvoiceEn16931Generate(models.TransientModel):
@@ -89,7 +89,7 @@ class AccountInvoiceEn16931Generate(models.TransientModel):
             )
         if len(self.move_ids) == 1:
             move = self.move_ids
-            file_b64 = move._get_en16931_invoice_bin(self.invoice_format, b64=True)[0]
+            file_bin = move._get_en16931_invoice_bin(self.invoice_format)[0]
             filename = move._prepare_en16931_filename(self.invoice_format)
         else:
             if not self.archive_format:
@@ -103,7 +103,7 @@ class AccountInvoiceEn16931Generate(models.TransientModel):
                         )
                         inv_bin = move._get_en16931_invoice_bin(self.invoice_format)[0]
                         zip_file.writestr(inv_filename, inv_bin)
-                archive_bin = zip_buffer.getvalue()
+                file_bin = zip_buffer.getvalue()
             else:
                 tar_buffer = BytesIO()
                 compression = self.archive_format[4:]
@@ -118,21 +118,18 @@ class AccountInvoiceEn16931Generate(models.TransientModel):
                         tar_info = tarfile.TarInfo(name=inv_filename)
                         tar_info.size = len(inv_bin)
                         tar_file.addfile(tar_info, fileobj=BytesIO(inv_bin))
-                archive_bin = tar_buffer.getvalue()
-            file_b64 = base64.encodebytes(archive_bin)
+                file_bin = tar_buffer.getvalue()
             filename = f"customer_invoices.{self.archive_format}"
         self.write(
             {
                 "filename": filename,
-                "file_data": file_b64,
+                "file_data": BinaryBytes(file_bin, filename=filename),
             }
         )
         action = {
             "name": self.env._("Invoice(s)"),
             "type": "ir.actions.act_url",
-            "url": f"web/content/?model={self._name}&id={self.id}&"
-            f"filename_field=filename&field=file_data&download=true&"
-            f"filename={filename}",
+            "url": f"web/content/{self._name}/{self.id}/file_data/{filename}",
             "target": "new",
         }
         return action

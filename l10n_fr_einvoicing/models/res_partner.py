@@ -137,10 +137,9 @@ class ResPartner(models.Model):
 
     @api.depends(
         "fr_directory_siren",
-        "siren",
+        "additional_identifiers",
         "fr_directory_siret",
         "fr_directory_entity_type",
-        "siret",
     )
     def _compute_fr_directory_entity_changed_warning(self):
         for partner in self:
@@ -169,7 +168,9 @@ class ResPartner(models.Model):
                 )
             partner.fr_directory_entity_changed_warning = warn_msg
 
-    @api.depends("vat", "siren", "is_company", "parent_id", "is_france_country")
+    @api.depends(
+        "vat", "additional_identifiers", "is_company", "parent_id", "l10n_fr_is_french"
+    )
     def _compute_fr_directory_show_warning_missing_siren(self):
         for partner in self:
             show_warning = False
@@ -177,8 +178,8 @@ class ResPartner(models.Model):
                 partner.is_company
                 and not partner.parent_id
                 and (not partner.vat or partner.vat == "/")
-                and not partner.siren
-                and partner.is_france_country
+                and not partner._get_siren()
+                and partner.l10n_fr_is_french
             ):
                 show_warning = True
             partner.fr_directory_show_warning_missing_siren = show_warning
@@ -312,7 +313,7 @@ class ResPartner(models.Model):
             ("country_id.code", "in", fr_country_codes),
             "|",
             ("vat", "not in", ("/", False)),
-            ("siren", "!=", False),
+            ("l10n_fr_siren", "!=", False),
         ]
         self._fr_directory_cron_sync_partners(
             fr_domain, "from France with SIREN or VAT number", session, result
@@ -373,21 +374,10 @@ class ResPartner(models.Model):
         res = []
         for day_config in days_config:
             key = day_config["key"]
-            days_str = (
-                self.env["ir.config_parameter"]
-                .sudo()
-                .get_param(key, default=str(day_config["default"]))
+            days = self.env["ir.config_parameter"].get_int(
+                key, default=day_config["default"]
             )
-            try:
-                days = int(days_str)
-                msg = f"{key} = {days} days"
-            except Exception:
-                days = day_config["default"]
-                msg = (
-                    f"Failed to convert ir.config_parameter {key} ({days_str}) "
-                    f"to integer. Using default value {days} days"
-                )
-                log_obj._warning_log(result, msg)
+            msg = f"{key} = {days} days"
             if days < 0:
                 days = day_config["default"]
                 msg = (
@@ -686,12 +676,13 @@ class ResPartner(models.Model):
         and remove spaces (if not done right during upgrades)
         """
         self.ensure_one()
-        ini_siren = self.siren
+        raise UserError(self.env._("Not ported to Odoo 20 yet"))
+        ini_siren = self._get_siren()
         siren = ini_siren and "".join(x for x in ini_siren if not x.isspace()) or False
-        ini_nic = self.nic
+        ini_nic = self._get_nic()
         nic = ini_nic and "".join(x for x in ini_nic if not x.isspace()) or False
         ini_vat = self.vat
-        ini_siret = self.siret
+        ini_siret = self._get_siret()
         siret = ini_siret and "".join(x for x in ini_siret if not x.isspace()) or False
         if ini_siren in ("000000001", "000000002") or ini_vat in (
             "FR42000000001",
@@ -940,7 +931,7 @@ class ResPartner(models.Model):
         if (
             not self.fr_directory_entity_type
             and self.is_company
-            and self.is_france_country
+            and self.l10n_fr_is_french
             and self._get_siren()
         ) or self.fr_directory_entity_type == "private_inactive":
             return True

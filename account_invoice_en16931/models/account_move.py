@@ -3,7 +3,6 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 
-import base64
 import logging
 from datetime import timezone
 from io import BytesIO
@@ -395,11 +394,12 @@ class AccountMove(models.Model):
         self.ensure_one()
         company_vals = self.company_id.partner_id._en16931_partner_data(speedy)
         if self.user_id:
-            phone = self.user_id.partner_id.mobile or self.user_id.partner_id.phone
+            upartner = self.user_id.partner_id
+            phone = (hasattr(upartner, "mobile") and upartner.mobile) or upartner.phone
             contact_vals = {
                 "name": self.user_id.name,
                 "phone": phone,
-                "email": self.user_id.partner_id.email,
+                "email": upartner.email,
             }
             company_vals["contacts"] = [contact_vals]
         return company_vals
@@ -472,12 +472,21 @@ class AccountMove(models.Model):
 
         def grouping_function(base_line, tax_data):
             tax = tax_data["tax"]
+            vatex_label = (
+                tax.ubl_cii_tax_exemption_reason_code
+                and dict(
+                    tax._fields[
+                        "ubl_cii_tax_exemption_reason_code"
+                    ]._description_selection(self.env)
+                ).get(tax.ubl_cii_tax_exemption_reason_code)
+                or tax.ubl_cii_tax_exemption_reason
+            )
             grouping_key = {
                 "unece_type_code": tax.unece_type_code,
-                "unece_categ_code": tax.unece_categ_code,
+                "unece_categ_code": tax.ubl_cii_tax_category_code,
                 "rate_int": int(round(tax.amount * 1000)),
-                "vatex_code": tax.unece_vatex_code,
-                "vatex_label": tax.unece_vatex_id.name,
+                "vatex_code": tax.ubl_cii_tax_exemption_reason_code,
+                "vatex_label": vatex_label,
             }
             return grouping_key
 
@@ -602,7 +611,7 @@ class AccountMove(models.Model):
             else:
                 bank_account = payment_method_line.journal_id.bank_account_id
             if bank_account:
-                vals["BT-84"] = bank_account.sanitized_acc_number
+                vals["BT-84"] = bank_account.sanitized_account_number
                 vals["BT-86"] = bank_account.bank_bic
         elif (
             payment_text_code == "direct_debit"
@@ -615,11 +624,11 @@ class AccountMove(models.Model):
             )
             vals["BT-89"] = self.mandate_id.unique_mandate_reference
             vals["BT-90"] = self.company_id.sepa_creditor_identifier
-            vals["BT-91"] = self.mandate_id.partner_bank_id.sanitized_acc_number
+            vals["BT-91"] = self.mandate_id.partner_bank_id.sanitized_account_number
             if hasattr(
-                self.mandate_id.partner_bank_id, "acc_number_scrambled"
+                self.mandate_id.partner_bank_id, "account_number_scrambled"
             ):  # account_payment_base_oca
-                vals["BT-91"] = self.mandate_id.partner_bank_id.acc_number_scrambled
+                vals["BT-91"] = self.mandate_id.partner_bank_id.account_number_scrambled
         return vals
 
     def _prepare_en16931_invoice_lines(self, speedy):
@@ -658,9 +667,12 @@ class AccountMove(models.Model):
         lang = self.partner_id.lang or self.env.user.lang
         self = self.with_context(lang=lang)
         company_currency = self.company_id.currency_id
-        no_vat_taxes_vatex_id = self.company_id.no_vat_taxes_vatex_id or self.env.ref(
-            "account_tax_unece.tax_vatex_eu_o"
-        )
+        no_vat_taxes_vatex_code = self.company_id.no_vat_taxes_vatex_code or "O"
+        no_vat_taxes_vatex_label = dict(
+            self.company_id._fields["no_vat_taxes_vatex_code"]._description_selection(
+                self.env
+            )
+        ).get(no_vat_taxes_vatex_code)
         price_prec = dpo.precision_get("Product Price")
         disc_prec = dpo.precision_get("Discount")
         qty_prec = dpo.precision_get("Product Unit of Measure")
@@ -672,8 +684,8 @@ class AccountMove(models.Model):
             "company_no_vat_taxes": self.company_id.no_vat_taxes,
             "vat_info4company_no_vat_taxes": {
                 "categ_code": "O",  # not E !
-                "vatex_code": no_vat_taxes_vatex_id.code,
-                "vatex_label": no_vat_taxes_vatex_id.name,
+                "vatex_code": no_vat_taxes_vatex_code,
+                "vatex_label": no_vat_taxes_vatex_label,
             },
             "state2label": dict(self._fields["state"]._description_selection(self.env)),
             "invoice_line_missing_label": self.env._("Missing invoice line label."),
@@ -795,17 +807,10 @@ class AccountMove(models.Model):
             and not self.fr_directory_line_id
         ):
             check_schematron = False
-        saxon_server_url = self._get_specific_saxon_server_url()
-        saxon_server_codedb_dir = self._get_saxon_server_codedb_dir()
-        saxon_server_codedb_base_url = self._get_saxon_server_codedb_base_url()
-        if saxon_server_codedb_dir:
-            saxon_server_codedb_base_url = None
-        saxon_server_raise_if_http_error = self._get_saxon_server_raise_if_http_error()
+        saxon_server_config_dict = self._get_saxon_server_config()
         logger.debug(
-            f"Calling generate_xml with "
-            f"saxon_server_codedb_dir={saxon_server_codedb_dir} and "
-            f"saxon_server_codedb_base_url={saxon_server_codedb_base_url} and "
-            f"saxon_server_raise_if_http_error={saxon_server_raise_if_http_error}"
+            "Calling generate_xml with saxon_server_config_dict="
+            f"{saxon_server_config_dict}"
         )
         attachments = {}
         # for Factur-X, we prefer to have attachments in PDF rather than inside XML
@@ -827,10 +832,7 @@ class AccountMove(models.Model):
                 level=level,
                 check_xsd=True,
                 check_schematron=check_schematron,
-                saxon_server_url=saxon_server_url,
-                saxon_server_codedb_base_url=saxon_server_codedb_base_url,
-                saxon_server_codedb_dir=saxon_server_codedb_dir,
-                saxon_server_raise_if_http_error=saxon_server_raise_if_http_error,
+                **saxon_server_config_dict,
             )
         except Exception as err:
             logger.warning("data_dict dumped below")
@@ -852,9 +854,7 @@ class AccountMove(models.Model):
                     level="extended-ctc-fr",
                     check_xsd=True,
                     check_schematron=check_schematron,
-                    saxon_server_url=saxon_server_url,
-                    saxon_server_codedb_base_url=saxon_server_codedb_base_url,
-                    saxon_server_codedb_dir=saxon_server_codedb_dir,
+                    **saxon_server_config_dict,
                 )
             except Exception as err:
                 logger.warning("data_dict dumped below")
@@ -984,7 +984,7 @@ class AccountMove(models.Model):
         )
         return pdf_invoice_bin
 
-    def _get_en16931_invoice_bin(self, invoice_format, b64=False):
+    def _get_en16931_invoice_bin(self, invoice_format):
         self.ensure_one()
         if invoice_format in ("facturx", "facturx_ubl", "pdf_ubl"):
             pdf_invoice_bin = self._get_pdf_invoice_bin()
@@ -1020,8 +1020,6 @@ class AccountMove(models.Model):
             )
         else:
             raise ValueError("Wrong value for invoice_format arg")
-        if b64:
-            invoice_bin = base64.encodebytes(invoice_bin)
         return invoice_bin, data_dict
 
     def _qweb_pdfa_prepare_metadata(self):
@@ -1069,43 +1067,36 @@ class AccountMove(models.Model):
         odoo_writer.add_metadata(txt_metadata)
 
     @api.model
-    def _get_specific_saxon_server_url(self):
-        url_config = (
-            self.env["ir.config_parameter"].sudo().get_param("en16931.saxon_server_url")
-        )
+    def _get_saxon_server_config(self):
+        url_config = self.env["ir.config_parameter"].get_str("en16931.saxon_server_url")
         url = url_config and url_config.strip() or None
-        return url
-
-    @api.model
-    def _get_saxon_server_codedb_dir(self):
-        codedb_dir = (
-            self.env["ir.config_parameter"]
-            .sudo()
-            .get_param("en16931.saxon_server_codedb_dir")
+        codedb_dir = self.env["ir.config_parameter"].get_str(
+            "en16931.saxon_server_codedb_dir"
         )
-        return codedb_dir and codedb_dir.strip() or None
+        codedb_dir = codedb_dir and codedb_dir.strip() or None
 
-    @api.model
-    def _get_saxon_server_codedb_base_url(self):
-        codedb_base_url = (
-            self.env["ir.config_parameter"]
-            .sudo()
-            .get_param("en16931.saxon_server_codedb_base_url")
-        )
-        if codedb_base_url:
-            return codedb_base_url.strip()
-        web_base_url = self.env["ir.config_parameter"].sudo().get_param("web.base.url")
-        if web_base_url:
-            return urljoin(web_base_url, "en16931/")
-        return None
+        codedb_base_url = None
+        if not codedb_dir:
+            codedb_base_url = self.env["ir.config_parameter"].get_str(
+                "en16931.saxon_server_codedb_base_url"
+            )
+            if codedb_base_url:
+                codedb_base_url = codedb_base_url.strip()
+            else:
+                web_base_url = self.env["ir.config_parameter"].get_str("web.base.url")
+                if web_base_url:
+                    codedb_base_url = urljoin(web_base_url, "en16931/")
+                else:
+                    codedb_base_url = None
 
-    @api.model
-    def _get_saxon_server_raise_if_http_error(self):
-        saxon_validation_blocking = (
-            self.env["ir.config_parameter"]
-            .sudo()
-            .get_param("en16931.saxon_validation_blocking")
+        raise_if_http_error = self.env["ir.config_parameter"].get_bool(
+            "en16931.saxon_validation_blocking"
         )
-        if saxon_validation_blocking and saxon_validation_blocking == "True":
-            return True
-        return False
+
+        res = {
+            "saxon_server_url": url,
+            "saxon_server_codedb_base_url": codedb_base_url,
+            "saxon_server_codedb_dir": codedb_dir,
+            "saxon_server_raise_if_http_error": raise_if_http_error,
+        }
+        return res

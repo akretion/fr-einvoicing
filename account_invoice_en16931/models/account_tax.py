@@ -14,7 +14,7 @@ class AccountTax(models.Model):
         self.ensure_one()
         errors = []
         amount_fc = float_compare(self.amount, 0, precision_digits=4)
-        if not self.unece_type_id:
+        if not self.unece_type_code:
             errors.append(
                 self.env._("Tax '%s' has no UNECE Tax Type.", self.display_name)
             )
@@ -42,50 +42,74 @@ class AccountTax(models.Model):
                         rate=formatLang(self.env, self.amount, digits=4),
                     )
                 )
-            if not self.unece_categ_id:
+            if not self.ubl_cii_tax_category_code:
                 errors.append(
                     self.env._(
                         "VAT tax '%s' has no UNECE Tax Category.", self.display_name
                     )
                 )
-            elif self.unece_categ_code == "S":
+            elif self.ubl_cii_tax_category_code == "S":
                 if amount_fc <= 0:
                     errors.append(
                         self.env._(
-                            "VAT tax '%(tax)s' has UNECE Tax Category '%(categ)s' "
+                            "VAT tax '%(tax)s' has Tax Category Code '%(categ)s' "
                             "so it's rate (%(rate)s) should be strictly positive.",
                             tax=self.display_name,
-                            categ=self.unece_categ_id.display_name,
+                            categ=dict(
+                                self._fields[
+                                    "ubl_cii_tax_category_code"
+                                ]._description_selection(self.env)
+                            ).get(self.ubl_cii_tax_category_code),
                             rate=formatLang(self.env, self.amount, digits=4),
                         )
                     )
-                if self.unece_vatex_id:
+                if (
+                    self.ubl_cii_tax_exemption_reason
+                    or self.ubl_cii_tax_exemption_reason_code
+                ):
                     errors.append(
                         self.env._(
-                            "VAT tax '%(tax)s' has UNECE Tax Category '%(categ)s' "
-                            "so it should not have a VAT Exemption Reason.",
+                            "VAT tax '%(tax)s' has Tax Category Code '%(categ)s' "
+                            "so it should not have a Tax Exemption Reason nor a "
+                            "Tax Exemption Reason Code.",
                             tax=self.display_name,
-                            categ=self.unece_categ_id.display_name,
+                            categ=dict(
+                                self._fields[
+                                    "ubl_cii_tax_category_code"
+                                ]._description_selection(self.env)
+                            ).get(self.ubl_cii_tax_category_code),
                         )
                     )
-            elif self.unece_categ_code in ("E", "G", "K", "O", "AE"):
+            elif self.ubl_cii_requires_exemption_reason:
                 if amount_fc:
                     errors.append(
                         self.env._(
-                            "VAT tax '%(tax)s' has UNECE Tax Category '%(categ)s' "
+                            "VAT tax '%(tax)s' has Tax Category Code '%(categ)s' "
                             "so it's rate (%(rate)s) should be null.",
                             tax=self.display_name,
-                            categ=self.unece_categ_id.display_name,
+                            categ=dict(
+                                self._fields[
+                                    "ubl_cii_tax_category_code"
+                                ]._description_selection(self.env)
+                            ).get(self.ubl_cii_tax_category_code),
                             rate=formatLang(self.env, self.amount, digits=4),
                         )
                     )
-                if not self.unece_vatex_id:
+                if (
+                    not self.ubl_cii_tax_exemption_reason
+                    and not self.ubl_cii_tax_exemption_reason_code
+                ):
                     errors.append(
                         self.env._(
-                            "VAT tax '%(tax)s' has UNECE Tax Category '%(categ)s' "
-                            "so it should have a VAT Exemption Reason.",
+                            "VAT tax '%(tax)s' has Tax Category Code '%(categ)s' "
+                            "so it should have a Tax Exemption Reason Code or a "
+                            "Tax Exemption Reason.",
                             tax=self.display_name,
-                            categ=self.unece_categ_id.display_name,
+                            categ=dict(
+                                self._fields[
+                                    "ubl_cii_tax_category_code"
+                                ]._description_selection(self.env)
+                            ).get(self.ubl_cii_tax_category_code),
                         )
                     )
         else:

@@ -113,7 +113,7 @@ class FrEinvoicingEvent(models.Model):
     def _auto_process(self):
         if tools.config.get("running_env") in ("dev", "test") or self.env[
             "ir.config_parameter"
-        ].sudo().get_param("database.is_neutralized"):
+        ].get_bool("database.is_neutralized"):
             result = {"logs": []}
             company = self[0].company_id
             try:
@@ -552,7 +552,7 @@ class FrEinvoicingEvent(models.Model):
             mime_res = mimetypes.guess_type(attachment.name)
             MDT96.append(
                 {
-                    "bin": attachment.raw,
+                    "bin": attachment.raw.content,
                     "filename": attachment.name,
                     "mime_type": mime_res and mime_res[0] or "unknown",
                 }

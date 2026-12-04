@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_account_invoice_en16931_generate,Full access on account.invoice.en16931.generate wiz,account.invoice.en16931.generate,account.group_account_invoice,crud,
