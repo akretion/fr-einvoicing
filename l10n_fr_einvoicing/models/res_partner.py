@@ -264,15 +264,29 @@ class ResPartner(models.Model):
             "updated_count": 0,
         }
         today = fields.Date.context_today(self)
-        company = self.company_id or self.env.company
-        try:
-            session = company._fr_ctc_get_session()
-        except Exception as e:
-            log_obj._error_log(result, str(e))
+        # search the first company that has access to PA
+        companies = self.env["res.company"].search(
+            [
+                ("fr_ctc_accredited_platform", "!=", False),
+                ("fr_ctc_auth_method", "!=", False),
+            ]
+        )
+        session = False
+        for company in companies:
+            try:
+                session = company._fr_ctc_get_session()
+                break
+            except Exception:
+                continue
+        if not session:
+            log_obj._error_log(result, "Could not find a company that has access to AP")
             log_obj._create_log(result)
             return
         days_active, days_inactive = self._fr_directory_sync_if_old_get_days(result)
-        log_obj._info_log(result, "Start of the directory sync cron.")
+        log_obj._info_log(
+            result,
+            f"Start of the directory sync cron using company {company.display_name}.",
+        )
         log_obj._info_log(
             result,
             f"Partners with active directory lines with last update date older "
