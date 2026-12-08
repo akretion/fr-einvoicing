@@ -98,7 +98,6 @@ class FrEinvoicingFlow(models.Model):
             ("MultiFlowReport", "eReporting with at least 2 flow types"),
             ("StateCustomerInvoice", "Customer Invoice/Refund to PPF"),
             ("StateSupplierInvoice", "Supplier Invoice/Refund to PPF"),
-            # I don't know what the entries below are used for...
             ("StateTransactionReport", "Transaction Report to PPF"),
             ("StateTransactionReportLC", "Life Cycle Transaction Report to PPF"),
             ("StatePaymentReport", "Payment Report to PPF"),
