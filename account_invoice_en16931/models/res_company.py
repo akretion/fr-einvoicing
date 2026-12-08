@@ -46,6 +46,15 @@ class ResCompany(models.Model):
         for company in self:
             company.no_vat_taxes = not bool(mapped_data.get(company.id, 0))
 
+    @api.model
+    def _en16931_price_prec_max_digits(self):
+        # Source : AFNOR XP Z12-012 PDF, section 4.4.1 Types de données
+        # "Il n'y a pas de règle de nombre de décimales, mais l'usage et surtout la
+        # révision de la norme EN16931 limitent les prix unitaires à 4 décimales"
+        # But the schematron allow up to 6, so if you want to go up to 6,
+        # you can inherit this method
+        return 4
+
     def _en16931_checks(self):
         sale_taxes = self.env["account.tax"].search(
             [("company_id", "=", self.id), ("type_tax_use", "=", "sale")]
@@ -55,15 +64,14 @@ class ResCompany(models.Model):
             errors += tax._en16931_check_sale_tax()
         dpo = self.env["decimal.precision"]
         price_prec = dpo.precision_get("Product Price")
-        # Source : AFNOR XP Z12-012 PDF, section 4.4.1 Types de données
-        # "Il n'y a pas de règle de nombre de décimales, mais l'usage et surtout la
-        # révision de la norme EN16931 limitent les prix unitaires à 4 décimales"
-        if price_prec > 4:
+        max_price_prec = self._en16931_price_prec_max_digits()
+        if price_prec > max_price_prec:
             errors.append(
                 self.env._(
-                    "Price decimal precision is %s. For EN16931, "
-                    "the maximum value is 4.",
-                    price_prec,
+                    "Price decimal precision is %(price_prec)s. For EN16931, "
+                    "the maximum value is %(max_price_prec)s.",
+                    price_prec=price_prec,
+                    max_price_prec=max_price_prec,
                 )
             )
         qty_prec = dpo.precision_get("Product Unit of Measure")
