@@ -45,6 +45,11 @@ class ResCompany(models.Model):
         string="Day when e-Reporting is auto-Generated and Transmitted",
     )
 
+    def _fr_ctc_flow_types_to_import(self):
+        flow_types = super()._fr_ctc_flow_types_to_import()
+        flow_types += ["StateTransactionReportLC", "StatePaymentReportLC"]
+        return flow_types
+
     @api.model
     def _fr_ctc_cron_ereporting_auto_generate_transmit(self):
         today = fields.Date.context_today(self)

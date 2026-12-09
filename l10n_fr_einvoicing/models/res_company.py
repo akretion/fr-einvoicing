@@ -350,6 +350,16 @@ class ResCompany(models.Model):
             updated_after = fields.Datetime.now() - timedelta(days=30)
         return updated_after
 
+    def _fr_ctc_flow_types_to_import(self):
+        """This method is inherited by l10n_fr_ereporting to add eReporting LC"""
+        flow_types = [
+            "CustomerInvoiceLC",
+            "SupplierInvoiceLC",
+        ]
+        if self.fr_ctc_get_in_invoice:
+            flow_types.append("SupplierInvoice")
+        return flow_types
+
     def _fr_ctc_run_import(self, session, result, download_and_process=True):
         """
         Implementation strategy:
@@ -370,14 +380,9 @@ class ResCompany(models.Model):
             f"from {updated_after}"
         )
         log_obj._info_log(result, msg)
-        types_to_get = [
-            "CustomerInvoiceLC",
-            "SupplierInvoiceLC",
-        ]
-        if self.fr_ctc_get_in_invoice:
-            types_to_get.append("SupplierInvoice")
-        logger.debug(f"types_to_get for search flows: {types_to_get}")
-        res_search = search_flows_parsed(session, updated_after, ["in"], types_to_get)
+        flow_types = self._fr_ctc_flow_types_to_import()
+        logger.debug(f"Flow types to import: {flow_types}")
+        res_search = search_flows_parsed(session, updated_after, ["in"], flow_types)
         msg = f"Got {len(res_search)} flows updated after {updated_after} UTC"
         log_obj._info_log(result, msg)
         # from pprint import pprint
@@ -412,10 +417,10 @@ class ResCompany(models.Model):
                 log_obj._error_log(result, msg)
                 continue
             if flow_entry.get("type"):
-                if flow_entry["type"] not in types_to_get:
+                if flow_entry["type"] not in flow_types:
                     msg = (
                         f"Flow {flow_entry} has type '{flow_entry['type']}': "
-                        f"it should be part of {types_to_get}"
+                        f"it should be part of {flow_types}"
                     )
                     logger.error(result, msg)
                     continue

@@ -783,6 +783,8 @@ class FrEinvoicingFlow(models.Model):
             "SupplierInvoiceLC",
             "StateCustomerInvoiceLC",
             "StateSupplierInvoiceLC",
+            "StateTransactionReportLC",
+            "StatePaymentReportLC",
         ):
             # We could imagine that the LC flow can arrive BEFORE invoice flow
             # but I have never seen it so far, so probably PA is giving
@@ -808,12 +810,13 @@ class FrEinvoicingFlow(models.Model):
                 }
             if event_dict:
                 flow_vals = {"data_dict": data_dict}
-                move = self._match_invoice_from_event(event_dict, result)
-                if move:
-                    event = self._create_event(event_dict, move)
+                odoo_object = self._match_odoo_object_from_event(event_dict, result)
+                if odoo_object:
+                    event = self._create_event(event_dict, odoo_object)
                     flow_vals["state"] = "done"
                     if (
                         event.status in ("refused", "rejected")
+                        and isinstance(odoo_object, type(self.env["account.move"]))
                         and self.company_id.fr_ctc_auto_reverse
                     ):
                         try:
@@ -834,6 +837,11 @@ class FrEinvoicingFlow(models.Model):
                         inv_type_label = "customer invoice/refund"
                     elif self.type in ("SupplierInvoiceLC", "StateSupplierInvoiceLC"):
                         inv_type_label = "supplier invoice/refund"
+                    elif self.type in (
+                        "StateTransactionReportLC",
+                        "StatePaymentReportLC",
+                    ):
+                        inv_type_label = "eReporting"
                     err_details = (
                         f"No {inv_type_label} found with number "
                         f"{event_dict['invoice_number']}"
@@ -846,15 +854,17 @@ class FrEinvoicingFlow(models.Model):
                     )
             self.sudo().write(flow_vals)
 
-    def _match_invoice_from_event(self, event_dict, result):
+    def _match_odoo_object_from_event(self, event_dict, result):
         self.ensure_one()
         assert self.type in (
             "CustomerInvoiceLC",
             "SupplierInvoiceLC",
             "StateCustomerInvoiceLC",
             "StateSupplierInvoiceLC",
+            "StateTransactionReportLC",
+            "StatePaymentReportLC",
         )
-        domain = move = None
+        domain = odoo_object = None
         if self.type in ("CustomerInvoiceLC", "StateCustomerInvoiceLC"):
             domain = [
                 ("name", "=", event_dict["invoice_number"]),
@@ -871,10 +881,11 @@ class FrEinvoicingFlow(models.Model):
                     ("commercial_partner_id", "=", partner.id),
                 ]
         if domain:
-            move = self.env["account.move"].search(domain, limit=1)
-            if not move:
-                logger.warning("No invoice found with domain %s", domain)
-        return move
+            odoo_object = self.env["account.move"].search(domain, limit=1)
+            if not odoo_object:
+                msg = f"No invoice found with domain {domain}"
+                self.env["fr.einvoicing.log"]._warning_log(result, msg)
+        return odoo_object or None
 
     def _match_partner_from_event(self, event_dict, result):
         log_obj = self.env["fr.einvoicing.log"]
@@ -933,9 +944,13 @@ class FrEinvoicingFlow(models.Model):
                 log_obj._warning_log(result, msg)
         return partner
 
-    def _create_event(self, event_dict, move):
-        event_vals = self._prepare_event(event_dict, move)
+    def _create_event(self, event_dict, odoo_object):
+        """odoo_object can be an invoice or an ereporting"""
+        event_vals = self._prepare_event(event_dict, odoo_object)
         event = self.env["fr.einvoicing.event"].sudo().create(event_vals)
+        if not isinstance(odoo_object, type(self.env["account.move"])):
+            return event
+        move = odoo_object
         users = move._fr_ctc_activity_warning_event_users(event)
         if users:
             mail_activity_common_vals = move._fr_ctc_prepare_activity_warning_event(
@@ -1073,7 +1088,7 @@ class FrEinvoicingFlow(models.Model):
         log_obj._info_log(result, msg)
         return reversed_move.id
 
-    def _prepare_event(self, event_dict, move):
+    def _prepare_event(self, event_dict, odoo_object):
         event_obj = self.env["fr.einvoicing.event"]
         currency_name2id = {
             x["name"]: x["id"]
@@ -1082,7 +1097,6 @@ class FrEinvoicingFlow(models.Model):
             .search_read([], ["name"])
         }
         event_vals = {
-            "move_id": move.id,
             "flow_id": self.id,
             "company_id": self.company_id.id,
             "direction": "in",
@@ -1093,6 +1107,8 @@ class FrEinvoicingFlow(models.Model):
             "payment_ids": [],
             "attachment_ids": [],
         }
+        if odoo_object and isinstance(odoo_object, type(self.env["account.move"])):
+            event_vals["move_id"] = odoo_object.id
         for doc_status in event_dict.get("doc_status", []):
             if (
                 doc_status.get("reason_code")

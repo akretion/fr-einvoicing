@@ -66,31 +66,40 @@
                             <field name="flow_state" invisible="1" />
                         </group>
                     </group>
-                    <group
-                        name="transaction"
-                        string="Transactions"
-                        invisible="type != 'out_transaction'"
-                    >
-                        <field name="transaction_ids" nolabel="1" />
-                    </group>
-                    <group
-                        name="invoice"
-                        string="Invoices"
-                        invisible="type == 'payment'"
-                    >
-                        <field
-                            name="move_ids"
-                            nolabel="1"
-                            context="{'list_view_ref': 'account.view_invoice_tree', 'default_move_type': 'out_invoice'}"
-                        />
-                    </group>
-                    <group
-                        name="payment"
-                        string="Payments"
-                        invisible="type != 'payment'"
-                    >
-                        <field name="payment_ids" nolabel="1" />
-                    </group>
+                    <notebook>
+                        <page name="datas" string="eReporting Data">
+                            <group
+                                name="transaction"
+                                string="Transactions"
+                                invisible="type != 'out_transaction'"
+                            >
+                                <field name="transaction_ids" nolabel="1" />
+                            </group>
+                            <group
+                                name="invoice"
+                                string="Invoices"
+                                invisible="type == 'payment'"
+                            >
+                                <field
+                                    name="move_ids"
+                                    nolabel="1"
+                                    context="{'list_view_ref': 'account.view_invoice_tree', 'default_move_type': 'out_invoice'}"
+                                />
+                            </group>
+                            <group
+                                name="payment"
+                                string="Payments"
+                                invisible="type != 'payment'"
+                            >
+                                <field name="payment_ids" nolabel="1" />
+                            </group>
+                        </page>
+                        <page name="events" string="Events">
+                            <group name="events">
+                                <field name="event_ids" nolabel="1" colspan="2" />
+                            </group>
+                        </page>
+                    </notebook>
                 </sheet>
                 <chatter />
             </form>
@@ -116,6 +125,15 @@
                     widget="badge"
                     decoration-warning="transmission_type == 'RE'"
                 />
+                <field
+                    name="last_event_status"
+                    widget="badge"
+                    decoration-info="last_event_decoration == 'info'"
+                    decoration-success="last_event_decoration == 'success'"
+                    decoration-warning="last_event_decoration == 'warning'"
+                    decoration-danger="last_event_decoration == 'danger'"
+                    decoration-muted="last_event_decoration == 'muted'"
+                />
                 <field name="company_id" groups="base.group_multi_company" />
                 <field
                     name="state"
@@ -123,6 +141,7 @@
                     decoration-info="state == 'draft'"
                     decoration-success="state == 'sent'"
                 />
+                <field name="last_event_decoration" column_invisible="1" />
             </list>
         </field>
     </record>
@@ -189,6 +208,7 @@
         <field name="path">fr-ereporting</field>
         <field name="res_model">fr.ereporting</field>
         <field name="view_mode">list,form</field>
+        <field name="context">{'hide_fr_einvoicing_event_amount': True}</field>
     </record>
 
     <menuitem

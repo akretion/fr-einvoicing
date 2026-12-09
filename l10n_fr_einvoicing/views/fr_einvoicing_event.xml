@@ -32,7 +32,7 @@
                         <group name="main-right">
                             <field name="direction" invisible="1" />
                             <field name="status_decoration" invisible="1" />
-                            <field name="move_id" />
+                            <field name="move_id" invisible="not move_id" />
                             <field
                                 name="company_id"
                                 groups="base.group_multi_company"
@@ -96,7 +96,11 @@
                 <field name="status_decoration" column_invisible="1" />
                 <field name="infos" optional="show" />
                 <field name="currency_id" column_invisible="1" />
-                <field name="amount" invisible="not currency_id" />
+                <field
+                    name="amount"
+                    invisible="not currency_id"
+                    column_invisible="context.get('hide_fr_einvoicing_event_amount')"
+                />
                 <field name="flow_id" optional="hide" />
                 <field
                     name="flow_state"

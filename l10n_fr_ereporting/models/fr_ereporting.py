@@ -140,6 +140,24 @@ class FrEreporting(models.Model):
         string="VAT on Payment Option",
     )
     warning = fields.Html(readonly=True, copy=False)
+    event_ids = fields.One2many(
+        "fr.einvoicing.event", "fr_ereporting_id", string="Events", readonly=True
+    )
+    last_event_id = fields.Many2one(
+        "fr.einvoicing.event",
+        compute="_compute_last_event",
+        store=True,
+        check_company=True,
+        string="Last Event",
+    )
+    last_event_decoration = fields.Char(
+        related="last_event_id.status_decoration", store=True
+    )
+    last_event_status = fields.Selection(
+        related="last_event_id.status",
+        store=True,
+        string="Last Event Status",
+    )
 
     _sql_constraints = [
         (
@@ -158,6 +176,12 @@ class FrEreporting(models.Model):
     @api.model
     def _vat_periodicity_selection(self):
         return self.env["res.company"]._fr_vat_periodicity_selection()
+
+    @api.depends("event_ids")
+    def _compute_last_event(self):
+        for rec in self:
+            last_event_id = rec.event_ids and rec.event_ids[0].id or False
+            rec.last_event_id = last_event_id
 
     @api.depends("company_id")
     def _compute_vat_periodicity(self):

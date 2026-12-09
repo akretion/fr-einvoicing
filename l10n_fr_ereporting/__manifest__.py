@@ -25,6 +25,8 @@
         "views/account_move.xml",
         "views/account_move_line.xml",
         "views/fr_ereporting.xml",
+        "views/fr_einvoicing_event.xml",
+        "views/fr_einvoicing_flow.xml",
     ],
     "installable": True,
 }
