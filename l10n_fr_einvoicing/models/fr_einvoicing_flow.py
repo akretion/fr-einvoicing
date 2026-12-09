@@ -133,6 +133,7 @@ class FrEinvoicingFlow(models.Model):
             ("Basic", "Basic"),
             ("CIUS", "CIUS"),
             ("Extended-CTC-FR", "Extended-CTC-FR"),
+            ("Undefined", "Undefined"),
         ],
         readonly=True,
     )
