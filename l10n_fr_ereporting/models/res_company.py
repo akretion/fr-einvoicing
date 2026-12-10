@@ -47,7 +47,11 @@ class ResCompany(models.Model):
 
     def _fr_ctc_flow_types_to_import(self):
         flow_types = super()._fr_ctc_flow_types_to_import()
-        flow_types += ["StateTransactionReportLC", "StatePaymentReportLC"]
+        # I disable the import of eReporting CDAR for the moment
+        # until we solve the problem of the inability to attach the CDAR to the
+        # appropriate eReporting
+        if self.env["ir.config_parameter"].sudo().get_param("fr.ereporting.cdar"):
+            flow_types += ["StateTransactionReportLC", "StatePaymentReportLC"]
         return flow_types
 
     @api.model
