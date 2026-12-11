@@ -146,7 +146,7 @@ class FrEinvoicingEvent(models.Model):
                     f"<strong>{prefix}</strong> "
                     f"{', '.join([x.name for x in event.attachment_ids])}"
                 )
-            event.infos = "<br/>".join([x for x in info_list if x])
+            event.infos = "<br/>".join([x for x in info_list if x]) or False
 
     @api.depends("payment_ids.amount", "payment_ids.currency_id")
     def _compute_payments(self):
