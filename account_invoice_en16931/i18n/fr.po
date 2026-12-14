@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2026-08-08 11:49+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -42,8 +43,7 @@ msgid ""
 msgstr ""
 "Pièces jointes ajoutées à la facture électronique. En UBL et CII XML, ces "
 "pièces jointes sont ajoutées dans le XML (BG-24 / BT-125). En Factur-X, ces "
-"pièces jointes sont ajoutées comme des pièces jointes supplémentaires du "
-"PDF."
+"pièces jointes sont ajoutées comme des pièces jointes supplémentaires du PDF."
 
 #. module: account_invoice_en16931
 #: model:ir.model.fields,field_description:account_invoice_en16931.field_account_bank_statement_line__business_process_type
@@ -108,12 +108,24 @@ msgstr "Paramètres de configuration"
 #. module: account_invoice_en16931
 #: model:ir.model,name:account_invoice_en16931.model_res_partner
 msgid "Contact"
-msgstr ""
+msgstr "Contact"
 
 #. module: account_invoice_en16931
 #: model:ir.model.fields.selection,name:account_invoice_en16931.selection__account_move__invoice_type_code__384
 msgid "Corrected Invoice"
 msgstr "Facture rectificative"
+
+#. module: account_invoice_en16931
+#. odoo-python
+#: code:addons/account_invoice_en16931/models/res_company.py:0
+msgid "Country is not set on company '%s'."
+msgstr "Le pays n'est pas défini pour la société '%s'."
+
+#. module: account_invoice_en16931
+#. odoo-python
+#: code:addons/account_invoice_en16931/models/account_move.py:0
+msgid "Country is not set on partner '%s'."
+msgstr "Le pays n'est pas défini pour le partenaire '%s'."
 
 #. module: account_invoice_en16931
 #. odoo-python
@@ -134,14 +146,11 @@ msgid "Created on"
 msgstr "Créé le"
 
 #. module: account_invoice_en16931
+#. odoo-python
+#: code:addons/account_invoice_en16931/models/account_move.py:0
 #: model:ir.model.fields.selection,name:account_invoice_en16931.selection__account_move__invoice_type_code__381
 msgid "Credit Note"
 msgstr "Avoir"
-
-#. module: account_invoice_en16931
-#: model:ir.model,name:account_invoice_en16931.model_res_currency
-msgid "Currency"
-msgstr "Devise"
 
 #. module: account_invoice_en16931
 #: model:ir.model.fields,field_description:account_invoice_en16931.field_account_invoice_en16931_generate__move_ids
@@ -191,8 +200,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_invoice_en16931/models/account_move.py:0
 msgid ""
-"EN16931 generation is only for draft and posted invoices. It is not the case"
-" of '%s'."
+"EN16931 generation is only for draft and posted invoices. It is not the case "
+"of '%s'."
 msgstr ""
 "La génération EN16931 n'est prévue que pour les factures brouillon ou "
 "comptabilisées. Ce n'est pas le cas de '%s'."
@@ -228,7 +237,7 @@ msgstr "Facture affacturée"
 #: model:ir.model.fields.selection,name:account_invoice_en16931.selection__account_invoice_en16931_generate__invoice_format__facturx
 #: model:ir.model.fields.selection,name:account_invoice_en16931.selection__res_company__en16931_default_pdf_invoice__facturx
 msgid "Factur-X"
-msgstr ""
+msgstr "Factur-X"
 
 #. module: account_invoice_en16931
 #: model:ir.model.fields.selection,name:account_invoice_en16931.selection__account_invoice_en16931_generate__invoice_format__facturx_ubl
@@ -299,7 +308,7 @@ msgstr "Générer les factures électroniques"
 #. module: account_invoice_en16931
 #: model:ir.model.fields,field_description:account_invoice_en16931.field_account_invoice_en16931_generate__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: account_invoice_en16931
 #: model_terms:ir.ui.view,arch_db:account_invoice_en16931.res_config_settings_view_form
@@ -308,8 +317,9 @@ msgid ""
 "down, unreachable or experience a technical failure during schematron "
 "validation."
 msgstr ""
-"Si cette option est activée, un message d'erreur bloquant sera affiché si le serveur Saxon "
-"est en panne, injoignable ou a un problème technique lors de la validation des schematrons."
+"Si cette option est activée, un message d'erreur bloquant sera affiché si le "
+"serveur Saxon est en panne, injoignable ou a un problème technique lors de "
+"la validation des schematrons."
 
 #. module: account_invoice_en16931
 #. odoo-python
@@ -324,8 +334,8 @@ msgid ""
 "Invoice '%(invoice)s' has 2 e-invoice attachments with the same filename "
 "'%(filename)s'."
 msgstr ""
-"La facture '%(invoice)s' a 2 pièces jointes pour la facturation électronique"
-" avec le même nom de fichier '%(filename)s'."
+"La facture '%(invoice)s' a 2 pièces jointes pour la facturation électronique "
+"avec le même nom de fichier '%(filename)s'."
 
 #. module: account_invoice_en16931
 #. odoo-python
@@ -355,17 +365,17 @@ msgstr "Code du type de facture"
 
 #. module: account_invoice_en16931
 #. odoo-python
-#: code:addons/account_invoice_en16931/models/account_move.py:0
+#: code:addons/account_invoice_en16931/models/account_move_line.py:0
 msgid ""
 "Invoice line '%(inv_line)s' has several VAT taxes (%(vat_taxes)s). EN16931 "
 "only allows one VAT tax."
 msgstr ""
-"La ligne de facture '%(inv_line)s' a plusieurs taxes de TVA (%(vat_taxes)s)."
-" La norme EN16931 n'autorise qu'une seule taxe de TVA."
+"La ligne de facture '%(inv_line)s' a plusieurs taxes de TVA (%(vat_taxes)s). "
+"La norme EN16931 n'autorise qu'une seule taxe de TVA."
 
 #. module: account_invoice_en16931
 #. odoo-python
-#: code:addons/account_invoice_en16931/models/account_move.py:0
+#: code:addons/account_invoice_en16931/models/account_move_line.py:0
 msgid "Invoice line '%(inv_line)s' has tax '%(tax)s' which is not active."
 msgstr ""
 "La ligne de facture '%(inv_line)s' utilise la taxe '%(tax)s' qui est "
@@ -406,7 +416,7 @@ msgstr "Description de ligne de facture manquante."
 #. module: account_invoice_en16931
 #: model:ir.model.fields.selection,name:account_invoice_en16931.selection__account_invoice_en16931_generate__type__multi
 msgid "Multi"
-msgstr ""
+msgstr "Multi"
 
 #. module: account_invoice_en16931
 #. odoo-python
@@ -444,10 +454,12 @@ msgstr "Facture d'acompte"
 #. module: account_invoice_en16931
 #. odoo-python
 #: code:addons/account_invoice_en16931/models/res_company.py:0
-msgid "Price decimal precision is %s. For EN16931, the maximum value is 4."
+msgid ""
+"Price decimal precision is %(price_prec)s. For EN16931, the maximum value is "
+"%(max_price_prec)s."
 msgstr ""
-"La précision décimale des prix est de %s. Pour EN16931, la valeur maximale "
-"est de 4."
+"La précision décimale des prix est de %(price_prec)s. Pour EN16931, la "
+"valeur maximale est %(max_price_prec)s."
 
 #. module: account_invoice_en16931
 #. odoo-python
@@ -477,8 +489,8 @@ msgid ""
 "Refund '%(move)s' has Invoice Type Code '%(type_code)s' which is for "
 "invoices."
 msgstr ""
-"L'avoir '%(move)s' a un code du type de facture '%(type_code)s' qui est pour"
-" les factures."
+"L'avoir '%(move)s' a un code du type de facture '%(type_code)s' qui est pour "
+"les factures."
 
 #. module: account_invoice_en16931
 #: model:ir.model.fields.selection,name:account_invoice_en16931.selection__res_company__en16931_default_pdf_invoice__none
@@ -543,17 +555,17 @@ msgstr "Tar (sans compression)"
 #. module: account_invoice_en16931
 #: model:ir.model.fields.selection,name:account_invoice_en16931.selection__account_invoice_en16931_generate__archive_format__tar_bz2
 msgid "Tar BZ2"
-msgstr ""
+msgstr "Tar BZ2"
 
 #. module: account_invoice_en16931
 #: model:ir.model.fields.selection,name:account_invoice_en16931.selection__account_invoice_en16931_generate__archive_format__tar_gz
 msgid "Tar GZ"
-msgstr ""
+msgstr "Tar GZ"
 
 #. module: account_invoice_en16931
 #: model:ir.model.fields.selection,name:account_invoice_en16931.selection__account_invoice_en16931_generate__archive_format__tar_xz
 msgid "Tar XZ"
-msgstr ""
+msgstr "Tar XZ"
 
 #. module: account_invoice_en16931
 #: model:ir.model,name:account_invoice_en16931.model_account_tax
@@ -574,8 +586,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_invoice_en16931/models/account_tax.py:0
 msgid ""
-"Tax '%(tax)s' is not a VAT tax and is not configured with the option 'Affect"
-" Base of Subsequent Taxes'. This is not supported by the community "
+"Tax '%(tax)s' is not a VAT tax and is not configured with the option 'Affect "
+"Base of Subsequent Taxes'. This is not supported by the community "
 "implementation of EN16931 for the moment."
 msgstr ""
 "La taxe '%(tax)s' n'est pas une taxe de TVA et n'est pas configurée avec "
@@ -604,51 +616,51 @@ msgstr ""
 #. module: account_invoice_en16931
 #: model_terms:ir.ui.view,arch_db:account_invoice_en16931.res_config_settings_view_form
 msgid ""
-"The default value for the Saxon Server URL is "
-"http://localhost:5000/transform If you need to use another URL, you can "
-"enter it below."
+"The default value for the Saxon Server URL is http://localhost:5000/"
+"transform If you need to use another URL, you can enter it below."
 msgstr ""
-"La valeur par défaut pour l'URL du serveur Saxon est "
-"http://localhost:5000/transform Si vous devez utiliser une URL différente, "
-"vous pouvez la configurer ci-dessous."
+"La valeur par défaut pour l'URL du serveur Saxon est http://localhost:5000/"
+"transform Si vous devez utiliser une URL différente, vous pouvez la "
+"configurer ci-dessous."
 
 #. module: account_invoice_en16931
 #. odoo-python
 #: code:addons/account_invoice_en16931/models/res_company.py:0
 msgid ""
-"The following errors have been detected in company %(company)s that block EN16931 e-invoicing:\n"
+"The following errors have been detected in company %(company)s that block "
+"EN16931 e-invoicing:\n"
 "%(err_msg)s"
 msgstr ""
-"Les erreurs suivantes ont été détectées sur la société %(company)s qui bloquent la facturation électronique EN16931 :\n"
+"Les erreurs suivantes ont été détectées sur la société %(company)s qui "
+"bloquent la facturation électronique EN16931 :\n"
 "%(err_msg)s"
+
+#. module: account_invoice_en16931
+#. odoo-python
+#: code:addons/account_invoice_en16931/models/account_move_line.py:0
+msgid ""
+"There is no VAT tax on invoice line '%(inv_line)s'. You must set a VAT tax "
+"on each invoice line in company '%(company)s' because it is a VAT-registered "
+"company."
+msgstr ""
+"Il n'y a pas de taxe de TVA sur la ligne '%(inv_line)s'. Il est obligatoire "
+"de configurer une taxe de TVA sur chaque ligne de facture pour la société "
+"'%(company)s' car elle est assujettie à la TVA."
 
 #. module: account_invoice_en16931
 #. odoo-python
 #: code:addons/account_invoice_en16931/models/account_move.py:0
 msgid ""
-"There is no VAT tax on invoice line '%(inv_line)s'."
-" You must set a VAT tax on each invoice line in company '%(company)s' "
-"because it is a VAT-registered company."
+"Total Untaxed Amount (%(amount_untaxed)s) is negative. This is not supported "
+"by the EN16931 standard."
 msgstr ""
-"Il n'y a pas de taxe de TVA sur la ligne '%(inv_line)s'."
-" Il est obligatoire de configurer une taxe de TVA sur chaque "
-"ligne de facture pour la société '%(company)s' car elle est assujettie à la "
-"TVA."
-
-#. module: account_invoice_en16931
-#. odoo-python
-#: code:addons/account_invoice_en16931/models/account_move.py:0
-msgid ""
-"Total Untaxed Amount (%(amount_untaxed)s) is negative. This is not supported"
-" by the EN16931 standard."
-msgstr ""
-"Le total HT (%(amount_untaxed)s) est négatif. Cela n'est pas autorisé par la"
-" norme EN16931."
+"Le total HT (%(amount_untaxed)s) est négatif. Cela n'est pas autorisé par la "
+"norme EN16931."
 
 #. module: account_invoice_en16931
 #: model:ir.model.fields,field_description:account_invoice_en16931.field_account_invoice_en16931_generate__type
 msgid "Type"
-msgstr ""
+msgstr "Type"
 
 #. module: account_invoice_en16931
 #: model:ir.model.fields.selection,name:account_invoice_en16931.selection__account_invoice_en16931_generate__invoice_format__ubl
@@ -674,25 +686,25 @@ msgid ""
 "taxes should have Tax Computation set to 'Percentage'."
 msgstr ""
 "La taxe de TVA '%(tax)s' a le champ 'Calcul de la taxe' configuré sur "
-"'%(amount_type)s', mais toutes les taxes de TVA doivent être configurées sur"
-" 'Pourcentage'."
+"'%(amount_type)s', mais toutes les taxes de TVA doivent être configurées sur "
+"'Pourcentage'."
 
 #. module: account_invoice_en16931
 #. odoo-python
 #: code:addons/account_invoice_en16931/models/account_tax.py:0
 msgid ""
-"VAT tax '%(tax)s' has UNECE Tax Category '%(categ)s' so it should have a VAT"
-" Exemption Reason."
+"VAT tax '%(tax)s' has UNECE Tax Category '%(categ)s' so it should have a VAT "
+"Exemption Reason."
 msgstr ""
-"La taxe de TVA '%(tax)s' a pour catégorie UNECE '%(categ)s', et devrait donc"
-" être configurée avec un motif d'exonération de TVA."
+"La taxe de TVA '%(tax)s' a pour catégorie UNECE '%(categ)s', et devrait donc "
+"être configurée avec un motif d'exonération de TVA."
 
 #. module: account_invoice_en16931
 #. odoo-python
 #: code:addons/account_invoice_en16931/models/account_tax.py:0
 msgid ""
-"VAT tax '%(tax)s' has UNECE Tax Category '%(categ)s' so it should not have a"
-" VAT Exemption Reason."
+"VAT tax '%(tax)s' has UNECE Tax Category '%(categ)s' so it should not have a "
+"VAT Exemption Reason."
 msgstr ""
 "La taxe de TVA '%(tax)s' a pour catégorie UNECE '%(categ)s', et ne devrait "
 "donc pas être configurée avec un motif d'exonération de TVA."
@@ -701,8 +713,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_invoice_en16931/models/account_tax.py:0
 msgid ""
-"VAT tax '%(tax)s' has UNECE Tax Category '%(categ)s' so it's rate (%(rate)s)"
-" should be null."
+"VAT tax '%(tax)s' has UNECE Tax Category '%(categ)s' so it's rate (%(rate)s) "
+"should be null."
 msgstr ""
 "La taxe de TVA '%(tax)s' a pour catégorie UNECE '%(categ)s', donc son taux "
 "devrait être nul."
@@ -711,8 +723,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_invoice_en16931/models/account_tax.py:0
 msgid ""
-"VAT tax '%(tax)s' has UNECE Tax Category '%(categ)s' so it's rate (%(rate)s)"
-" should be strictly positive."
+"VAT tax '%(tax)s' has UNECE Tax Category '%(categ)s' so it's rate (%(rate)s) "
+"should be strictly positive."
 msgstr ""
 "La taxe de TVA '%(tax)s' a pour catégorie UNECE '%(categ)s', donc son taux "
 "devrait être strictement positif."
@@ -724,8 +736,8 @@ msgid ""
 "VAT tax '%(tax)s' has a rate of %(rate)s %%, which is above the known "
 "maximum VAT rate in the world. There is certainly a mistake in the rate."
 msgstr ""
-"La taxe de TVA '%(tax)s' a un taux de %(rate)s %%, qui est au-dessus du plus"
-" haut taux de TVA connu. Le taux est très probablement incorrectement "
+"La taxe de TVA '%(tax)s' a un taux de %(rate)s %%, qui est au-dessus du plus "
+"haut taux de TVA connu. Le taux est très probablement incorrectement "
 "configuré."
 
 #. module: account_invoice_en16931
@@ -741,8 +753,8 @@ msgid ""
 "You cannot add an e-invoice attachment with filename '%s' because this "
 "filename is reserved."
 msgstr ""
-"Vous ne pouvez pas ajouter une pièce jointe pour la facturation électronique"
-" avec le nom de fichier '%s' car ce nom de fichier est réservé."
+"Vous ne pouvez pas ajouter une pièce jointe pour la facturation électronique "
+"avec le nom de fichier '%s' car ce nom de fichier est réservé."
 
 #. module: account_invoice_en16931
 #. odoo-python
@@ -752,8 +764,8 @@ msgid ""
 "'%(mimetype)s'. Allowed MIME types for e-invoice attachments are: "
 "%(allowed_mimetypes)s."
 msgstr ""
-"Vous ne pouvez pas ajouter une pièce jointe pour la facturation électronique"
-" '%(filename)s' dont le type MIME est '%(mimetype)s'. Les types MIME "
+"Vous ne pouvez pas ajouter une pièce jointe pour la facturation électronique "
+"'%(filename)s' dont le type MIME est '%(mimetype)s'. Les types MIME "
 "autorisés pour les pièces jointes pour la facturation électronique sont : "
 "%(allowed_mimetypes)s."
 
@@ -772,7 +784,7 @@ msgstr "Vous devez sélectionner au moins une facture/avoir client."
 #. module: account_invoice_en16931
 #: model:ir.model.fields.selection,name:account_invoice_en16931.selection__account_invoice_en16931_generate__archive_format__zip
 msgid "ZIP"
-msgstr ""
+msgstr "ZIP"
 
 #. module: account_invoice_en16931
 #. odoo-python
