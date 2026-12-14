@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2026-07-24 21:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -39,16 +40,15 @@ msgstr "Ligne d'annuaire"
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing_sale.field_res_company__fr_ctc_directory_sync_on_sale_order_confirm
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing_sale.field_res_config_settings__fr_ctc_directory_sync_on_sale_order_confirm
 msgid "Directory Sync on Sale Order Confirmation"
-msgstr ""
-"Synchro annuaire lors de la validation d'une commande client"
+msgstr "Synchro annuaire lors de la validation d'une commande client"
 
 #. module: l10n_fr_einvoicing_sale
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing_sale.field_res_company__fr_ctc_directory_sync_on_sale_order_confirm_days
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing_sale.field_res_config_settings__fr_ctc_directory_sync_on_sale_order_confirm_days
 msgid "Directory Sync on Sale Order Confirmation if Last Sync is older than"
 msgstr ""
-"Synchro annuaire lors de la confirmation d'une commande client "
-"si la dernière synchro a été réalisée il y a plus de"
+"Synchro annuaire lors de la confirmation d'une commande client si la "
+"dernière synchro a été réalisée il y a plus de"
 
 #. module: l10n_fr_einvoicing_sale
 #. odoo-python
@@ -58,9 +58,9 @@ msgid ""
 "id=%(partner_id)s>%(partner_name)s</a> <strong>failed</strong>.<br/>Error: "
 "%(err)s."
 msgstr ""
-"La synchro annuaire pour <a href=# data-oe-model=res.partner "
-"data-oe-id=%(partner_id)s>%(partner_name)s</a> a "
-"<strong>échouée</strong>.<br/>Erreur : %(err)s."
+"La synchro annuaire pour <a href=# data-oe-model=res.partner data-oe-"
+"id=%(partner_id)s>%(partner_name)s</a> a <strong>échouée</strong>.<br/"
+">Erreur : %(err)s."
 
 #. module: l10n_fr_einvoicing_sale
 #. odoo-python
@@ -76,28 +76,28 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing_sale/models/sale_order.py:0
 msgid ""
-"Directory sync of the french entity <a href=# data-oe-model=res.partner "
-"data-oe-id=%(partner_id)s>%(partner_name)s</a> that didn't have any "
-"directory status <strong>failed</strong>.<br/>Error: %(err)s."
+"Directory sync of the french entity <a href=# data-oe-model=res.partner data-"
+"oe-id=%(partner_id)s>%(partner_name)s</a> that didn't have any directory "
+"status <strong>failed</strong>.<br/>Error: %(err)s."
 msgstr ""
-"<strong>Échec</strong> de la synchro annuaire de l'entité française <a href=# data-oe-"
-"model=res.partner data-oe-id=%(partner_id)s>%(partner_name)s</a> qui n'avait "
-"aucun statut d'annuaire.<br/>Erreur :"
-" %(err)s."
+"<strong>Échec</strong> de la synchro annuaire de l'entité française <a "
+"href=# data-oe-model=res.partner data-oe-id=%(partner_id)s>%(partner_name)s</"
+"a> qui n'avait aucun statut d'annuaire.<br/>Erreur : %(err)s."
 
 #. module: l10n_fr_einvoicing_sale
 #: model:ir.actions.server,name:l10n_fr_einvoicing_sale.fr_directory_sync_sale_order_redirect_warning
 msgid "FR directory sync from Sale Order used by Redirect Warning"
 msgstr ""
+"Synchro annuaire FR depuis la commande client, utilisée par l'avertissement "
+"de redirection"
 
 #. module: l10n_fr_einvoicing_sale
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing_sale/models/sale_order.py:0
-msgid ""
-"Failed to query the directory for partner '%(partner)s'. Error: %(err)s"
+msgid "Failed to query the directory for partner '%(partner)s'. Error: %(err)s"
 msgstr ""
-"Échec de la requête sur l'annuaire pour le partenaire '%(partner)s'. Erreur "
-": %(err)s"
+"Échec de la requête sur l'annuaire pour le partenaire '%(partner)s'. "
+"Erreur : %(err)s"
 
 #. module: l10n_fr_einvoicing_sale
 #. odoo-python
@@ -106,9 +106,8 @@ msgid ""
 "Failed to sync directory for partner <a href=# data-oe-model=res.partner "
 "data-oe-id=%(partner_id)s>%(partner_name)s</a>.<br/>Error: %(err)s"
 msgstr ""
-"Échec de la synchro annuaire pour le partenaire <a href=# data-"
-"oe-model=res.partner data-oe-"
-"id=%(partner_id)s>%(partner_name)s</a>.<br/>Erreur : %(err)s"
+"Échec de la synchro annuaire pour le partenaire <a href=# data-oe-model=res."
+"partner data-oe-id=%(partner_id)s>%(partner_name)s</a>.<br/>Erreur : %(err)s"
 
 #. module: l10n_fr_einvoicing_sale
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing_sale.field_sale_order__fr_directory_partner_invoice_entity_type
@@ -134,10 +133,9 @@ msgid ""
 "oe-model=res.partner data-oe-id=%(partner_id)s>%(partner_name)s</a> was on "
 "%(last_sync_date)s, which is less than %(days)s days ago."
 msgstr ""
-"Aucune requête sur l'annuaire, car la dernière synchro"
-" <a href=# data-oe-model=res.partner data-oe-"
-"id=%(partner_id)s>%(partner_name)s</a> a eu lieu le %(last_sync_date)s, il y"
-" a moins de %(days)s jours."
+"Aucune requête sur l'annuaire, car la dernière synchro <a href=# data-oe-"
+"model=res.partner data-oe-id=%(partner_id)s>%(partner_name)s</a> a eu lieu "
+"le %(last_sync_date)s, il y a moins de %(days)s jours."
 
 #. module: l10n_fr_einvoicing_sale
 #: model:ir.model,name:l10n_fr_einvoicing_sale.model_sale_order
@@ -151,23 +149,21 @@ msgid ""
 "Successful directory sync of <a href=# data-oe-model=res.partner data-oe-"
 "id=%(partner_id)s>%(partner_name)s</a> upon confirmation."
 msgstr ""
-"Synchro annuaire réussie pour <a href=# data-oe-"
-"modelres.partner data-oe-id=%(partner_id)s>%(partner_name)s</a> lors de la "
-"confirmation."
+"Synchro annuaire réussie pour <a href=# data-oe-modelres.partner data-oe-"
+"id=%(partner_id)s>%(partner_name)s</a> lors de la confirmation."
 
 #. module: l10n_fr_einvoicing_sale
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing_sale/models/sale_order.py:0
 msgid ""
-"Successful directory sync of the french entity <a href=# data-oe-"
-"model=res.partner data-oe-id=%(partner_id)s>%(partner_name)s</a> that didn't"
-" have any directory status. New directory status: "
-"<strong>%(new_entity_type)s</strong>."
+"Successful directory sync of the french entity <a href=# data-oe-model=res."
+"partner data-oe-id=%(partner_id)s>%(partner_name)s</a> that didn't have any "
+"directory status. New directory status: <strong>%(new_entity_type)s</strong>."
 msgstr ""
-"Synchro annuaire réussie pour l'entité française <a href=# "
-"data-oe-model=res.partner data-oe-id=%(partner_id)s>%(partner_name)s</a> qui"
-" n'avait aucun statut d'annuaire. Nouveau statut d'annuaire : "
-"<strong>%(new_entity_type)s</strong>."
+"Synchro annuaire réussie pour l'entité française <a href=# data-oe-model=res."
+"partner data-oe-id=%(partner_id)s>%(partner_name)s</a> qui n'avait aucun "
+"statut d'annuaire. Nouveau statut d'annuaire : <strong>%(new_entity_type)s</"
+"strong>."
 
 #. module: l10n_fr_einvoicing_sale
 #. odoo-python
@@ -180,9 +176,7 @@ msgstr "Synchro annuaire immédiate pour le partenaire de facturation"
 msgid ""
 "The number of days for directory sync on sale order confirmation must be "
 "positive."
-msgstr ""
-"Le nombre de jours entre chaque synchro annuaire doit être "
-"positif."
+msgstr "Le nombre de jours entre chaque synchro annuaire doit être positif."
 
 #. module: l10n_fr_einvoicing_sale
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing_sale.selection__res_company__fr_ctc_directory_sync_on_sale_order_confirm__blocking
@@ -198,3 +192,8 @@ msgstr "Oui, si l'annuaire est accessible"
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing_sale.res_config_settings_view_form
 msgid "days"
 msgstr "jours"
+
+#. module: l10n_fr_einvoicing_sale
+#: model:ir.model,name:l10n_fr_einvoicing_sale.model_fr_directory_line
+msgid "eInvoicing Directory Line for France"
+msgstr "Ligne d'annuaire de facturation électronique pour la France"
