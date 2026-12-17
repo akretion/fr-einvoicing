@@ -212,6 +212,11 @@ class ResPartner(models.Model):
         self.ensure_one()
         assert not self.parent_id
         company = self.company_id or self.env.company
+        if not company.fr_ctc_accredited_platform or not company.fr_ctc_auth_method:
+            company = self.env['res.company'].search([
+                ("fr_ctc_accredited_platform", "!=", False),
+                ("fr_ctc_auth_method", "!=", False),
+                ], limit=1)
         origin = self.env._("Partner Button")
         action = self._fr_directory_sync_logs(company, origin)
         return action
