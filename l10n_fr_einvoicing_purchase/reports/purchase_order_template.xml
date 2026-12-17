@@ -12,7 +12,7 @@
         <div id="informations" position="inside">
             <div
                 t-if="o.company_fr_directory_line_id and o.fr_directory_company_entity_type == 'private'"
-                class="col"
+                class="col-3 bm-2"
             >
                 <strong>Dir. Line to Invoice</strong>
                 <div t-field="o.company_fr_directory_line_id" />

@@ -20,4 +20,5 @@
         "reports/purchase_order_template.xml",
     ],
     "installable": True,
+    "auto_install": True,
 }
