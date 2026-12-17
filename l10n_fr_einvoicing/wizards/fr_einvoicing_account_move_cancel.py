@@ -17,8 +17,8 @@ class FrEinvoicingAccountMoveCancel(models.TransientModel):
     @api.model
     def default_get(self, fields_list):
         res = super().default_get(fields_list)
-        assert self._context.get("active_model") == "account.move"
-        move = self.env["account.move"].browse(self._context.get("active_id"))
+        assert self.env.context.get("active_model") == "account.move"
+        move = self.env["account.move"].browse(self.env.context.get("active_id"))
         assert move.is_purchase_document()
         res["move_id"] = move.id
         return res
@@ -28,7 +28,7 @@ class FrEinvoicingAccountMoveCancel(models.TransientModel):
             "l10n_fr_einvoicing.fr_einvoicing_event_manual_action"
         )
         action["context"] = {
-            "active_model": self._context.get("active_model"),
+            "active_model": self.env.context.get("active_model"),
             "active_id": self.move_id.id,
             "active_ids": [self.move_id.id],
             "default_status_purchase": "refused",
