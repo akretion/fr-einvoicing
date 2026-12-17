@@ -149,7 +149,7 @@ class AccountMoveLine(models.Model):
             quantity=1,
         )
         self.tax_ids._add_tax_details_in_base_line(
-            gross_price_base_line, self.company_id
+            gross_price_base_line, self.company_id, rounding_method="round_globally"
         )
         gross_price = float_round(
             gross_price_base_line["tax_details"]["raw_total_excluded_currency"],
