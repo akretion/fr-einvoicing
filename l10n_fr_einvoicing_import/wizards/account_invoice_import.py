@@ -50,8 +50,11 @@ class AccountInvoiceImport(models.TransientModel):
                     "the destination einvoice address is configured on it."
                 )
                 vals["journal_id"] = company_fr_dir_line.purchase_journal_id.id
-        if parsed_inv.get("BT-23") and company_dict.get("country_code") == "FR":
-            vals["business_process_type"] = f"fr_{parsed_inv['BT-23']}"
+        bpt = self._prepare_business_process_type(
+            parsed_inv, company_dict, import_config
+        )
+        if bpt:
+            vals["business_process_type"] = bpt
         if parsed_inv.get("BT-3"):
             odoo_supported_type_codes = dict(
                 self.env["account.move"].fields_get("invoice_type_code", "selection")[
@@ -75,3 +78,25 @@ class AccountInvoiceImport(models.TransientModel):
                 )
             )
         return vals
+
+    @api.model
+    def _prepare_business_process_type(self, parsed_inv, company_dict, import_config):
+        """Return the value of the field business_process_type for BT-23.
+
+        BT-23 is free text in the XML. A value that is not in the selection of the
+        field (a PEPPOL profile that is not supported, for example) must not make
+        the whole import fail: it is not recorded and we only warn."""
+        if not parsed_inv.get("BT-23") or company_dict.get("country_code") != "FR":
+            return False
+        bpt = f"fr_{parsed_inv['BT-23']}"
+        selection = self.env["account.move"].fields_get(
+            ["business_process_type"], ["selection"]
+        )["business_process_type"]["selection"]
+        if bpt in dict(selection):
+            return bpt
+        msg = (
+            f"BT-23 (business process type) '{parsed_inv['BT-23']}' is not "
+            "supported by Odoo, so it has not been recorded on the invoice."
+        )
+        self._warning_log(import_config, msg)
+        return False

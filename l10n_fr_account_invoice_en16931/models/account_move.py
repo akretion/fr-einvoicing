@@ -11,6 +11,9 @@ from odoo.exceptions import ValidationError
 from odoo.tools import float_compare
 
 NOT_REGISTERED_VATEX_PREFIX = "NR-VATEX"
+# BT-23 sent by the PEPPOL network (Peppol BIS Billing 3.0 profile)
+# instead of one of the French business processes B1, S1, M1...
+PEPPOL_BIS3_BUSINESS_PROCESS = "urn:fdc:peppol.eu:2017:poacc:billing:01:1.0"
 
 
 class AccountMove(models.Model):
@@ -84,6 +87,10 @@ class AccountMove(models.Model):
             ("fr_B9", "B9. Dépôt d'une facture bidirectionnelle de biens"),
             ("fr_S9", "S9. Dépôt d'une facture bidirectionnelle de services"),
             ("fr_M9", "M9. Dépôt d'une facture bidirectionnelle mixte"),
+            (
+                f"fr_{PEPPOL_BIS3_BUSINESS_PROCESS}",
+                "Facture reçue par le réseau PEPPOL (profil Peppol BIS Billing 3)",
+            ),
         ],
         ondelete={
             "fr_B1": "set null",
@@ -106,6 +113,7 @@ class AccountMove(models.Model):
             "fr_B9": "set null",
             "fr_S9": "set null",
             "fr_M9": "set null",
+            f"fr_{PEPPOL_BIS3_BUSINESS_PROCESS}": "set null",
         },
     )
 
