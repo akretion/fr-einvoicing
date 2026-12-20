@@ -184,7 +184,8 @@ class TestFrIntrastatService(TransactionCase):
         )
         self.partner.invalidate_recordset(["siret", "siren", "nic", "vat"])
         res = self.partner._fr_directory_check_siren_siret_vat()
-        self.assertTrue(res)
+        # SIREN without NIC: nothing to change, the partner is not listed
+        self.assertFalse(res)
         self.assertEqual(self.partner.siret, "792377731*****")
         self.assertEqual(self.partner.siren, "792377731")
         self.assertFalse(self.partner.nic)
