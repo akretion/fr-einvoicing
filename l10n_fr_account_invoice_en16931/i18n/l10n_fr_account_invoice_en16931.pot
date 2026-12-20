@@ -65,6 +65,11 @@ msgid "Factur-X compatible with Chorus Pro portal"
 msgstr ""
 
 #. module: l10n_fr_account_invoice_en16931
+#: model:ir.model.fields.selection,name:l10n_fr_account_invoice_en16931.selection__account_move__business_process_type__fr_urn:fdc:peppol_eu:2017:poacc:billing:01:1_0
+msgid "Facture reçue par le réseau PEPPOL (profil Peppol BIS Billing 3)"
+msgstr ""
+
+#. module: l10n_fr_account_invoice_en16931
 #: model:ir.model.fields,field_description:l10n_fr_account_invoice_en16931.field_account_bank_statement_line__fr_einvoicing_internal
 #: model:ir.model.fields,field_description:l10n_fr_account_invoice_en16931.field_account_move__fr_einvoicing_internal
 msgid "Internal Invoice/Refund"
