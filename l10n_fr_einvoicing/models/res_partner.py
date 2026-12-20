@@ -6,6 +6,7 @@ import logging
 from datetime import timedelta
 
 from markupsafe import Markup
+from oauthlib.oauth2 import TokenExpiredError
 from stdnum.fr.siren import is_valid as siren_is_valid
 from stdnum.fr.siret import is_valid as siret_is_valid
 from stdnum.vatin import is_valid as vat_is_valid
@@ -18,6 +19,11 @@ logger = logging.getLogger(__name__)
 DEFAULT_UPDATE_PARTNER_IF_OLDER_THAN_DAYS = 30
 DEFAULT_UPDATE_PRIVATE_INACTIVE_PARTNER_IF_OLDER_THAN_DAYS = 5
 SUPERPDP_SANDBOX_SIREN = ("000000001", "000000002")
+# The access token of the accredited platform (client_credentials) is valid
+# about 30 minutes, whereas the directory sync cron can run longer. So the cron
+# asks for the session again every N partners (the token is reused as long as
+# it is valid, and renewed by the platform otherwise).
+DIRECTORY_CRON_RENEW_SESSION_EVERY = 100
 
 try:
     from pyfrctc import (
@@ -290,8 +296,8 @@ class ResPartner(models.Model):
             ("fr_directory_last_sync_date", "<", today - timedelta(days_active)),
             ("fr_directory_last_sync_date", "=", False),
         ]
-        self._fr_directory_cron_sync_partners(
-            active_domain, "with active directory lines", session, result
+        session = self._fr_directory_cron_sync_partners(
+            active_domain, "with active directory lines", session, result, company
         )
         inactive_domain = [
             ("parent_id", "=", False),
@@ -302,8 +308,8 @@ class ResPartner(models.Model):
             ("fr_directory_last_sync_date", "=", False),
         ]
 
-        self._fr_directory_cron_sync_partners(
-            inactive_domain, "without active directory lines", session, result
+        session = self._fr_directory_cron_sync_partners(
+            inactive_domain, "without active directory lines", session, result, company
         )
         fr_country_codes = self.env["res.company"]._get_france_country_codes()
         fr_domain = [
@@ -314,8 +320,12 @@ class ResPartner(models.Model):
             ("vat", "not in", ("/", False)),
             ("siren", "!=", False),
         ]
-        self._fr_directory_cron_sync_partners(
-            fr_domain, "from France with SIREN or VAT number", session, result
+        session = self._fr_directory_cron_sync_partners(
+            fr_domain,
+            "from France with SIREN or VAT number",
+            session,
+            result,
+            company,
         )
         logger.info("Start update of PEPPOL status")
         dir_lines_to_update = (
@@ -340,21 +350,78 @@ class ResPartner(models.Model):
         logger.info("End of FR eInvoicing directory sync cron")
 
     @api.model
-    def _fr_directory_cron_sync_partners(self, domain, partner_type, session, result):
+    def _fr_directory_cron_sync_partners(
+        self, domain, partner_type, session, result, company=None
+    ):
+        """Return the session, because it may have been renewed during the loop."""
         log_obj = self.env["fr.einvoicing.log"]
+        company = company or self.env.company
         partners = self.search(domain)
         log_obj._info_log(
             result, f"Start to update {len(partners)} partners {partner_type}"
         )
-        for partner in partners:
+        for index, partner in enumerate(partners):
+            if index and index % DIRECTORY_CRON_RENEW_SESSION_EVERY == 0:
+                session = self._fr_directory_cron_renew_session(
+                    company, session, result
+                )
             try:
-                partner._fr_directory_sync(session, result)
+                try:
+                    # savepoint: a failed attempt must not leave partial writes
+                    with self.env.cr.savepoint():
+                        partner._fr_directory_sync(session, result)
+                except Exception as e:
+                    if not self._fr_directory_is_auth_error(e):
+                        raise
+                    # access token expired or refused (HTTP 401): get a new one
+                    # and try again, only once
+                    session = self._fr_directory_cron_renew_session(
+                        company, session, result, force=True
+                    )
+                    with self.env.cr.savepoint():
+                        partner._fr_directory_sync(session, result)
             except Exception as e:
                 msg = (
                     f"Directory sync for partner {partner.display_name} "
                     f"ID {partner.id} failed. Error: {str(e)}"
                 )
                 log_obj._warning_log(result, msg)
+        return session
+
+    @api.model
+    def _fr_directory_cron_renew_session(self, company, session, result, force=False):
+        """Ask the session of the accredited platform again.
+
+        The access token is read from the database: it is reused if it is still
+        valid and renewed if not. With force=True (the platform refused the token),
+        the stored token is first marked as expired, otherwise it would be
+        reused: this only applies to client_credentials, because with
+        authorization_code the stored refresh token must be kept.
+        If it fails, the current session is kept."""
+        log_obj = self.env["fr.einvoicing.log"]
+        try:
+            if force and company.fr_ctc_auth_method == "client_credentials":
+                company._fr_ctc_write_token({"access_token": False, "expires_at": 0})
+            return company._fr_ctc_get_session()
+        except Exception as e:
+            msg = self.env._(
+                "Failed to renew the session of the accredited platform. "
+                "The previous session is kept. Error: %s",
+                str(e),
+            )
+            log_obj._warning_log(result, msg)
+        return session
+
+    @api.model
+    def _fr_directory_is_auth_error(self, error):
+        """True if the error comes from an expired or refused access token."""
+        seen = set()
+        while error is not None and id(error) not in seen:
+            seen.add(id(error))
+            if isinstance(error, TokenExpiredError) or "failed (401)" in str(error):
+                return True
+            error = error.__cause__ or error.__context__
+        return False
 
     @api.model
     def _fr_directory_sync_if_old_get_days(self, result):

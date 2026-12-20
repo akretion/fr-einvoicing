@@ -1405,6 +1405,16 @@ msgstr ""
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid ""
+"Failed to renew the session of the accredited platform. The previous "
+"session is kept. Error: %s"
+msgstr ""
+"Impossible de renouveler la session de la plateforme agréée. La "
+"session précédente est conservée. Erreur : %s"
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/account_move.py:0
 msgid ""
 "Failed to sync directory for partner <a href=# data-oe-model=res.partner "
