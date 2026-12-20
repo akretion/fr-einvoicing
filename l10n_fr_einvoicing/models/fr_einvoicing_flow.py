@@ -297,7 +297,11 @@ class FrEinvoicingFlow(models.Model):
             "logs": [],
             "updated_count": 0,
         }
-        msg = f"File generation requested on {len(self)} flow(s) IDs {self.ids}"
+        msg = self.env._(
+            "File generation requested on %(count)s flow(s) IDs %(ids)s",
+            count=len(self),
+            ids=self.ids,
+        )
         log_obj._info_log(result, msg)
         for flow in self:
             assert flow.company_id == company
@@ -316,23 +320,31 @@ class FrEinvoicingFlow(models.Model):
         log_obj = self.env["fr.einvoicing.log"]
         move_obj = self.env["account.move"]
         if self.direction != "out":
-            msg = (
-                f"Skipping generation of flow {self.display_name} ID {self.id} "
-                f"because its direction is {self.direction}"
+            msg = self.env._(
+                "Skipping generation of flow %(flow)s ID %(flow_id)s "
+                "because its direction is %(direction)s",
+                flow=self.display_name,
+                flow_id=self.id,
+                direction=self.direction,
             )
             log_obj._info_log(result, msg)
             return
         if self.state != "created":
-            msg = (
-                f"Skipping generation of flow {self.display_name} ID {self.id} "
-                f"because its state is '{self.state}' and not 'created'"
+            msg = self.env._(
+                "Skipping generation of flow %(flow)s ID %(flow_id)s "
+                "because its state is '%(state)s' and not 'created'",
+                flow=self.display_name,
+                flow_id=self.id,
+                state=self.state,
             )
             log_obj._info_log(result, msg)
             return
         if self.file_bin:
-            msg = (
-                f"Skipping flow {self.display_name} ID {self.id} because there is "
-                "already an attached file"
+            msg = self.env._(
+                "Skipping flow %(flow)s ID %(flow_id)s because there is "
+                "already an attached file",
+                flow=self.display_name,
+                flow_id=self.id,
             )
             log_obj._warning_log(result, msg)
             return
@@ -348,9 +360,12 @@ class FrEinvoicingFlow(models.Model):
                 )
                 file_b64 = base64.encodebytes(xml_bytes)
             except Exception as err:
-                msg = (
-                    f"Error in the generation of CDAR file for "
-                    f"flow {self.display_name} ID {self.id}: {err}"
+                msg = self.env._(
+                    "Error in the generation of CDAR file for flow %(flow)s"
+                    " ID %(flow_id)s: %(error)s",
+                    flow=self.display_name,
+                    flow_id=self.id,
+                    error=err,
                 )
                 log_obj._error_log(result, msg)
                 vals = {
@@ -374,9 +389,13 @@ class FrEinvoicingFlow(models.Model):
                         self.invoice_format, b64=True
                     )
                 except Exception as err:
-                    msg = (
-                        f"Error in the generation of the {self.syntax} file for "
-                        f"flow {self.display_name} ID {self.id}: {err}"
+                    msg = self.env._(
+                        "Error in the generation of the %(syntax)s file for"
+                        " flow %(flow)s ID %(flow_id)s: %(error)s",
+                        syntax=self.syntax,
+                        flow=self.display_name,
+                        flow_id=self.id,
+                        error=err,
                     )
                     log_obj._error_log(result, msg)
                     vals = {"state": "error", "odoo_error_details": str(err)}
@@ -400,9 +419,11 @@ class FrEinvoicingFlow(models.Model):
             "data_dict": data_dict,
         }
         self.sudo().write(vals)
-        msg = (
-            f"Flow {self.display_name} ID {self.id} successfully generated "
-            f"in syntax {self.syntax}"
+        msg = self.env._(
+            "Flow %(flow)s ID %(flow_id)s successfully generated in syntax %(syntax)s",
+            flow=self.display_name,
+            flow_id=self.id,
+            syntax=self.syntax,
         )
         log_obj._info_log(result, msg)
         if "updated_count" in result:
@@ -421,7 +442,11 @@ class FrEinvoicingFlow(models.Model):
             "logs": [],
             "updated_count": 0,
         }
-        msg = f"Send requested on {len(self)} flow(s) IDs {self.ids}"
+        msg = self.env._(
+            "Send requested on %(count)s flow(s) IDs %(ids)s",
+            count=len(self),
+            ids=self.ids,
+        )
         self.env["fr.einvoicing.log"]._info_log(result, msg)
         for flow in self:
             assert flow.company_id == company
@@ -485,59 +510,65 @@ class FrEinvoicingFlow(models.Model):
         self.ensure_one()
         log_obj = self.env["fr.einvoicing.log"]
         if self.direction != "out":
-            msg = (
-                f"Skip sending of flow {self.display_name} "
-                f"because its direction is {self.direction}"
+            msg = self.env._(
+                "Skip sending of flow %(flow)s because its direction is %(direction)s",
+                flow=self.display_name,
+                direction=self.direction,
             )
             log_obj._info_log(result, msg)
             return
         if self.state != "generated":
-            msg = (
-                f"Skip sending of flow {self.display_name} "
-                f"because its state is '{self.state}' and not 'generated'"
+            msg = self.env._(
+                "Skip sending of flow %(flow)s because its state is "
+                "'%(state)s' and not 'generated'",
+                flow=self.display_name,
+                state=self.state,
             )
             log_obj._info_log(result, msg)
             return
         if not self.file_bin:
-            msg = (
-                f"Skip sending of flow {self.display_name} because there "
-                "is no attached file"
+            msg = self.env._(
+                "Skip sending of flow %(flow)s because there is no attached file",
+                flow=self.display_name,
             )
             log_obj._warning_log(result, msg)
             return
         if not self.filename:
-            msg = (
-                f"Skip sending of flow {self.display_name} because the "
-                "filename is not set"
+            msg = self.env._(
+                "Skip sending of flow %(flow)s because the filename is not set",
+                flow=self.display_name,
             )
             log_obj._warning_log(result, msg)
             return
         if not self.syntax:
-            msg = (
-                f"Skip sending of flow {self.display_name} because the "
-                "syntax is not set"
+            msg = self.env._(
+                "Skip sending of flow %(flow)s because the syntax is not set",
+                flow=self.display_name,
             )
             log_obj._warning_log(result, msg)
             return
         if not self.processing_rule:
-            msg = (
-                f"Skip sending of flow {self.display_name} because the "
-                "processing rule is not set"
+            msg = self.env._(
+                "Skip sending of flow %(flow)s because the processing rule is not set",
+                flow=self.display_name,
             )
             log_obj._warning_log(result, msg)
             return
         if self.identifier:
-            msg = (
-                f"Skip sending of flow {self.display_name} because it "
-                "already has an identifier, which means it has already been sent"
+            msg = self.env._(
+                "Skip sending of flow %(flow)s because it already has an "
+                "identifier, which means it has already been sent",
+                flow=self.display_name,
             )
             log_obj._warning_log(result, msg)
             return
         if self.move_id and self.move_id.invoice_date > fields.Date.context_today(self):
-            msg = (
-                f"Skip sending of flow {self.display_name} because the "
-                f"related invoice {self.move_id.display_name} is dated in the future "
-                f"({format_date(self.env, self.move_id.invoice_date)})"
+            msg = self.env._(
+                "Skip sending of flow %(flow)s because the related invoice "
+                "%(invoice)s is dated in the future (%(invoice_date)s)",
+                flow=self.display_name,
+                invoice=self.move_id.display_name,
+                invoice_date=format_date(self.env, self.move_id.invoice_date),
             )
             log_obj._warning_log(result, msg)
             return
@@ -547,7 +578,12 @@ class FrEinvoicingFlow(models.Model):
                 session, file_bin, self.filename, self.syntax, self.processing_rule
             )
         except Exception as err:
-            msg = f"Error while sending flow {self.display_name} ID {self.id}: {err}"
+            msg = self.env._(
+                "Error while sending flow %(flow)s ID %(flow_id)s: %(error)s",
+                flow=self.display_name,
+                flow_id=self.id,
+                error=err,
+            )
             log_obj._error_log(result, msg)
             flow_vals = {"odoo_error_details": str(err)}
             self.sudo().write(flow_vals)
@@ -574,7 +610,11 @@ class FrEinvoicingFlow(models.Model):
             "fr_directory_line_peppol_status": fr_dir_line_peppol_status,
         }
         self.sudo().write(flow_vals)
-        msg = f"Flow {self.display_name} ID {self.id} successfully sent"
+        msg = self.env._(
+            "Flow %(flow)s ID %(flow_id)s successfully sent",
+            flow=self.display_name,
+            flow_id=self.id,
+        )
         log_obj._info_log(result, msg)
         if "updated_count" in result:
             result["updated_count"] += 1
@@ -594,7 +634,11 @@ class FrEinvoicingFlow(models.Model):
             "logs": [],
             "updated_count": 0,
         }
-        msg = f"Download requested on {len(self)} flow(s) IDs {self.ids}"
+        msg = self.env._(
+            "Download requested on %(count)s flow(s) IDs %(ids)s",
+            count=len(self),
+            ids=self.ids,
+        )
         log_obj._info_log(result, msg)
         for flow in self:
             assert flow.company_id == company
@@ -613,32 +657,41 @@ class FrEinvoicingFlow(models.Model):
         self.ensure_one()
         log_obj = self.env["fr.einvoicing.log"]
         if self.direction != "in":
-            msg = (
-                f"No download for flow {self.display_name} ID {self.id} "
-                f"because its direction is {self.direction}"
+            msg = self.env._(
+                "No download for flow %(flow)s ID %(flow_id)s because its "
+                "direction is %(direction)s",
+                flow=self.display_name,
+                flow_id=self.id,
+                direction=self.direction,
             )
             log_obj._info_log(result, msg)
             return
         if self.state != "created":
-            msg = (
-                f"No download for flow {self.display_name} ID {self.id} "
-                f"because its state is '{self.state}' and not 'created'"
+            msg = self.env._(
+                "No download for flow %(flow)s ID %(flow_id)s because its "
+                "state is '%(state)s' and not 'created'",
+                flow=self.display_name,
+                flow_id=self.id,
+                state=self.state,
             )
             log_obj._info_log(result, msg)
             return
         if not self.identifier:
-            msg = (
-                f"Missing identifier on flow {self.display_name} ID {self.id}: "
-                f"no download"
+            msg = self.env._(
+                "Missing identifier on flow %(flow)s ID %(flow_id)s: no download",
+                flow=self.display_name,
+                flow_id=self.id,
             )
             log_obj._warning_log(result, msg)
             return
         try:
             file_bin = get_flow(session, self.identifier, doc_type="Original")
         except Exception as err:
-            msg = (
-                f"Failed to download flow {self.display_name} ID {self.id}. "
-                f"Error: {err}"
+            msg = self.env._(
+                "Failed to download flow %(flow)s ID %(flow_id)s. Error: %(error)s",
+                flow=self.display_name,
+                flow_id=self.id,
+                error=err,
             )
             log_obj._error_log(result, msg)
             return
@@ -654,7 +707,11 @@ class FrEinvoicingFlow(models.Model):
                 "state": "downloaded",
             }
         )
-        msg = f"Successful download of flow {self.display_name}: file {filename} saved"
+        msg = self.env._(
+            "Successful download of flow %(flow)s: file %(filename)s saved",
+            flow=self.display_name,
+            filename=filename,
+        )
         log_obj._info_log(result, msg)
         if "updated_count" in result:
             result["updated_count"] += 1
@@ -669,7 +726,11 @@ class FrEinvoicingFlow(models.Model):
             "logs": [],
             "updated_count": 0,
         }
-        msg = f"Processing requested on {len(self)} flow(s) IDs {self.ids}"
+        msg = self.env._(
+            "Processing requested on %(count)s flow(s) IDs %(ids)s",
+            count=len(self),
+            ids=self.ids,
+        )
         log_obj._info_log(result, msg)
         for flow in self:
             assert flow.company_id == company
@@ -694,27 +755,40 @@ class FrEinvoicingFlow(models.Model):
         self.ensure_one()
         log_obj = self.env["fr.einvoicing.log"]
         if self.direction != "in":
-            msg = (
-                f"Skipping flow {self.display_name} ID {self.id} "
-                f"because its direction is {self.direction}"
+            msg = self.env._(
+                "Skipping flow %(flow)s ID %(flow_id)s because its "
+                "direction is %(direction)s",
+                flow=self.display_name,
+                flow_id=self.id,
+                direction=self.direction,
             )
             log_obj._info_log(result, msg)
             return
         if self.state != "downloaded":
-            msg = (
-                f"Skipping flow {self.display_name} ID {self.id} because its state "
-                f"is '{self.state}' and not 'downloaded'"
+            msg = self.env._(
+                "Skipping flow %(flow)s ID %(flow_id)s because its state is"
+                " '%(state)s' and not 'downloaded'",
+                flow=self.display_name,
+                flow_id=self.id,
+                state=self.state,
             )
             log_obj._info_log(result, msg)
             return
         if not self.file_bin:
-            msg = (
-                f"Skipping flow {self.display_name} ID {self.id} because there is "
-                "no file attached"
+            msg = self.env._(
+                "Skipping flow %(flow)s ID %(flow_id)s because there is no "
+                "file attached",
+                flow=self.display_name,
+                flow_id=self.id,
             )
             log_obj._warning_log(result, msg)
             return
-        msg = f"Start to process flow {self.display_name} ID {self.id} type {self.type}"
+        msg = self.env._(
+            "Start to process flow %(flow)s ID %(flow_id)s type %(type)s",
+            flow=self.display_name,
+            flow_id=self.id,
+            type=self.type,
+        )
         log_obj._info_log(result, msg)
         if self.type in ("SupplierInvoice", "StateSupplierInvoice"):
             move = error = backtrace_str = None
@@ -730,17 +804,23 @@ class FrEinvoicingFlow(models.Model):
                     move, flow_vals = self._import_supplier_invoice(result)
             except UserError as err:
                 error = str(err)
-                msg = (
-                    f"Error in the creation of the supplier invoice/refund from flow "
-                    f"{self.display_name} ID {self.id}: {error}"
+                msg = self.env._(
+                    "Error in the creation of the supplier invoice/refund "
+                    "from flow %(flow)s ID %(flow_id)s: %(error)s",
+                    flow=self.display_name,
+                    flow_id=self.id,
+                    error=error,
                 )
                 log_obj._warning_log(result, msg)
             except Exception as err:
                 error = str(err)
                 backtrace_str = traceback.format_exc()
-                msg = (
-                    f"Crash in the creation of the supplier invoice/refund from flow "
-                    f"{self.display_name} ID {self.id}: {error}"
+                msg = self.env._(
+                    "Crash in the creation of the supplier invoice/refund "
+                    "from flow %(flow)s ID %(flow_id)s: %(error)s",
+                    flow=self.display_name,
+                    flow_id=self.id,
+                    error=error,
                 )
                 log_obj._warning_log(result, msg)
             if move:
@@ -749,9 +829,12 @@ class FrEinvoicingFlow(models.Model):
                     result["updated_count"] += 1
                 if self.company_id.fr_ctc_event_auto_send_in_hand:
                     event = move._fr_ctc_create_simple_event("in_hand")
-                    msg = (
-                        f"In hand event ID {event.id} successfully created "
-                        f"for invoice {move.display_name} ID {move.id}"
+                    msg = self.env._(
+                        "In hand event ID %(event_id)s successfully created"
+                        " for invoice %(invoice)s ID %(invoice_id)s",
+                        event_id=event.id,
+                        invoice=move.display_name,
+                        invoice_id=move.id,
                     )
                     log_obj._info_log(result, msg)
             else:
@@ -771,9 +854,11 @@ class FrEinvoicingFlow(models.Model):
                         "odoo_error_details": err_details,
                     }
                 )
-                msg = (
-                    f"Odoo failed to create the supplier invoice/refund. "
-                    f"Flow {self.display_name} ID {self.id} set to error state."
+                msg = self.env._(
+                    "Odoo failed to create the supplier invoice/refund. "
+                    "Flow %(flow)s ID %(flow_id)s set to error state.",
+                    flow=self.display_name,
+                    flow_id=self.id,
                 )
                 log_obj._warning_log(result, msg)
             self.sudo().write(flow_vals)
@@ -799,9 +884,12 @@ class FrEinvoicingFlow(models.Model):
                     "Successful parsing of CDAR XML: event_dict=%s", event_dict
                 )
             except Exception as err:
-                msg = (
-                    f"Error in the parsing of the CDAR XML file from flow "
-                    f"{self.display_name} ID {self.id}: {err}"
+                msg = self.env._(
+                    "Error in the parsing of the CDAR XML file from flow "
+                    "%(flow)s ID %(flow_id)s: %(error)s",
+                    flow=self.display_name,
+                    flow_id=self.id,
+                    error=err,
                 )
                 log_obj._warning_log(result, msg)
                 flow_vals = {
@@ -824,9 +912,12 @@ class FrEinvoicingFlow(models.Model):
                                 self._auto_reverse_invoice(event, result)
                             )
                         except Exception as err:
-                            msg = (
-                                f"Auto-reverse triggered by event {event.display_name} "
-                                f"ID {event.id} failed. Error: {str(err)}"
+                            msg = self.env._(
+                                "Auto-reverse triggered by event %(event)s "
+                                "ID %(event_id)s failed. Error: %(error)s",
+                                event=event.display_name,
+                                event_id=event.id,
+                                error=str(err),
                             )
                             log_obj._warning_log(result, msg)
 
@@ -883,7 +974,10 @@ class FrEinvoicingFlow(models.Model):
         if domain:
             odoo_object = self.env["account.move"].search(domain, limit=1)
             if not odoo_object:
-                msg = f"No invoice found with domain {domain}"
+                msg = self.env._(
+                    "No invoice found with domain %(domain)s",
+                    domain=domain,
+                )
                 self.env["fr.einvoicing.log"]._warning_log(result, msg)
         return odoo_object or None
 
@@ -899,32 +993,44 @@ class FrEinvoicingFlow(models.Model):
             if invoice_issuer.get("0009"):
                 siret = invoice_issuer["0009"].replace(" ", "")
                 if not siret_is_valid(siret):
-                    msg = f"SIRET {siret} written in event file is invalid"
+                    msg = self.env._(
+                        "SIRET %(siret)s written in event file is invalid",
+                        siret=siret,
+                    )
                     log_obj._warning_log(result, msg)
                 else:
                     partner = self.env["res.partner"].search(
                         base_domain + [("siret", "=", siret)], limit=1
                     )
                     if partner:
-                        msg = (
-                            f"Partner {partner.display_name} ID {partner.id} "
-                            f"found with SIRET {siret}"
+                        msg = self.env._(
+                            "Partner %(partner)s ID %(partner_id)s found "
+                            "with SIRET %(siret)s",
+                            partner=partner.display_name,
+                            partner_id=partner.id,
+                            siret=siret,
                         )
                         log_obj._info_log(result, msg)
             siren = False
             if not partner and invoice_issuer.get("0002"):
                 siren = invoice_issuer["0002"].replace(" ", "")
                 if not siren_is_valid(siren) and siren not in SUPERPDP_SANDBOX_SIREN:
-                    msg = f"SIREN {siren} written in event file is invalid."
+                    msg = self.env._(
+                        "SIREN %(siren)s written in event file is invalid.",
+                        siren=siren,
+                    )
                     log_obj._warning_log(result, msg)
                 else:
                     partner = self.env["res.partner"].search(
                         base_domain + [("siren", "=", siren)], limit=1
                     )
                     if partner:
-                        msg = (
-                            f"Partner {partner.display_name} ID {partner.id} "
-                            f"found with SIREN {siren}"
+                        msg = self.env._(
+                            "Partner %(partner)s ID %(partner_id)s found "
+                            "with SIREN %(siren)s",
+                            partner=partner.display_name,
+                            partner_id=partner.id,
+                            siren=siren,
                         )
                         log_obj._info_log(result, msg)
                     else:
@@ -934,13 +1040,21 @@ class FrEinvoicingFlow(models.Model):
                             base_domain + [("vat", "=", vat)], limit=1
                         )
                         if partner:
-                            msg = (
-                                f"Partner {partner.display_name} ID {partner.id} "
-                                f"found with VAT {vat} computed from SIREN {siren}"
+                            msg = self.env._(
+                                "Partner %(partner)s ID %(partner_id)s "
+                                "found with VAT %(vat)s computed from SIREN"
+                                " %(siren)s",
+                                partner=partner.display_name,
+                                partner_id=partner.id,
+                                vat=vat,
+                                siren=siren,
                             )
                             log_obj._info_log(result, msg)
             if not partner:
-                msg = f"No partner found with SIREN {siren}"
+                msg = self.env._(
+                    "No partner found with SIREN %(siren)s",
+                    siren=siren,
+                )
                 log_obj._warning_log(result, msg)
         return partner
 
@@ -1000,31 +1114,41 @@ class FrEinvoicingFlow(models.Model):
         move = event.move_id
         log_obj = self.env["fr.einvoicing.log"]
         if not move.is_sale_document():
-            msg = (
-                f"No auto-reversal because invoice {move.display_name} ID {move.id} "
-                f"is not a sale document"
+            msg = self.env._(
+                "No auto-reversal because invoice %(invoice)s ID "
+                "%(invoice_id)s is not a sale document",
+                invoice=move.display_name,
+                invoice_id=move.id,
             )
             log_obj._warning_log(result, msg)
             return False
         elif move.state != "posted":
-            msg = (
-                f"No auto-reversal because invoice {move.display_name} "
-                f"ID {move.id} has state={move.state}"
+            msg = self.env._(
+                "No auto-reversal because invoice %(invoice)s ID "
+                "%(invoice_id)s has state=%(state)s",
+                invoice=move.display_name,
+                invoice_id=move.id,
+                state=move.state,
             )
             log_obj._warning_log(result, msg)
             return False
         if move.reversal_move_ids:
-            msg = (
-                f"No auto-reversal because invoice {move.display_name} "
-                f"ID {move.id} has already been reversed"
+            msg = self.env._(
+                "No auto-reversal because invoice %(invoice)s ID "
+                "%(invoice_id)s has already been reversed",
+                invoice=move.display_name,
+                invoice_id=move.id,
             )
             log_obj._warning_log(result, msg)
             return False
         if move.reversed_entry_id:
-            msg = (
-                f"No auto-reversal because invoice {move.display_name} "
-                f"ID {move.id} is already a reverse of move "
-                f"{move.reversed_entry_id.display_name}."
+            msg = self.env._(
+                "No auto-reversal because invoice %(invoice)s ID "
+                "%(invoice_id)s is already a reverse of move "
+                "%(reversed_invoice)s.",
+                invoice=move.display_name,
+                invoice_id=move.id,
+                reversed_invoice=move.reversed_entry_id.display_name,
             )
             log_obj._warning_log(result, msg)
             return False
@@ -1081,9 +1205,13 @@ class FrEinvoicingFlow(models.Model):
                 )
             )
         )
-        msg = (
-            f"Invoice {move.display_name} ID {move.id} has been auto-reversed: "
-            f"{reversed_move.display_name} ID {reversed_move.id}"
+        msg = self.env._(
+            "Invoice %(invoice)s ID %(invoice_id)s has been auto-reversed: "
+            "%(reversed_invoice)s ID %(reversed_invoice_id)s",
+            invoice=move.display_name,
+            invoice_id=move.id,
+            reversed_invoice=reversed_move.display_name,
+            reversed_invoice_id=reversed_move.id,
         )
         log_obj._info_log(result, msg)
         return reversed_move.id
@@ -1153,7 +1281,11 @@ class FrEinvoicingFlow(models.Model):
             "logs": [],
             "updated_count": 0,
         }
-        msg = f"Status update requested on {len(self)} flow(s) IDs {self.ids}"
+        msg = self.env._(
+            "Status update requested on %(count)s flow(s) IDs %(ids)s",
+            count=len(self),
+            ids=self.ids,
+        )
         log_obj._info_log(result, msg)
         for flow in self:
             assert flow.company_id == company
@@ -1171,32 +1303,43 @@ class FrEinvoicingFlow(models.Model):
         self.ensure_one()
         log_obj = self.env["fr.einvoicing.log"]
         if self.direction != "out":
-            msg = (
-                f"Skipping status update of flow {self.display_name} ID {self.id} "
-                f"because its direction is {self.direction}"
+            msg = self.env._(
+                "Skipping status update of flow %(flow)s ID %(flow_id)s "
+                "because its direction is %(direction)s",
+                flow=self.display_name,
+                flow_id=self.id,
+                direction=self.direction,
             )
             log_obj._info_log(result, msg)
             return
         if self.state != "sent":
-            msg = (
-                f"Skipping status update of flow {self.display_name} ID {self.id} "
-                f"because its state is '{self.state}' and not 'sent'"
+            msg = self.env._(
+                "Skipping status update of flow %(flow)s ID %(flow_id)s "
+                "because its state is '%(state)s' and not 'sent'",
+                flow=self.display_name,
+                flow_id=self.id,
+                state=self.state,
             )
             log_obj._info_log(result, msg)
             return
         if not self.identifier:
-            msg = (
-                f"Skipping status update of flow {self.display_name} ID {self.id} "
-                f"because its identifier is missing"
+            msg = self.env._(
+                "Skipping status update of flow %(flow)s ID %(flow_id)s "
+                "because its identifier is missing",
+                flow=self.display_name,
+                flow_id=self.id,
             )
             log_obj._warning_log(result, msg)
             return
         try:
             res = get_flow_metadata_parsed(session, self.identifier)
         except Exception as err:
-            msg = (
-                f"Error while updating status of flow {self.display_name} "
-                f"ID {self.id}: {err}"
+            msg = self.env._(
+                "Error while updating status of flow %(flow)s ID "
+                "%(flow_id)s: %(error)s",
+                flow=self.display_name,
+                flow_id=self.id,
+                error=err,
             )
             log_obj._error_log(result, msg)
             flow_vals = {"odoo_error_details": str(err)}
@@ -1211,9 +1354,12 @@ class FrEinvoicingFlow(models.Model):
         if vals:
             self.sudo().write(vals)
         if vals.get("state"):
-            msg = (
-                f"Successful status update of flow {self.display_name} ID {self.id}: "
-                f"new state is '{vals['state']}'"
+            msg = self.env._(
+                "Successful status update of flow %(flow)s ID %(flow_id)s: "
+                "new state is '%(new_state)s'",
+                flow=self.display_name,
+                flow_id=self.id,
+                new_state=vals["state"],
             )
             log_obj._info_log(result, msg)
             if "updated_count" in result:
@@ -1294,17 +1440,22 @@ class FrEinvoicingFlow(models.Model):
             "logs": [],
             "new_count": 0,
         }
-        log_obj._info_log(result, "Start FR einvoicing flow import cron")
+        log_obj._info_log(result, self.env._("Start FR einvoicing flow import cron"))
         for company in self._cron_companies():
             log_obj._info_log(
-                result, f"Start to import in company {company.display_name}"
+                result,
+                self.env._(
+                    "Start to import in company %(company)s",
+                    company=company.display_name,
+                ),
             )
             try:
                 session = company._fr_ctc_get_session()
             except Exception as err:
-                msg = (
-                    f"Failed to get a session in company {company.display_name}. "
-                    f"Error: {err}"
+                msg = self.env._(
+                    "Failed to get a session in company %(company)s. Error: %(error)s",
+                    company=company.display_name,
+                    error=err,
                 )
                 log_obj._error_log(result, msg)
                 continue
@@ -1314,9 +1465,10 @@ class FrEinvoicingFlow(models.Model):
                 base_domain + [("state", "=", "created")]
             )
             if flows_left_to_download:
-                msg = (
-                    f"Found {len(flows_left_to_download)} incoming flows that are "
-                    "still waiting to be downloaded"
+                msg = self.env._(
+                    "Found %(count)s incoming flows that are still waiting "
+                    "to be downloaded",
+                    count=len(flows_left_to_download),
                 )
                 log_obj._info_log(result, msg)
                 for flow in flows_left_to_download:
@@ -1325,14 +1477,15 @@ class FrEinvoicingFlow(models.Model):
                 base_domain + [("state", "=", "downloaded")]
             )
             if flows_left_to_process:
-                msg = (
-                    f"Found {len(flows_left_to_process)} incoming flows that are "
-                    "still waiting to be processed"
+                msg = self.env._(
+                    "Found %(count)s incoming flows that are still waiting "
+                    "to be processed",
+                    count=len(flows_left_to_process),
                 )
                 log_obj._info_log(result, msg)
                 for flow in flows_left_to_process:
                     flow._process(result)
-        log_obj._info_log(result, "End of FR einvoicing flow import cron")
+        log_obj._info_log(result, self.env._("End of FR einvoicing flow import cron"))
         log_obj._create_log(result)
 
     @api.model
@@ -1346,18 +1499,22 @@ class FrEinvoicingFlow(models.Model):
             "new_count": 0,
             "updated_count": 0,
         }
-        log_obj._info_log(result, "Start FR einvoicing outgoing flow cron")
+        log_obj._info_log(result, self.env._("Start FR einvoicing outgoing flow cron"))
         for company in self._cron_companies():
             log_obj._info_log(
                 result,
-                f"Start to process outgoing flows in company {company.display_name}",
+                self.env._(
+                    "Start to process outgoing flows in company %(company)s",
+                    company=company.display_name,
+                ),
             )
             try:
                 session = company._fr_ctc_get_session()
             except Exception as err:
-                msg = (
-                    f"Failed to get a session in company {company.display_name}. "
-                    f"Error: {err}"
+                msg = self.env._(
+                    "Failed to get a session in company %(company)s. Error: %(error)s",
+                    company=company.display_name,
+                    error=err,
                 )
                 log_obj._error_log(result, msg)
                 continue
@@ -1366,9 +1523,9 @@ class FrEinvoicingFlow(models.Model):
                 base_domain + [("state", "=", "created")]
             )
             if flows_to_generate:
-                msg = (
-                    f"Found {len(flows_to_generate)} outgoing flows that are "
-                    "waiting to be generated"
+                msg = self.env._(
+                    "Found %(count)s outgoing flows that are waiting to be generated",
+                    count=len(flows_to_generate),
                 )
                 log_obj._info_log(result, msg)
                 for flow in flows_to_generate:
@@ -1377,9 +1534,9 @@ class FrEinvoicingFlow(models.Model):
                 base_domain + [("state", "=", "generated")]
             )
             if flows_to_send:
-                msg = (
-                    f"Found {len(flows_to_send)} outgoing flows that are "
-                    "waiting to be sent"
+                msg = self.env._(
+                    "Found %(count)s outgoing flows that are waiting to be sent",
+                    count=len(flows_to_send),
                 )
                 log_obj._info_log(result, msg)
                 for flow in flows_to_send:
@@ -1390,14 +1547,14 @@ class FrEinvoicingFlow(models.Model):
                 base_domain + [("state", "=", "sent")], order="id"
             )
             if update_status_flows:
-                msg = (
-                    f"Found {len(update_status_flows)} sent flows waiting for a "
-                    "status update"
+                msg = self.env._(
+                    "Found %(count)s sent flows waiting for a status update",
+                    count=len(update_status_flows),
                 )
                 log_obj._info_log(result, msg)
                 for flow in update_status_flows:
                     flow._update_status(session, result)
-        log_obj._info_log(result, "End of FR einvoicing outgoing flow cron")
+        log_obj._info_log(result, self.env._("End of FR einvoicing outgoing flow cron"))
         log_obj._create_log(result)
 
     def back2created_button(self):

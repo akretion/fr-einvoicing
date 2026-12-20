@@ -32,6 +32,14 @@ msgstr ""
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid ""
+"%(count)s directory lines retrieved by API for partner %(partner)s ID "
+"%(partner_id)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/res_company.py:0
 msgid "%(count)s error(s): see logs for error."
 msgstr ""
@@ -419,6 +427,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
 msgid ""
+"Auto-reverse triggered by event %(event)s ID %(event_id)s failed. Error: "
+"%(error)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
 "Auto-reversed by <a href=# data-oe-model=account.move data-oe-"
 "id=%(reversed_move_id)s>%(reversed_move)s</a> because the option "
 "<strong>Auto Reverse Invoice if Refused/Rejected</strong> is enabled and "
@@ -751,6 +767,14 @@ msgid "Country is not set on company '%s'."
 msgstr ""
 
 #. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Crash in the creation of the supplier invoice/refund from flow %(flow)s ID"
+" %(flow_id)s: %(error)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
 #: model:ir.model,name:l10n_fr_einvoicing.model_fr_einvoicing_event_manual
 msgid "Create eInvoicing Event manually"
 msgstr ""
@@ -979,6 +1003,23 @@ msgstr ""
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid ""
+"Directory lines of partner %(partner)s ID %(partner_id)s: "
+"%(created_count)s created, %(updated_count)s updated and "
+"%(archived_count)s archived."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid ""
+"Directory sync for partner %(partner)s ID %(partner_id)s failed. Error: "
+"%(error)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/account_move.py:0
 msgid ""
 "Directory sync of <a href=# data-oe-model=res.partner data-oe-"
@@ -1087,6 +1128,12 @@ msgid "Download"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Download requested on %(count)s flow(s) IDs %(ids)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__state__downloaded
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_einvoicing_flow_search
 msgid "Downloaded"
@@ -1135,6 +1182,24 @@ msgid "Each invoice must be linked to a different flow."
 msgstr ""
 
 #. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "End of FR einvoicing flow import cron"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "End of FR einvoicing outgoing flow cron"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "End of the directory sync cron."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_partner__fr_directory_closed
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_users__fr_directory_closed
 msgid "Entity Closed"
@@ -1160,6 +1225,51 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__state__error
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_einvoicing_flow_search
 msgid "Error"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Error in the creation of the supplier invoice/refund from flow %(flow)s ID"
+" %(flow_id)s: %(error)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Error in the generation of CDAR file for flow %(flow)s ID %(flow_id)s: "
+"%(error)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Error in the generation of the %(syntax)s file for flow %(flow)s ID "
+"%(flow_id)s: %(error)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Error in the parsing of the CDAR XML file from flow %(flow)s ID "
+"%(flow_id)s: %(error)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Error while sending flow %(flow)s ID %(flow_id)s: %(error)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Error while updating status of flow %(flow)s ID %(flow_id)s: %(error)s"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
@@ -1267,6 +1377,26 @@ msgstr ""
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid ""
+"Failed to convert ir.config_parameter %(key)s (%(days_str)s) to integer. "
+"Using default value %(days)s days"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Failed to download flow %(flow)s ID %(flow_id)s. Error: %(error)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Failed to get a session in company %(company)s. Error: %(error)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/account_move.py:0
 msgid ""
 "Failed to get the readable version of vendor bill/refund %(invoice)s. Error:"
@@ -1326,6 +1456,12 @@ msgid "File %s added to the attachments of the vendor bill."
 msgstr ""
 
 #. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "File generation requested on %(count)s flow(s) IDs %(ids)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_flow__filename
 msgid "Filename"
 msgstr ""
@@ -1335,6 +1471,31 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_account_move__fr_einvoicing_flow_id
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_event__flow_id
 msgid "Flow"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Flow %(flow)s ID %(flow_id)s successfully generated in syntax %(syntax)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Flow %(flow)s ID %(flow_id)s successfully sent"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_company.py:0
+msgid "Flow %(flow_entry)s has direction '%(direction)s': it should be 'in'"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_company.py:0
+msgid "Flow %(flow_id)s skipped because it has already been imported"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
@@ -1420,6 +1581,38 @@ msgid "For this status, you must create at least one line of details."
 msgstr ""
 
 #. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Found %(count)s incoming flows that are still waiting to be downloaded"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Found %(count)s incoming flows that are still waiting to be processed"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Found %(count)s outgoing flows that are waiting to be generated"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Found %(count)s outgoing flows that are waiting to be sent"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Found %(count)s sent flows waiting for a status update"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_partner__fr_directory_entity_changed_warning
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_users__fr_directory_entity_changed_warning
 msgid "Fr Directory Entity Changed Warning"
@@ -1485,6 +1678,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_company__fr_ctc_get_in_invoice
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_config_settings__fr_ctc_get_in_invoice
 msgid "Get Vendor Bills from AP"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_company.py:0
+msgid "Got %(count)s flows updated after %(updated_after)s UTC"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
@@ -1592,6 +1791,14 @@ msgid "In Hand"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"In hand event ID %(event_id)s successfully created for invoice %(invoice)s"
+" ID %(invoice_id)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_directory_line__state__inactive
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_directory_line_search
 msgid "Inactive"
@@ -1629,6 +1836,14 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_einvoicing_event_search
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_einvoicing_flow_search
 msgid "Invoice"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Invoice %(invoice)s ID %(invoice_id)s has been auto-reversed: "
+"%(reversed_invoice)s ID %(reversed_invoice_id)s"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
@@ -1874,6 +2089,12 @@ msgstr ""
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Missing identifier on flow %(flow)s ID %(flow_id)s: no download"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/res_company.py:0
 msgid "Missing key '%s' in the Odoo server configuration file."
 msgstr ""
@@ -1952,6 +2173,38 @@ msgstr ""
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"No auto-reversal because invoice %(invoice)s ID %(invoice_id)s has already"
+" been reversed"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"No auto-reversal because invoice %(invoice)s ID %(invoice_id)s has "
+"state=%(state)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"No auto-reversal because invoice %(invoice)s ID %(invoice_id)s is already "
+"a reverse of move %(reversed_invoice)s."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"No auto-reversal because invoice %(invoice)s ID %(invoice_id)s is not a "
+"sale document"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
 msgid "No changes."
 msgstr ""
@@ -1966,6 +2219,22 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/account_move.py:0
 msgid "No directory line selected on invoice '%s'."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"No download for flow %(flow)s ID %(flow_id)s because its direction is "
+"%(direction)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"No download for flow %(flow)s ID %(flow_id)s because its state is "
+"'%(state)s' and not 'created'"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
@@ -2009,6 +2278,18 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
 msgid "No flow status updated."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "No invoice found with domain %(domain)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "No partner found with SIREN %(siren)s"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
@@ -2116,6 +2397,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/res_company.py:0
 msgid "Odoo failed to connect to the API of %(platform)s. Error: %(error)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Odoo failed to create the supplier invoice/refund. Flow %(flow)s ID "
+"%(flow_id)s set to error state."
 msgstr ""
 
 #. module: l10n_fr_einvoicing
@@ -2260,6 +2549,40 @@ msgstr ""
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Partner %(partner)s ID %(partner_id)s found with SIREN %(siren)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Partner %(partner)s ID %(partner_id)s found with SIRET %(siret)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Partner %(partner)s ID %(partner_id)s found with VAT %(vat)s computed from"
+" SIREN %(siren)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid ""
+"Partner %(partner)s ID %(partner_id)s is marked as closed in FR directory."
+" Disabling all its directory lines."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "Partner %(partner)s SIREN %(siren)s is not in the directory."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
 msgid ""
 "Partner '%(partner)s' SIREN %(siren)s is marked as closed in the directory."
@@ -2322,6 +2645,22 @@ msgstr ""
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid ""
+"Partners with active directory lines with last update date older than "
+"%(days_active)s days will be updated."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid ""
+"Partners without active directory lines with last update date older than "
+"%(days_inactive)s days will be updated."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_event.py:0
 msgid "Payment Entity Change"
 msgstr ""
@@ -2358,6 +2697,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_flow__processing_rule
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_einvoicing_flow_search
 msgid "Processing Rule"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Processing requested on %(count)s flow(s) IDs %(ids)s"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
@@ -2501,6 +2846,12 @@ msgstr ""
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "SIREN %(siren)s written in event file is invalid."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
 msgid ""
 "SIREN (%(siren)s) and NIC (%(nic)s) have been set from SIRET (%(siret)s)."
@@ -2562,6 +2913,12 @@ msgstr ""
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "SIRET %(siret)s written in event file is invalid"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
 msgid ""
 "SIRET (%(ini_siret)s) was inconsistent with SIREN (%(siren)s) and NIC "
@@ -2616,6 +2973,13 @@ msgid "SUPER PDP"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid ""
+"SUPER PDP demo partner %(partner)s SIREN %(siren)s is not in the directory"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_company_directory_sync__state__select_default_dir_line
 msgid "Select Default Directory Line"
 msgstr ""
@@ -2646,6 +3010,12 @@ msgstr ""
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_log__type__flow_send_all
 msgid "Send flows for all companies"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Send requested on %(count)s flow(s) IDs %(ids)s"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
@@ -2683,8 +3053,182 @@ msgstr ""
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Skip sending of flow %(flow)s because it already has an identifier, which "
+"means it has already been sent"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Skip sending of flow %(flow)s because its direction is %(direction)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Skip sending of flow %(flow)s because its state is '%(state)s' and not "
+"'generated'"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Skip sending of flow %(flow)s because the filename is not set"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Skip sending of flow %(flow)s because the processing rule is not set"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Skip sending of flow %(flow)s because the related invoice %(invoice)s is "
+"dated in the future (%(invoice_date)s)"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Skip sending of flow %(flow)s because the syntax is not set"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Skip sending of flow %(flow)s because there is no attached file"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Skipping flow %(flow)s ID %(flow_id)s because its direction is "
+"%(direction)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Skipping flow %(flow)s ID %(flow_id)s because its state is '%(state)s' and"
+" not 'downloaded'"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Skipping flow %(flow)s ID %(flow_id)s because there is already an attached"
+" file"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Skipping flow %(flow)s ID %(flow_id)s because there is no file attached"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Skipping generation of flow %(flow)s ID %(flow_id)s because its direction "
+"is %(direction)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Skipping generation of flow %(flow)s ID %(flow_id)s because its state is "
+"'%(state)s' and not 'created'"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Skipping status update of flow %(flow)s ID %(flow_id)s because its "
+"direction is %(direction)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Skipping status update of flow %(flow)s ID %(flow_id)s because its "
+"identifier is missing"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Skipping status update of flow %(flow)s ID %(flow_id)s because its state "
+"is '%(state)s' and not 'sent'"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_event.py:0
 msgid "Stamped"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Start FR einvoicing flow import cron"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Start FR einvoicing outgoing flow cron"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "Start of the directory sync cron."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Start to import in company %(company)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_company.py:0
+msgid ""
+"Start to import new flows in company %(company)s from %(updated_after)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Start to process flow %(flow)s ID %(flow_id)s type %(type)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Start to process outgoing flows in company %(company)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "Start to update %(count)s partners %(partner_type)s"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
@@ -2745,6 +3289,12 @@ msgstr ""
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Status update requested on %(count)s flow(s) IDs %(ids)s"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_event.py:0
 msgid "Submitted"
 msgstr ""
@@ -2793,6 +3343,20 @@ msgid ""
 "model=res.partner data-oe-id=%(partner_id)s>%(partner_name)s</a> that didn't"
 " have any directory status. New directory status: "
 "<strong>%(new_entity_type)s</strong>."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid "Successful download of flow %(flow)s: file %(filename)s saved"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"Successful status update of flow %(flow)s ID %(flow_id)s: new state is "
+"'%(new_state)s'"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
@@ -2914,8 +3478,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
 msgid ""
-"The entity has a valid SIREN (%(siren)s)but its VAT number (%(vat)s) doesn't"
-" start with 'FR', so it's VAT number has been removed."
+"The entity has a valid SIREN (%(siren)s) but its VAT number (%(vat)s) "
+"doesn't start with 'FR', so its VAT number has been removed."
 msgstr ""
 
 #. module: l10n_fr_einvoicing
@@ -3215,6 +3779,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
 msgid "empty"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid ""
+"ir.config_parameter %(key)s (%(days)s) is negative. Using default value: "
+"%(days)s days"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
