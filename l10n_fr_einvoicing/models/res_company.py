@@ -375,15 +375,20 @@ class ResCompany(models.Model):
         log_obj = self.env["fr.einvoicing.log"]
         updated_after = self._fr_ctc_import_updated_after()
         now_dt = fields.Datetime.now()
-        msg = (
-            f"Start to import new flows in company {self.display_name} "
-            f"from {updated_after}"
+        msg = self.env._(
+            "Start to import new flows in company %(company)s from %(updated_after)s",
+            company=self.display_name,
+            updated_after=updated_after,
         )
         log_obj._info_log(result, msg)
         flow_types = self._fr_ctc_flow_types_to_import()
         logger.debug(f"Flow types to import: {flow_types}")
         res_search = search_flows_parsed(session, updated_after, ["in"], flow_types)
-        msg = f"Got {len(res_search)} flows updated after {updated_after} UTC"
+        msg = self.env._(
+            "Got %(count)s flows updated after %(updated_after)s UTC",
+            count=len(res_search),
+            updated_after=updated_after,
+        )
         log_obj._info_log(result, msg)
         # from pprint import pprint
         # pprint(res_search)
@@ -410,9 +415,11 @@ class ResCompany(models.Model):
                 flow_entry.get("flow_direction")
                 and flow_entry["flow_direction"] != "in"
             ):
-                msg = (
-                    f"Flow {flow_entry} has direction "
-                    f"'{flow_entry['flow_direction']}': it should be 'in'"
+                msg = self.env._(
+                    "Flow %(flow_entry)s has direction '%(direction)s': it "
+                    "should be 'in'",
+                    flow_entry=flow_entry,
+                    direction=flow_entry["flow_direction"],
                 )
                 log_obj._error_log(result, msg)
                 continue
@@ -425,7 +432,10 @@ class ResCompany(models.Model):
                     logger.error(result, msg)
                     continue
             if flow_id in already_imported_flows:
-                msg = f"Flow {flow_id} skipped because it has already been imported"
+                msg = self.env._(
+                    "Flow %(flow_id)s skipped because it has already been imported",
+                    flow_id=flow_id,
+                )
                 log_obj._info_log(result, msg)
                 continue
             to_create_flows.append(self._fr_ctc_prepare_in_flow(flow_entry))

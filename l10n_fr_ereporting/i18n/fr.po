@@ -717,6 +717,12 @@ msgstr "Type de l'activité suivante"
 
 #. module: l10n_fr_ereporting
 #. odoo-python
+#: code:addons/l10n_fr_ereporting/models/fr_einvoicing_flow.py:0
+msgid "No FR eReporting found with domain %(domain)s"
+msgstr "Aucun e-reporting FR trouvé avec le domaine %(domain)s"
+
+#. module: l10n_fr_ereporting
+#. odoo-python
 #: code:addons/l10n_fr_ereporting/models/fr_ereporting.py:0
 msgid "No accredited platform selected for company '%s'."
 msgstr "Aucune plateforme agréée n'a été sélectionnée pour la société '%s'."

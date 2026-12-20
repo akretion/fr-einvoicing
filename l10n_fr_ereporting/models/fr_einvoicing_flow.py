@@ -40,7 +40,10 @@ class FrEinvoicingFlow(models.Model):
             ]
             ereporting = self.env["fr.ereporting"].search(domain, limit=1)
             if not ereporting:
-                msg = f"No FR eReporting found with domain {domain}"
+                msg = self.env._(
+                    "No FR eReporting found with domain %(domain)s",
+                    domain=domain,
+                )
                 self.env["fr.einvoicing.log"]._warning_log(result, msg)
             return ereporting or None
         return super()._match_odoo_object_from_event(event_dict, result)

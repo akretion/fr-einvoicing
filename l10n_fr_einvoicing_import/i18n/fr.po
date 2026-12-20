@@ -31,6 +31,14 @@ msgid "Company Settings"
 msgstr "Paramètres de la société"
 
 #. module: l10n_fr_einvoicing_import
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing_import/wizards/account_invoice_import.py:0
+msgid "Company directory line state is %(state)s (should be active)"
+msgstr ""
+"L'état de la ligne d'annuaire de la société est %(state)s (devrait être "
+"actif)"
+
+#. module: l10n_fr_einvoicing_import
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing_import.field_fr_directory_line__purchase_journal_id
 msgid "Force Purchase Journal"
 msgstr "Forcer le journal d'achat"
@@ -53,6 +61,12 @@ msgid ""
 msgstr ""
 "Si vous sélectionnez des lignes d'annuaire, les factures envoyées à ces "
 "lignes d'annuaire seront importées dans ce journal d'achat."
+
+#. module: l10n_fr_einvoicing_import
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing_import/models/fr_einvoicing_flow.py:0
+msgid "Invoice %(invoice)s ID %(invoice_id)s successfully created"
+msgstr "Facture %(invoice)s ID %(invoice_id)s créée avec succès"
 
 #. module: l10n_fr_einvoicing_import
 #: model:ir.model,name:l10n_fr_einvoicing_import.model_account_journal
