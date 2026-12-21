@@ -1516,6 +1516,12 @@ msgid "Followers (Partners)"
 msgstr "Abonnés (partenaires)"
 
 #. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/account_move.py:0
+msgid "Following the reception of the corrective vendor bill <a href=# data-oe-model=account.move data-oe-id=%(move_id)s>%(move_name)s</a> which is supposed to replace this vendor bill, it has been automatically cancelled by Odoo. No cancel event has been created because the vendor has no SIREN."
+msgstr "Suite à la réception de la facture fournisseur rectificative <a href=# data-oe-model=account.move data-oe-id=%(move_id)s>%(move_name)s</a> qui doit remplacer cette facture fournisseur, celle-ci a été automatiquement annulée par Odoo. Aucun événement d'annulation n'a été créé car le fournisseur n'a pas de SIREN."
+
+#. module: l10n_fr_einvoicing
 #: model:ir.model.fields,help:l10n_fr_einvoicing.field_fr_einvoicing_flow__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr "Icône font-awesome, par exemple fa-task"
@@ -3187,6 +3193,12 @@ msgid "This identifier already exists for this partner!"
 msgstr "Cet identifiant existe déjà pour ce partenaire !"
 
 #. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/account_move.py:0
+msgid "This is a <strong>corrective invoice</strong> which is supposed to replace invoice <a href=# data-oe-model=account.move data-oe-id=%(prev_invoice_id)s>%(prev_invoice_name)s</a>. That vendor bill has been cancelled. No cancel event has been issued because the vendor has no SIREN."
+msgstr "Ceci est une <strong>facture rectificative</strong> qui doit remplacer la facture <a href=# data-oe-model=account.move data-oe-id=%(prev_invoice_id)s>%(prev_invoice_name)s</a>. Cette facture fournisseur a été annulée. Aucun événement d'annulation n'a été émis car le fournisseur n'a pas de SIREN."
+
+#. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_directory_line__type
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_event_manual__move_type
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_flow__type
@@ -3213,6 +3225,20 @@ msgstr "XML UBL"
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__res_company__fr_ctc_send_invoice_format__ubl_pdf
 msgid "UBL XML with embedded PDF file"
 msgstr "XML UBL avec fichier PDF embarqué"
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_event.py:0
+msgid ""
+"The event cannot be created on vendor bill '%(invoice)s' because its "
+"vendor '%(vendor)s' has no SIREN. The French rules for the life cycle "
+"messages require the SIREN of the vendor and the accredited platforms "
+"refuse them otherwise."
+msgstr ""
+"L'événement ne peut pas être créé sur la facture fournisseur '%(invoice)s' "
+"car son fournisseur '%(vendor)s' n'a pas de SIREN. Les règles françaises "
+"sur les messages de cycle de vie exigent le SIREN du fournisseur et les "
+"plateformes agréées les refusent sinon."
 
 #. module: l10n_fr_einvoicing
 #. odoo-python

@@ -346,6 +346,7 @@ class AccountMove(models.Model):
                 move.is_purchase_document()
                 and move.fr_einvoicing_flow_id
                 and company.fr_ctc_event_auto_send_approved
+                and move._fr_ctc_lifecycle_event_allowed()
                 and not move.fr_einvoicing_event_ids.filtered(
                     lambda ev: ev.status == "approved"
                 )
@@ -755,6 +756,29 @@ class AccountMove(models.Model):
 
         # write is_move_sent=True is made by the _send() method
 
+    def _fr_ctc_vendor_siren(self):
+        """Return the SIREN of the vendor of a vendor bill/refund, or None."""
+        self.ensure_one()
+        if self.commercial_partner_id:
+            return self.commercial_partner_id._get_siren()
+        import_partner_data = getattr(self, "import_partner_data", None)
+        if import_partner_data:
+            return import_partner_data.get("siren") or None
+        return None
+
+    def _fr_ctc_lifecycle_event_allowed(self):
+        """Return True if the life cycle events (In Hand, Approved, Payment Sent...)
+        of this invoice can be sent to the accredited platform.
+        On a vendor bill/refund, the French rules for the CDAR life cycle message
+        require the SIREN of the vendor (MDT-129 with schemeID 0002, rule
+        BR-FR-CDV-13/MDT-129-2 of the FNFE-MPE Schematron). The accredited platforms
+        refuse the message when the vendor has no SIREN, for example a vendor
+        from another country received via Peppol."""
+        self.ensure_one()
+        if self.is_purchase_document():
+            return bool(self._fr_ctc_vendor_siren())
+        return True
+
     def _fr_ctc_prepare_simple_event(self, status):
         self.ensure_one()
         vals = {
@@ -937,11 +961,18 @@ class AccountMove(models.Model):
         assert self.move_type in ("in_invoice", "in_refund")
         log_obj = self.env["fr.einvoicing.log"]
         if self.company_id.fr_ctc_event_auto_send_in_hand:
-            event = self._fr_ctc_create_simple_event("in_hand")
-            msg = (
-                f"In hand event ID {event.id} successfully created "
-                f"for invoice {self.display_name} ID {self.id}"
-            )
+            if self._fr_ctc_lifecycle_event_allowed():
+                event = self._fr_ctc_create_simple_event("in_hand")
+                msg = (
+                    f"In hand event ID {event.id} successfully created "
+                    f"for invoice {self.display_name} ID {self.id}"
+                )
+            else:
+                msg = (
+                    f"No In hand event created for invoice "
+                    f"{self.display_name} ID {self.id} because its vendor "
+                    f"has no SIREN"
+                )
             log_obj._info_log(result, msg)
         if (
             self.move_type == "in_invoice"
@@ -973,7 +1004,47 @@ class AccountMove(models.Model):
                         f"which is currently in state '{prev_invoice.state}'"
                     )
                     log_obj._info_log(result, msg)
-                    if prev_invoice.state == "draft":
+                    if (
+                        prev_invoice.state == "draft"
+                        and not prev_invoice._fr_ctc_lifecycle_event_allowed()
+                    ):
+                        # No cancel event for a vendor without SIREN
+                        prev_invoice.with_context(
+                            by_pass_refusal_event_wizard=True
+                        ).button_cancel()
+                        prev_invoice.message_post(
+                            body=Markup(
+                                self.env._(
+                                    "Following the reception of the corrective "
+                                    "vendor bill "
+                                    "<a href=# data-oe-model=account.move "
+                                    "data-oe-id=%(move_id)s>%(move_name)s</a> which "
+                                    "is supposed to replace this vendor bill, "
+                                    "it has been automatically cancelled by Odoo. "
+                                    "No cancel event has been created because the "
+                                    "vendor has no SIREN.",
+                                    move_id=self.id,
+                                    move_name=self.display_name,
+                                )
+                            )
+                        )
+                        self.message_post(
+                            body=Markup(
+                                self.env._(
+                                    "This is a <strong>corrective invoice</strong> "
+                                    "which is supposed to replace invoice "
+                                    "<a href=# data-oe-model=account.move "
+                                    "data-oe-id=%(prev_invoice_id)s>"
+                                    "%(prev_invoice_name)s</a>. "
+                                    "That vendor bill has been cancelled. No cancel "
+                                    "event has been issued because the vendor has "
+                                    "no SIREN.",
+                                    prev_invoice_id=prev_invoice.id,
+                                    prev_invoice_name=prev_invoice.display_name,
+                                )
+                            )
+                        )
+                    elif prev_invoice.state == "draft":
                         prev_invoice.with_context(
                             by_pass_refusal_event_wizard=True
                         ).button_cancel()
