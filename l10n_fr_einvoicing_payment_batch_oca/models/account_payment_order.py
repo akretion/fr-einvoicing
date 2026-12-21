@@ -21,6 +21,7 @@ class AccountPaymentOrder(models.Model):
                     if (
                         inv.move_type in ("in_invoice", "out_refund")
                         and inv.fr_einvoicing_flow_id
+                        and inv._fr_ctc_lifecycle_event_allowed()
                     ):
                         vals = {
                             "status": "payment_sent",

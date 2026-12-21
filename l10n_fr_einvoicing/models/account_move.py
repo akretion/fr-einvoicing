@@ -349,6 +349,7 @@ class AccountMove(models.Model):
                 move.is_purchase_document()
                 and move.fr_einvoicing_flow_id
                 and company.fr_ctc_event_auto_send_approved
+                and move._fr_ctc_lifecycle_event_allowed()
                 and not move.fr_einvoicing_event_ids.filtered(
                     lambda ev: ev.status == "approved"
                 )
@@ -757,6 +758,29 @@ class AccountMove(models.Model):
         )
 
         # write is_move_sent=True is made by the _send() method
+
+    def _fr_ctc_vendor_siren(self):
+        """Return the SIREN of the vendor of a vendor bill/refund, or None."""
+        self.ensure_one()
+        if self.commercial_partner_id:
+            return self.commercial_partner_id._get_siren()
+        import_partner_data = getattr(self, "import_partner_data", None)
+        if import_partner_data:
+            return import_partner_data.get("siren") or None
+        return None
+
+    def _fr_ctc_lifecycle_event_allowed(self):
+        """Return True if the life cycle events (In Hand, Approved, Payment Sent...)
+        of this invoice can be sent to the accredited platform.
+        On a vendor bill/refund, the French rules for the CDAR life cycle message
+        require the SIREN of the vendor (MDT-129 with schemeID 0002, rule
+        BR-FR-CDV-13/MDT-129-2 of the FNFE-MPE Schematron). The accredited platforms
+        refuse the message when the vendor has no SIREN, for example a vendor
+        from another country received via Peppol."""
+        self.ensure_one()
+        if self.is_purchase_document():
+            return bool(self._fr_ctc_vendor_siren())
+        return True
 
     def _fr_ctc_prepare_simple_event(self, status):
         self.ensure_one()
