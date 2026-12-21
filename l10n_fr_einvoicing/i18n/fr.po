@@ -3217,6 +3217,20 @@ msgstr "XML UBL avec fichier PDF embarqué"
 #. module: l10n_fr_einvoicing
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_event.py:0
+msgid ""
+"The event cannot be created on vendor bill '%(invoice)s' because its "
+"vendor '%(vendor)s' has no SIREN. The French rules for the life cycle "
+"messages require the SIREN of the vendor and the accredited platforms "
+"refuse them otherwise."
+msgstr ""
+"L'événement ne peut pas être créé sur la facture fournisseur '%(invoice)s' "
+"car son fournisseur '%(vendor)s' n'a pas de SIREN. Les règles françaises "
+"sur les messages de cycle de vie exigent le SIREN du fournisseur et les "
+"plateformes agréées les refusent sinon."
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_event.py:0
 msgid "Unacceptable"
 msgstr "Irrecevable"
 

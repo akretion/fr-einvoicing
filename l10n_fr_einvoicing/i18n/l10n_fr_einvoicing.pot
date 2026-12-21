@@ -2984,6 +2984,16 @@ msgstr ""
 #. module: l10n_fr_einvoicing
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_event.py:0
+msgid ""
+"The event cannot be created on vendor bill '%(invoice)s' because its "
+"vendor '%(vendor)s' has no SIREN. The French rules for the life cycle "
+"messages require the SIREN of the vendor and the accredited platforms "
+"refuse them otherwise."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_event.py:0
 msgid "Unacceptable"
 msgstr ""
 

@@ -99,10 +99,27 @@ class FrEinvoicingEvent(models.Model):
         }
         return flow_vals
 
+    @api.model
+    def _check_lifecycle_event_allowed(self, event_vals):
+        invoice = self.env["account.move"].browse(event_vals["move_id"])
+        if not invoice._fr_ctc_lifecycle_event_allowed():
+            raise UserError(
+                self.env._(
+                    "The event cannot be created on vendor bill '%(invoice)s' "
+                    "because its vendor '%(vendor)s' has no SIREN. The French rules "
+                    "for the life cycle messages require the SIREN of the vendor "
+                    "and the accredited platforms refuse them otherwise.",
+                    invoice=invoice.display_name,
+                    vendor=invoice.commercial_partner_id.display_name
+                    or invoice.partner_id.display_name,
+                )
+            )
+
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
             if vals.get("direction") == "out":
+                self._check_lifecycle_event_allowed(vals)
                 flow_vals = self._prepare_flow(vals)
                 flow = self.env["fr.einvoicing.flow"].sudo().create(flow_vals)
                 vals["flow_id"] = flow.id
