@@ -3,4 +3,6 @@ from . import account_move_line
 from . import account_tax
 from . import res_partner
 from . import res_company
+
 # from . import ir_actions_report
+from . import account_move_send
