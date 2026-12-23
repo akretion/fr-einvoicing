@@ -126,7 +126,7 @@
                         <group name="main-right">
                             <field name="file_bin" filename="filename" />
                             <field name="filename" invisible="1" />
-                            <field name="submitted_at" invisible="direction == 'in'" />
+                            <field name="submitted_at" />
                             <field name="updated_at" />
                             <field
                                 name="company_id"

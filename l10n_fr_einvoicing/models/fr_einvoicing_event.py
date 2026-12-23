@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 class FrEinvoicingEvent(models.Model):
     _name = "fr.einvoicing.event"
     _description = "Invoice Event"
-    _order = "move_id, datetime desc"
+    _order = "move_id, datetime desc, flow_submitted_at desc"
     _check_company_auto = True
 
     move_id = fields.Many2one(
@@ -41,6 +41,9 @@ class FrEinvoicingEvent(models.Model):
     )
     flow_state = fields.Selection(
         related="flow_id.state", store=True, string="Flow State"
+    )
+    flow_submitted_at = fields.Datetime(
+        related="flow_id.submitted_at", store=True, string="Flow Submitted at"
     )
     infos = fields.Html(compute="_compute_details", store=True)
     currency_id = fields.Many2one(
