@@ -12,7 +12,7 @@
     "maintainers": ["alexis-via"],
     "website": "https://github.com/akretion/fr-einvoicing",
     "depends": [
-        "account_edi_ubl_cii",
+        "account_edi_ubl_cii_unece",
         "intrastat_base",
     ],
     "external_dependencies": {"python": ["factur-x>=7.9", "packaging"]},
