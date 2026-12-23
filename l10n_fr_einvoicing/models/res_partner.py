@@ -213,10 +213,20 @@ class ResPartner(models.Model):
         assert not self.parent_id
         company = self.company_id or self.env.company
         if not company.fr_ctc_accredited_platform or not company.fr_ctc_auth_method:
-            company = self.env['res.company'].search([
-                ("fr_ctc_accredited_platform", "!=", False),
-                ("fr_ctc_auth_method", "!=", False),
-                ], limit=1)
+            company = self.env["res.company"].search(
+                [
+                    ("fr_ctc_accredited_platform", "!=", False),
+                    ("fr_ctc_auth_method", "!=", False),
+                ],
+                limit=1,
+            )
+            if not company:
+                raise UserError(
+                    self.env._(
+                        "In this Odoo database, no company is linked to "
+                        "an accredited platform."
+                    )
+                )
         origin = self.env._("Partner Button")
         action = self._fr_directory_sync_logs(company, origin)
         return action
