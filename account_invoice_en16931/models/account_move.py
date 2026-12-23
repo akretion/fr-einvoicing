@@ -18,6 +18,7 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import config, float_compare, html2plaintext, is_html_empty
 from odoo.tools.misc import format_amount, format_date
+from odoo.tools.pdf import OdooPdfFileReader, OdooPdfFileWriter
 
 logger = logging.getLogger(__name__)
 # Set log level of facturx to log level of odoo
@@ -975,14 +976,43 @@ class AccountMove(models.Model):
         return data_dict
 
     def _get_pdf_invoice_bin(self):
-        """This works with both qweb and py3o"""
+        """This works with both qweb and py3o. It takes the attachment if it exists"""
         self.ensure_one()
+        report = self.env.ref("account.account_invoices")
         pdf_invoice_bin, _filetype = (
             self.env["ir.actions.report"]
             .with_context(regular_pdf_invoice=True)
-            ._render("account.report_invoice_with_payments", [self.id])
+            ._render(report, [self.id])
         )
+        if report.report_type == "qweb-pdf":
+            pdf_invoice_bin = self._convert_pdf_invoice_bin_to_pdfa(pdf_invoice_bin)
         return pdf_invoice_bin
+
+    def _convert_pdf_invoice_bin_to_pdfa(self, pdf_invoice_bin):
+        """Useful for qweb invoices because wkhtmltopdf is unable to produce PDF/A"""
+        self.ensure_one()
+        pdf_bytesio = BytesIO(pdf_invoice_bin)
+        odoo_reader = OdooPdfFileReader(pdf_bytesio)
+        odoo_writer = OdooPdfFileWriter()
+        odoo_writer.cloneReaderDocumentRoot(odoo_reader)
+        try:
+            # Call native method from odoo/tools/pdf/__init__.py
+            # That's where the dirty work is located
+            # This method requires the 'fonttools' python lib
+            # pip install fonttools
+            odoo_writer.convert_to_pdfa()
+        except Exception as err:
+            logger.warning(f"Failure in PDF/A conversion: {err}")
+        metadata_dict = self._qweb_pdfa_prepare_metadata()
+        logger.debug(f"metadata_dict={metadata_dict}")
+        odoo_writer.add_file_metadata(self._qweb_pdfa_generate_xmp_bytes(metadata_dict))
+        self._qweb_pdfa_generate_txt_metadata(metadata_dict, odoo_writer)
+        pdfa_bytesio = BytesIO()
+        odoo_writer.write(pdfa_bytesio)
+        pdfa_invoice_bin = pdfa_bytesio.getvalue()
+        pdfa_bytesio.close()
+        pdf_bytesio.close()
+        return pdfa_invoice_bin
 
     def _get_en16931_invoice_bin(self, invoice_format):
         self.ensure_one()
