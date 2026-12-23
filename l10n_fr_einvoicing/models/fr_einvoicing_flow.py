@@ -867,6 +867,23 @@ class FrEinvoicingFlow(models.Model):
                     ("move_type", "in", ("in_invoice", "in_refund")),
                     ("commercial_partner_id", "=", partner.id),
                 ]
+            else:
+                # if the event is linked to a draft supplier invoice
+                # that didn't match any partner, we want to try to
+                # match it anyway. It is not perfect because we only
+                # use "ref" to match it but the probability to have
+                # several vendor bills from different partners with the
+                # same invoice number (among the draft vendor bills
+                # imported from AP that are not linked to a partner) is
+                # pretty low
+                domain = [
+                    ("ref", "=", event_dict["invoice_number"]),
+                    ("company_id", "=", self.company_id.id),
+                    ("move_type", "in", ("in_invoice", "in_refund")),
+                    ("partner_id", "=", False),
+                    ("state", "=", "draft"),
+                    ("fr_einvoicing_flow_id", "!=", False),
+                ]
         if domain:
             move = self.env["account.move"].search(domain, limit=1)
             if not move:
