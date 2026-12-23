@@ -10,10 +10,23 @@ msgstr ""
 "PO-Revision-Date: 2026-08-08 22:55+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: l10n_fr_einvoicing_import
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing_import/models/fr_einvoicing_flow.py:0
+msgid ""
+"<strong>Import from AP matched this existing invoice</strong>. Odoo linked "
+"it to the e-invoicing flow but keep in mind that this vendor bill hasn't "
+"been created from the flow."
+msgstr ""
+"<strong>L'import depuis la PA correspond à cette facture existante</strong>. "
+"Odoo l'a liée au flux de facturation électronique, mais cette facture "
+"fournisseur n'a pas été créée à partir du flux."
 
 #. module: l10n_fr_einvoicing_import
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing_import.field_fr_directory_line__belongs_to_company_id
@@ -57,7 +70,7 @@ msgstr ""
 #. module: l10n_fr_einvoicing_import
 #: model:ir.model,name:l10n_fr_einvoicing_import.model_account_journal
 msgid "Journal"
-msgstr ""
+msgstr "Journal"
 
 #. module: l10n_fr_einvoicing_import
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing_import.field_fr_directory_line__no_vat_deduction
@@ -73,10 +86,10 @@ msgid ""
 "option on this specific directory line."
 msgstr ""
 "Cette option est conçue pour les entités qui peuvent déduire la TVA sur "
-"certaines factures fournisseur mais pas toutes. Si ces entités décident de créer "
-"une ligne d'annuaire dédiée aux factures fournisseur pour lesquelles elles "
-"ne peuvent pas déduire la TVA, elles activeront cette option "
-"sur cette ligne d'annuaire spécifique."
+"certaines factures fournisseur mais pas toutes. Si ces entités décident de "
+"créer une ligne d'annuaire dédiée aux factures fournisseur pour lesquelles "
+"elles ne peuvent pas déduire la TVA, elles activeront cette option sur cette "
+"ligne d'annuaire spécifique."
 
 #. module: l10n_fr_einvoicing_import
 #: model:ir.model,name:l10n_fr_einvoicing_import.model_account_invoice_import

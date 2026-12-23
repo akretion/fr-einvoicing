@@ -10,6 +10,7 @@ msgstr ""
 "PO-Revision-Date: 2026-10-14 14:05+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
@@ -169,11 +170,11 @@ msgstr "1 pièce jointe :"
 #. module: l10n_fr_einvoicing
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.view_move_form
 msgid ""
-"<span>This invoice will be sent automatically to the accredited platform. "
-"</span>"
+"<span>This invoice will be sent automatically to the accredited platform. </"
+"span>"
 msgstr ""
-"<span>Cette facture sera envoyée automatiquement à la plateforme agréée. "
-"</span>"
+"<span>Cette facture sera envoyée automatiquement à la plateforme agréée. </"
+"span>"
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -185,10 +186,10 @@ msgid ""
 "documents in Odoo to point to another legal entity."
 msgstr ""
 "<strong>Réinitialisation du SIREN/SIRET de requête</strong> et suppression "
-"de toutes les lignes d'annuaire. Rappel : cette fonctionnalité est dangereuse, "
-"elle ne devrait pas être utilisée pour modifier un contact qui est déjà lié "
-"à des factures ou à d'autres documents dans Odoo pour pointer vers une autre "
-"entité légale."
+"de toutes les lignes d'annuaire. Rappel : cette fonctionnalité est "
+"dangereuse, elle ne devrait pas être utilisée pour modifier un contact qui "
+"est déjà lié à des factures ou à d'autres documents dans Odoo pour pointer "
+"vers une autre entité légale."
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -204,8 +205,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
 msgid ""
-"<strong>SIRET has been changed</strong> on this public-sector partner. SIRET"
-" should never be changed on public sector partners: create a new partner "
+"<strong>SIRET has been changed</strong> on this public-sector partner. SIRET "
+"should never be changed on public sector partners: create a new partner "
 "instead."
 msgstr ""
 "Le <strong>SIRET</strong> de ce partenaire du secteur public <strong>a été "
@@ -244,16 +245,6 @@ msgid "Account Move Reversal"
 msgstr "Extourne de la pièce comptable"
 
 #. module: l10n_fr_einvoicing
-#: model:ir.actions.act_window,name:l10n_fr_einvoicing.fr_einvoicing_account_move_cancel_action
-msgid "Account move cancel"
-msgstr "Annuler la pièce comptable"
-
-#. module: l10n_fr_einvoicing
-#: model:ir.model,name:l10n_fr_einvoicing.model_fr_einvoicing_account_move_cancel
-msgid "Account move cancellation in fr einvoicing"
-msgstr "Annulation de la pièce comptable dans le cadre de la facturation électronique"
-
-#. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_directory_line__peppol_accredited_platform
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_company__fr_ctc_accredited_platform
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_config_settings__fr_ctc_accredited_platform
@@ -270,7 +261,7 @@ msgstr "Échec de l'inscription à la Plateforme Agréée"
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_event_detail__action
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_event_detail_manual__action
 msgid "Action"
-msgstr ""
+msgstr "Action"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_flow__message_needaction
@@ -342,11 +333,11 @@ msgstr "Montant"
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_event.py:0
 msgid ""
-"An event must be linked to a customer invoice/refund or a vendor "
-"bill/refund. This should never happen."
+"An event must be linked to a customer invoice/refund or a vendor bill/"
+"refund. This should never happen."
 msgstr ""
-"Un événement doit être lié à une facture/avoir client ou à une facture/avoir"
-" fournisseur. Cela ne devrait jamais se produire."
+"Un événement doit être lié à une facture/avoir client ou à une facture/avoir "
+"fournisseur. Cela ne devrait jamais se produire."
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -370,6 +361,8 @@ msgid ""
 "Are you sure you want to delete the draft vendor bill and go back to "
 "Downloaded state?"
 msgstr ""
+"Voulez-vous vraiment supprimer la facture fournisseur brouillon et revenir à "
+"l'état Téléchargé ?"
 
 #. module: l10n_fr_einvoicing
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_einvoicing_flow_form
@@ -379,7 +372,7 @@ msgstr "Êtes-vous sûr de vouloir revenir à l'état Créé ?"
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_flow__message_attachment_count
 msgid "Attachment Count"
-msgstr ""
+msgstr "Nombre de pièces jointes"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_event__attachment_ids
@@ -406,7 +399,7 @@ msgstr "Code d'autorisation"
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_company__fr_ctc_auto_download_readable_invoice
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_config_settings__fr_ctc_auto_download_readable_invoice
 msgid "Auto Download Readable Invoice from AP"
-msgstr ""
+msgstr "Téléchargement automatique de la facture lisible depuis la PA"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_company__fr_ctc_auto_reverse
@@ -431,15 +424,14 @@ msgstr "Envoi automatique de l'événement 'Pris en charge'"
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
 msgid ""
-"Auto-created because the option <strong>Auto Reverse Invoice if "
-"Refused/Rejected</strong> is enabled and event <a href=# data-oe-"
-"model=fr.einvoicing.event data-oe-id=%(event_id)s>%(event)s</a> has been "
-"received on <a href=# data-oe-model=account.move data-oe-"
-"id=%(move_id)s>%(move)s</a>."
+"Auto-created because the option <strong>Auto Reverse Invoice if Refused/"
+"Rejected</strong> is enabled and event <a href=# data-oe-model=fr.einvoicing."
+"event data-oe-id=%(event_id)s>%(event)s</a> has been received on <a href=# "
+"data-oe-model=account.move data-oe-id=%(move_id)s>%(move)s</a>."
 msgstr ""
 "Créé automatiquement car l'option <strong>Génération automatique d'un avoir "
-"interne si facture refusée ou rejetée</strong> est cochée et le cycle de vie"
-" <a href=# data-oe-model=fr.einvoicing.event data-oe-"
+"interne si facture refusée ou rejetée</strong> est cochée et le cycle de vie "
+"<a href=# data-oe-model=fr.einvoicing.event data-oe-"
 "id=%(event_id)s>%(event)s</a> a été reçu pour <a href=# data-oe-"
 "model=account.move data-oe-id=%(move_id)s>%(move)s</a>."
 
@@ -467,9 +459,9 @@ msgstr ""
 "Extournée automatiquement par <a href=# data-oe-model=account.move data-oe-"
 "id=%(reversed_move_id)s>%(reversed_move)s</a> car l'option "
 "<strong>Génération automatique d'un avoir interne si facture refusée ou "
-"rejetée</strong> est cochée et l'événement <a href=# data-oe-"
-"model=fr.einvoicing.event data-oe-id=%(event_id)s>%(event)s</a> a été reçu "
-"sur cette facture."
+"rejetée</strong> est cochée et l'événement <a href=# data-oe-model=fr."
+"einvoicing.event data-oe-id=%(event_id)s>%(event)s</a> a été reçu sur cette "
+"facture."
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields,help:l10n_fr_einvoicing.field_res_company__fr_ctc_event_auto_send_approved
@@ -488,8 +480,8 @@ msgid ""
 "Automatically send 'In Hand' event when vendor bill/refund is imported in "
 "Odoo"
 msgstr ""
-"Envoyer automatiquement un événement 'Pris en charge' lors de l'import d'une"
-" facture/avoir fournisseur dans Odoo"
+"Envoyer automatiquement un événement 'Pris en charge' lors de l'import d'une "
+"facture/avoir fournisseur dans Odoo"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__processing_rule__b2b
@@ -535,8 +527,8 @@ msgstr "Basique"
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_event.py:0
 msgid ""
-"Bill date is not set on '%s'. As this vendor bill has been imported from the"
-" accredited plateform, it was certainly set during the import. Maybe a user "
+"Bill date is not set on '%s'. As this vendor bill has been imported from the "
+"accredited plateform, it was certainly set during the import. Maybe a user "
 "has removed the bill date afterwards. You must set it back to it's original "
 "value."
 msgstr ""
@@ -551,8 +543,8 @@ msgstr ""
 msgid ""
 "Bill reference is not set on vendor bill '%s'. As this vendor bill has been "
 "imported from the accredited plateform, it was certainly set during the "
-"import. Maybe a user has removed the bill reference afterwards. You must set"
-" it back to it's original value."
+"import. Maybe a user has removed the bill reference afterwards. You must set "
+"it back to it's original value."
 msgstr ""
 "La référence de facture n'est pas définie sur la facture fournisseur '%s'. "
 "Cette facture fournisseur ayant été importée depuis la plateforme agréée, "
@@ -577,8 +569,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/account_move.py:0
 msgid ""
-"Business Process Type 'S5' cannot be used for a public-sector customer (rule"
-" BR-FR-CPRO-24). On invoice '%(invoice)s', the customer (%(partner)s) is a "
+"Business Process Type 'S5' cannot be used for a public-sector customer (rule "
+"BR-FR-CPRO-24). On invoice '%(invoice)s', the customer (%(partner)s) is a "
 "public-sector customer but Business Process Type has been set to 'S5'."
 msgstr ""
 "Le type de processus métier 'S5' ne peut pas être utilisé pour un client du "
@@ -601,7 +593,7 @@ msgstr "XML CII avec fichier PDF embarqué"
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__profile__cius
 msgid "CIUS"
-msgstr ""
+msgstr "CIUS"
 
 #. module: l10n_fr_einvoicing
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_einvoicing_company_directory_sync_form
@@ -620,6 +612,11 @@ msgstr "Annuler le flux"
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_flow__cancel_comment
 msgid "Cancel Justification"
 msgstr "Raison de l'annulation"
+
+#. module: l10n_fr_einvoicing
+#: model:ir.actions.act_window,name:l10n_fr_einvoicing.fr_einvoicing_account_move_cancel_action
+msgid "Cancel Vendor Bill"
+msgstr "Annuler la facture fournisseur"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model,name:l10n_fr_einvoicing.model_fr_einvoicing_flow_cancel
@@ -643,8 +640,8 @@ msgstr "Impossible de supprimer le flux %s car il possède un identifiant."
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/wizards/res_config_settings.py:0
 msgid ""
-"Changes made to fix errors on %s partner(s). See chatter of each partner for"
-" details."
+"Changes made to fix errors on %s partner(s). See chatter of each partner for "
+"details."
 msgstr ""
 "Modifications faites pour corriger des erreurs sur %s partenaire(s), cf le "
 "fil d'audit de chaque partenaire pour connaître les détails."
@@ -670,12 +667,8 @@ msgid "Client Credentials"
 msgstr "Identifiants du client"
 
 #. module: l10n_fr_einvoicing
-#: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_config_settings__fr_ctc_client_id
-msgid "Client ID"
-msgstr "ID client"
-
-#. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_company__fr_ctc_client_id
+#: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_config_settings__fr_ctc_client_id
 msgid "Client ID for AP"
 msgstr "Identifiant client pour la PA"
 
@@ -810,9 +803,16 @@ msgid "Confirm Required"
 msgstr "Confirmation obligatoire"
 
 #. module: l10n_fr_einvoicing
+#: model:ir.model,name:l10n_fr_einvoicing.model_fr_einvoicing_account_move_cancel
+msgid "Confirm generation of rejection event upon vendor bill cancellation"
+msgstr ""
+"Confirmer la génération de l'événement de rejet à l'annulation de la facture "
+"fournisseur"
+
+#. module: l10n_fr_einvoicing
 #: model:ir.model,name:l10n_fr_einvoicing.model_res_partner
 msgid "Contact"
-msgstr ""
+msgstr "Contact"
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -866,12 +866,12 @@ msgstr "Créé le"
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__syntax__cdar
 msgid "Cross Domain Acknowledgement and Response (CDAR)"
-msgstr ""
+msgstr "Cross Domain Acknowledgement and Response (CDAR)"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__syntax__cii
 msgid "Cross Industry Invoice (CII)"
-msgstr ""
+msgstr "Cross Industry Invoice (CII)"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_event__currency_id
@@ -886,14 +886,14 @@ msgid "Customer Directory Entity Type"
 msgstr "Type d'entité du client dans l'annuaire"
 
 #. module: l10n_fr_einvoicing
-#: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__stateinvoice
-msgid "Customer Invoice To Chorus ???"
-msgstr "Facture client vers Chorus ???"
-
-#. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__customerinvoice
 msgid "Customer Invoice/Refund"
 msgstr "Facture / Avoir client"
+
+#. module: l10n_fr_einvoicing
+#: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__statecustomerinvoice
+msgid "Customer Invoice/Refund to PPF"
+msgstr "Facture/avoir client vers le PPF"
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -912,7 +912,7 @@ msgstr "Données pour débogage"
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_einvoicing_log_list
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_einvoicing_log_search
 msgid "Date"
-msgstr ""
+msgstr "Date"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_partner__default_fr_directory_line_id
@@ -923,7 +923,8 @@ msgstr "Ligne d'annuaire par défaut"
 #. module: l10n_fr_einvoicing
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_einvoicing_flow_form
 msgid "Delete draft Vendor Bill and go back to Downloaded"
-msgstr "Supprimer la facture fournisseur en brouillon et remettre en état Téléchargé"
+msgstr ""
+"Supprimer la facture fournisseur en brouillon et remettre en état Téléchargé"
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -938,8 +939,8 @@ msgid ""
 "Deleting the eInvoicing flow that was only in created state because of the "
 "reset to draft."
 msgstr ""
-"Suppression du flux de facturation électronique qui était seulement à l'état"
-" créé suite à la remise en brouillon."
+"Suppression du flux de facturation électronique qui était seulement à l'état "
+"créé suite à la remise en brouillon."
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_event_manual__detail_required
@@ -962,7 +963,7 @@ msgstr "Demande de paiement direct"
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_flow__direction
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_einvoicing_flow_search
 msgid "Direction"
-msgstr ""
+msgstr "Sens"
 
 #. module: l10n_fr_einvoicing
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_einvoicing_log_search
@@ -996,6 +997,7 @@ msgid "Directory Lines"
 msgstr "Lignes d'annuaire"
 
 #. module: l10n_fr_einvoicing
+#: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_directory_line__partner_entity_type
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_partner__fr_directory_entity_type
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_users__fr_directory_entity_type
 msgid "Directory Status"
@@ -1061,8 +1063,8 @@ msgid ""
 "%(err)s."
 msgstr ""
 "La synchro annuaire pour <a href=# data-oe-model=res.partner data-oe-"
-"id=%(partner_id)s>%(partner_name)s</a> a "
-"<strong>échouée</strong>.<br/>Erreur : %(err)s."
+"id=%(partner_id)s>%(partner_name)s</a> a <strong>échouée</strong>.<br/"
+">Erreur : %(err)s."
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -1078,14 +1080,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/account_move.py:0
 msgid ""
-"Directory sync of the french entity <a href=# data-oe-model=res.partner "
-"data-oe-id=%(partner_id)s>%(partner_name)s</a> that didn't have any "
-"directory status <strong>failed</strong>.<br/>Error: %(err)s."
+"Directory sync of the french entity <a href=# data-oe-model=res.partner data-"
+"oe-id=%(partner_id)s>%(partner_name)s</a> that didn't have any directory "
+"status <strong>failed</strong>.<br/>Error: %(err)s."
 msgstr ""
-"La synchro annuaire de l'entité française <a href=# data-oe-"
-"model=res.partner data-oe-id=%(partner_id)s>%(partner_name)s</a>, qui ne "
-"disposait d'aucun statut d'annuaire, <strong>a échoué</strong>.<br/>Erreur :"
-" %(err)s."
+"La synchro annuaire de l'entité française <a href=# data-oe-model=res."
+"partner data-oe-id=%(partner_id)s>%(partner_name)s</a>, qui ne disposait "
+"d'aucun statut d'annuaire, <strong>a échoué</strong>.<br/>Erreur : %(err)s."
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_log__type__directory_all
@@ -1150,8 +1151,10 @@ msgstr "En litige"
 
 #. module: l10n_fr_einvoicing
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_einvoicing_account_move_cancel_form
-msgid "Do you want to send the rejection event?"
-msgstr "Voulez-vous envoyer l'évènement Rejeté ?"
+msgid "Do you want to send the rejection event for this vendor bill/refund?"
+msgstr ""
+"Voulez-vous envoyer l'événement de rejet pour cette facture/cet avoir "
+"fournisseur ?"
 
 #. module: l10n_fr_einvoicing
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_einvoicing_account_move_cancel_form
@@ -1234,8 +1237,8 @@ msgstr "Nom de l'entité dans l'annuaire"
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/res_company.py:0
 msgid ""
-"Entity type is not set on partner '%s'. On that partner, click on the button"
-" 'Directory Sync'."
+"Entity type is not set on partner '%s'. On that partner, click on the button "
+"'Directory Sync'."
 msgstr ""
 "Le type d'entité n'est pas renseigné sur le partenaire '%s'. Sur ce "
 "partenaire, cliquez sur le bouton 'Synchro annuaire'."
@@ -1305,12 +1308,14 @@ msgstr "Date d'expiration"
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__profile__extended-ctc-fr
 msgid "Extended-CTC-FR"
-msgstr ""
+msgstr "Extended-CTC-FR"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.actions.server,name:l10n_fr_einvoicing.fr_directory_sync_invoice_redirect_warning
 msgid "FR directory sync from Invoice used by Redirect Warning"
 msgstr ""
+"Synchro annuaire FR depuis la facture, utilisée par l'avertissement de "
+"redirection"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model,name:l10n_fr_einvoicing.model_fr_einvoicing_company_directory_sync
@@ -1353,22 +1358,17 @@ msgstr "Affacturée"
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__syntax__factur-x
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__res_company__fr_ctc_send_invoice_format__facturx
 msgid "Factur-X"
-msgstr ""
-
-#. module: l10n_fr_einvoicing
-#: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_flow__failed_message_ids
-msgid "Failed Messages"
-msgstr "Messages en erreur"
+msgstr "Factur-X"
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/account_move.py:0
 msgid ""
-"Failed to get the readable version of vendor bill/refund %(invoice)s. Error:"
-" %(err)s"
+"Failed to get the readable version of vendor bill/refund %(invoice)s. Error: "
+"%(err)s"
 msgstr ""
-"Échec lors de la récupération du lisible de la facture/avoir "
-"fournisseur %(invoice)s. Erreur : %(err)s"
+"Échec lors de la récupération du lisible de la facture/avoir fournisseur "
+"%(invoice)s. Erreur : %(err)s"
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -1397,8 +1397,7 @@ msgstr ""
 #. module: l10n_fr_einvoicing
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/account_move.py:0
-msgid ""
-"Failed to query the directory for partner '%(partner)s'. Error: %(err)s"
+msgid "Failed to query the directory for partner '%(partner)s'. Error: %(err)s"
 msgstr ""
 "Échec de la requête d'annuaire avec le partenaire '%(partner)s'. Erreur : "
 "%(err)s"
@@ -1410,9 +1409,8 @@ msgid ""
 "Failed to sync directory for partner <a href=# data-oe-model=res.partner "
 "data-oe-id=%(partner_id)s>%(partner_name)s</a>.<br/>Error: %(err)s"
 msgstr ""
-"Échec de la synchro annuaire pour le partenaire <a href=# data-oe-"
-"model=res.partner data-oe-id=%(partner_id)s>%(partner_name)s</a>.<br/>Erreur"
-" : %(err)s"
+"Échec de la synchro annuaire pour le partenaire <a href=# data-oe-model=res."
+"partner data-oe-id=%(partner_id)s>%(partner_name)s</a>.<br/>Erreur : %(err)s"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_log__status__failure
@@ -1614,7 +1612,7 @@ msgstr "A un message"
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_log__id
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_token__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -1650,25 +1648,26 @@ msgstr "Si activé, de nouveaux messages nécessitent votre attention."
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields,help:l10n_fr_einvoicing.field_fr_einvoicing_flow__message_has_error
+#: model:ir.model.fields,help:l10n_fr_einvoicing.field_fr_einvoicing_flow__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Si activé, des messages ont une erreur d'envoi."
 
 #. module: l10n_fr_einvoicing
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.res_config_settings_view_form
 msgid ""
-"If enabled, Odoo will automatically download an readable invoice in PDF from"
-" the AP when the vendor bill has been received in UBL or CII without a PDF "
+"If enabled, Odoo will automatically download an readable invoice in PDF from "
+"the AP when the vendor bill has been received in UBL or CII without a PDF "
 "invoice inside the XML invoice."
 msgstr ""
 "Si cette option est activée, Odoo téléchargera automatiquement une facture "
-"lisible en PDF auprès de la Plateforme Agréée quand la facture fournisseur "
-"a été reçue en UBL ou CII sans PDF intégré dans le XML de la facture."
+"lisible en PDF auprès de la Plateforme Agréée quand la facture fournisseur a "
+"été reçue en UBL ou CII sans PDF intégré dans le XML de la facture."
 
 #. module: l10n_fr_einvoicing
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.res_config_settings_view_form
 msgid ""
-"If enabled, Odoo will automatically reverse an invoice on which a refused or"
-" rejected event has been received. The reversed invoice will be an internal "
+"If enabled, Odoo will automatically reverse an invoice on which a refused or "
+"rejected event has been received. The reversed invoice will be an internal "
 "refund/invoice"
 msgstr ""
 "Si cochée, lors de la réception d'un événement Refusée ou Rejetée pour une "
@@ -1718,7 +1717,7 @@ msgstr "Entitée privée assujettie à la TVA inactive"
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_event__infos
 msgid "Infos"
-msgstr ""
+msgstr "Infos"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_account_move_reversal__fr_einvoicing_internal
@@ -1751,8 +1750,8 @@ msgid ""
 "Invoice '%(invoice)s' is for a public entity and will be routed to Chorus "
 "Pro, so company '%(company)s' must have a SIRET."
 msgstr ""
-"La facture '%(invoice)s' est adressée à une entité du secteur public et sera"
-" envoyée vers Chorus Pro, donc la société '%(company)s' doit avoir un SIRET."
+"La facture '%(invoice)s' est adressée à une entité du secteur public et sera "
+"envoyée vers Chorus Pro, donc la société '%(company)s' doit avoir un SIRET."
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -1836,7 +1835,7 @@ msgstr "Émise par la plateforme"
 #. module: l10n_fr_einvoicing
 #: model:ir.model,name:l10n_fr_einvoicing.model_account_journal
 msgid "Journal"
-msgstr ""
+msgstr "Journal"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model,name:l10n_fr_einvoicing.model_account_move
@@ -1919,14 +1918,24 @@ msgid "Last update of the flow"
 msgstr "Dernière mise à jour du flux"
 
 #. module: l10n_fr_einvoicing
+#: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__statetransactionreportlc
+msgid "Life Cycle Transaction Report to PPF"
+msgstr "Cycle de vie du rapport de transaction vers le PPF"
+
+#. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__customerinvoicelc
 msgid "Life Cycle for Customer Invoice/Refund"
 msgstr "Cycle de vie de la facture/avoir client"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__statecustomerinvoicelc
-msgid "Life Cycle for Customer Invoice/Refund sent to Chorus Pro"
-msgstr "Cycle de vie de la facture/avoir client envoyés à Chorus Pro"
+msgid "Life Cycle for Customer Invoice/Refund to PPF"
+msgstr "Cycle de vie de la facture/avoir client vers le PPF"
+
+#. module: l10n_fr_einvoicing
+#: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__statepaymentreportlc
+msgid "Life Cycle for Payment Report to PPF"
+msgstr "Cycle de vie du rapport de paiement vers le PPF"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__supplierinvoicelc
@@ -1935,8 +1944,8 @@ msgstr "Cycle de vie de la facture/avoir fournisseur"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__statesupplierinvoicelc
-msgid "Life Cycle for Supplier Invoice/Refund from Chorus Pro"
-msgstr "Cycle de vie de la facture/avoir fournisseur venant de Chorus Pro"
+msgid "Life Cycle for Supplier Invoice/Refund to PPF"
+msgstr "Cycle de vie de la facture/avoir fournisseur vers le PPF"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_log__logs
@@ -1979,7 +1988,7 @@ msgstr "Erreur d'envoi du message"
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_flow__message_ids
 msgid "Messages"
-msgstr ""
+msgstr "Messages"
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -2021,8 +2030,8 @@ msgstr "Le NIC <strong>%s</strong> a été <strong>supprimé</strong>."
 #: model:ir.model.fields,help:l10n_fr_einvoicing.field_res_users__fr_directory_name
 msgid "Name of the legal entity in the eInvoicing directory for France"
 msgstr ""
-"Nom légal de l'entité dans l'annuaire de la facturation électronique pour la"
-" France"
+"Nom légal de l'entité dans l'annuaire de la facturation électronique pour la "
+"France"
 
 #. module: l10n_fr_einvoicing
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_einvoicing_log_list
@@ -2144,8 +2153,8 @@ msgid ""
 "No partner matched on invoice '%s' and no SIREN extracted from the "
 "electronic invoice."
 msgstr ""
-"Aucun contact trouvé sur la facture '%s' et pas de SIREN extrait "
-"de la facture électronique."
+"Aucun contact trouvé sur la facture '%s' et pas de SIREN extrait de la "
+"facture électronique."
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -2199,11 +2208,10 @@ msgstr "Pas dans l'annuaire PEPPOL"
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__processing_rule__undefined
 msgid ""
-"Not yet defined when in Pending state or unable to define when in Error "
-"state"
+"Not yet defined when in Pending state or unable to define when in Error state"
 msgstr ""
-"Non encore défini si à l'état en attente ou impossible à définir si à l'état"
-" erreur"
+"Non encore défini si à l'état en attente ou impossible à définir si à l'état "
+"erreur"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_flow__message_needaction_counter
@@ -2239,7 +2247,7 @@ msgstr "Nombre de messages en échec d'envoi"
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/fr_directory_line.py:0
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_flow__odoo_error_details
@@ -2300,12 +2308,12 @@ msgstr ""
 #: code:addons/l10n_fr_einvoicing/models/account_move.py:0
 msgid ""
 "On Chorus Pro, invoice attachment filenames must have %(filename_max)s "
-"caracters maximum (extension included). On invoice '%(invoice)s', attachment"
-" filename '%(filename)s' has %(filename_size)s caracters."
+"caracters maximum (extension included). On invoice '%(invoice)s', attachment "
+"filename '%(filename)s' has %(filename_size)s caracters."
 msgstr ""
-"Sur Chorus Pro, les noms de fichier des pièces jointes de facture ne doivent"
-" pas excéder %(filename_max)s caractères (extension incluse). Sur la facture"
-" '%(invoice)s', le nom de ficher de la pièce jointe '%(filename)s' fait "
+"Sur Chorus Pro, les noms de fichier des pièces jointes de facture ne doivent "
+"pas excéder %(filename_max)s caractères (extension incluse). Sur la facture "
+"'%(invoice)s', le nom de ficher de la pièce jointe '%(filename)s' fait "
 "%(filename_size)s caractères."
 
 #. module: l10n_fr_einvoicing
@@ -2315,19 +2323,23 @@ msgid ""
 "On Chorus Pro, invoice attachments must have an extension. On invoice "
 "'%(invoice)s', attachment '%(filename)s' doesn't have any extension."
 msgstr ""
-"Sur Chorus Pro, les pièces jointes des factures doivent avoir une extension."
-" Sur la facture '%(invoice)s', la pièce jointe '%(filename)s' n'a pas "
+"Sur Chorus Pro, les pièces jointes des factures doivent avoir une extension. "
+"Sur la facture '%(invoice)s', la pièce jointe '%(filename)s' n'a pas "
 "d'extension."
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/account_move.py:0
 msgid ""
-"On Chorus Pro, the allowed file extensions for invoice attachments are: %(extension_list)s.\n"
-"On invoice '%(invoice)s', attachment '%(filename)s' has extension '%(extension)s' which is not part of this list."
+"On Chorus Pro, the allowed file extensions for invoice attachments are: "
+"%(extension_list)s.\n"
+"On invoice '%(invoice)s', attachment '%(filename)s' has extension "
+"'%(extension)s' which is not part of this list."
 msgstr ""
-"Sur Chorus Pro, les extensions autorisées pour les pièces jointes de facture sont : %(extension_list)s.\n"
-"Sur la facture '%(invoice)s', la pièce jointe '%(filename)s' a l'extension '%(extension)s' qui ne fait pas partie de cette liste."
+"Sur Chorus Pro, les extensions autorisées pour les pièces jointes de facture "
+"sont : %(extension_list)s.\n"
+"Sur la facture '%(invoice)s', la pièce jointe '%(filename)s' a l'extension "
+"'%(extension)s' qui ne fait pas partie de cette liste."
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -2369,7 +2381,7 @@ msgstr "Hors périmètre (flux non réglementé)"
 #. module: l10n_fr_einvoicing
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_directory_line_form
 msgid "PEPPOL"
-msgstr ""
+msgstr "PEPPOL"
 
 #. module: l10n_fr_einvoicing
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_directory_line_search
@@ -2421,8 +2433,8 @@ msgstr "Partenaire"
 msgid ""
 "Partner '%(partner)s' SIREN %(siren)s is marked as closed in the directory."
 msgstr ""
-"Le partenaire '%(partner)s' ayant le SIREN %(siren)s est indiqué comme étant"
-" clôturé dans l'annuaire."
+"Le partenaire '%(partner)s' ayant le SIREN %(siren)s est indiqué comme étant "
+"clôturé dans l'annuaire."
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -2501,6 +2513,11 @@ msgid "Payment Received"
 msgstr "Encaissé"
 
 #. module: l10n_fr_einvoicing
+#: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__statepaymentreport
+msgid "Payment Report to PPF"
+msgstr "Rapport de paiement vers le PPF"
+
+#. module: l10n_fr_einvoicing
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_event.py:0
 msgid "Payment Sent"
@@ -2559,11 +2576,6 @@ msgstr "SIREN utilisé pour la requête"
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_users__fr_directory_siret
 msgid "Query SIRET"
 msgstr "SIRET utilisé pour la requête"
-
-#. module: l10n_fr_einvoicing
-#: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_flow__rating_ids
-msgid "Ratings"
-msgstr "Notations"
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -2667,7 +2679,7 @@ msgstr "Erreur de routage"
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_directory_line__type__siren
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_directory_line_search
 msgid "SIREN"
-msgstr ""
+msgstr "SIREN"
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -2682,11 +2694,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
 msgid ""
-"SIREN <strong>%(siren)s</strong> is not consistent with VAT "
-"<strong>%(vat)s</strong>: <strong>SIREN has been removed</strong>."
+"SIREN <strong>%(siren)s</strong> is not consistent with VAT <strong>%(vat)s</"
+"strong>: <strong>SIREN has been removed</strong>."
 msgstr ""
-"Le SIREN <strong>%(siren)s</strong> n'est pas cohérent avec le numéro de TVA"
-" <strong>%(vat)s</strong> : <strong>le SIREN a été retiré</strong>."
+"Le SIREN <strong>%(siren)s</strong> n'est pas cohérent avec le numéro de TVA "
+"<strong>%(vat)s</strong> : <strong>le SIREN a été retiré</strong>."
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -2720,8 +2732,8 @@ msgstr "Le SIREN n'est pas défini pour le partenaire '%s'."
 #: model:ir.model.fields,help:l10n_fr_einvoicing.field_res_partner__fr_directory_siren
 #: model:ir.model.fields,help:l10n_fr_einvoicing.field_res_users__fr_directory_siren
 msgid ""
-"SIREN used to query the directory. Field used to check that the SIREN hasn't"
-" been changed on the partner."
+"SIREN used to query the directory. Field used to check that the SIREN hasn't "
+"been changed on the partner."
 msgstr ""
 "SIREN utilisé pour interroger l'annuaire. Champ permettant de vérifier que "
 "le SIREN n'a pas été modifié sur le partenaire."
@@ -2731,17 +2743,17 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_directory_line__type__siret
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_directory_line_search
 msgid "SIRET"
-msgstr ""
+msgstr "SIRET"
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
 msgid ""
-"SIRET %(siret)s is invalid and SIREN extracted from it is invalid too. SIRET"
-" has been emptied."
+"SIRET %(siret)s is invalid and SIREN extracted from it is invalid too. SIRET "
+"has been emptied."
 msgstr ""
-"Le SIRET %(siret)s est invalide et le SIREN extrait à partir de ce SIRET est"
-" également invalide. Le SIRET a été retiré."
+"Le SIRET %(siret)s est invalide et le SIREN extrait à partir de ce SIRET est "
+"également invalide. Le SIRET a été retiré."
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -2768,8 +2780,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
 msgid ""
-"SIRET (%(siret)s) was inconsistent with SIREN (%(siren)s) and NIC (%(nic)s)."
-" The 3 fields have been emptied."
+"SIRET (%(siret)s) was inconsistent with SIREN (%(siren)s) and NIC (%(nic)s). "
+"The 3 fields have been emptied."
 msgstr ""
 "Le SIRET (%(siret)s) est incohérent avec le SIREN (%(siren)s) et le NIC "
 "(%(nic)s). Les 3 champs ont été vidés."
@@ -2803,16 +2815,21 @@ msgstr ""
 #: model:ir.model.fields,help:l10n_fr_einvoicing.field_res_partner__fr_directory_siret
 #: model:ir.model.fields,help:l10n_fr_einvoicing.field_res_users__fr_directory_siret
 msgid ""
-"SIRET used to query the directory. Field used to check that the SIRET hasn't"
-" been changed on a public sector entity."
+"SIRET used to query the directory. Field used to check that the SIRET hasn't "
+"been changed on a public sector entity."
 msgstr ""
-"SIRET utilisé pour interroger l'annuaire. Ce champ permet de vérifier que le"
-" SIRET d'une entité du secteur public n'a pas été modifié."
+"SIRET utilisé pour interroger l'annuaire. Ce champ permet de vérifier que le "
+"SIRET d'une entité du secteur public n'a pas été modifié."
+
+#. module: l10n_fr_einvoicing
+#: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_flow__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Erreur d'envoi SMS"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__res_company__fr_ctc_accredited_platform__superpdp
 msgid "SUPER PDP"
-msgstr ""
+msgstr "SUPER PDP"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_company_directory_sync__state__select_default_dir_line
@@ -2872,7 +2889,7 @@ msgstr "SIREN mis à %(siren)s depuis le SIRET %(siret)s."
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_account_move_reversal__show_fr_einvoicing_internal
 msgid "Show Fr Einvoicing Internal"
-msgstr ""
+msgstr "Afficher la facturation électronique FR interne"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_partner__fr_directory_line_show
@@ -2994,14 +3011,13 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/account_move.py:0
 msgid ""
-"Successful directory sync of the french entity <a href=# data-oe-"
-"model=res.partner data-oe-id=%(partner_id)s>%(partner_name)s</a> that didn't"
-" have any directory status. New directory status: "
-"<strong>%(new_entity_type)s</strong>."
+"Successful directory sync of the french entity <a href=# data-oe-model=res."
+"partner data-oe-id=%(partner_id)s>%(partner_name)s</a> that didn't have any "
+"directory status. New directory status: <strong>%(new_entity_type)s</strong>."
 msgstr ""
-"Synchro annuaire réussie pour l'entité française <a href=# data-oe-"
-"model=res.partner data-oe-id=%(partner_id)s>%(partner_name)s</a> qui ne "
-"disposait d'aucun statut d'annuaire. Nouveau statut d'annuaire : "
+"Synchro annuaire réussie pour l'entité française <a href=# data-oe-model=res."
+"partner data-oe-id=%(partner_id)s>%(partner_name)s</a> qui ne disposait "
+"d'aucun statut d'annuaire. Nouveau statut d'annuaire : "
 "<strong>%(new_entity_type)s</strong>."
 
 #. module: l10n_fr_einvoicing
@@ -3015,6 +3031,11 @@ msgstr "Suffixe"
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__supplierinvoice
 msgid "Supplier Invoice/Refund"
 msgstr "Facture/avoir fournisseur"
+
+#. module: l10n_fr_einvoicing
+#: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__statesupplierinvoice
+msgid "Supplier Invoice/Refund to PPF"
+msgstr "Facture/avoir fournisseur vers le PPF"
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -3108,8 +3129,7 @@ msgstr ""
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields,help:l10n_fr_einvoicing.field_fr_directory_line__company_id
 msgid "The directory line has the same company as the partner."
-msgstr ""
-"La ligne d'annuaire est rattachée à la même société que le partenaire."
+msgstr "La ligne d'annuaire est rattachée à la même société que le partenaire."
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -3126,9 +3146,9 @@ msgid ""
 "The directory status of %s is <strong>Private VAT Registered</strong> but "
 "Odoo didn't get any active directory line. This should not happen."
 msgstr ""
-"Le statut d'annuaire de %s est <strong>entitée privée assujettie à la "
-"TVA</strong> mais Odoo n'a pas pu récupérer de ligne d'annuaire active. Cela"
-" ne devrait pas se produire."
+"Le statut d'annuaire de %s est <strong>entitée privée assujettie à la TVA</"
+"strong> mais Odoo n'a pas pu récupérer de ligne d'annuaire active. Cela ne "
+"devrait pas se produire."
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -3140,9 +3160,11 @@ msgstr "Le statut d'annuaire de '%s' est déjà correct."
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
 msgid ""
-"The entity has a valid SIREN (%(siren)s)but its VAT number (%(vat)s) doesn't"
-" start with 'FR', so it's VAT number has been removed."
+"The entity has a valid SIREN (%(siren)s)but its VAT number (%(vat)s) doesn't "
+"start with 'FR', so it's VAT number has been removed."
 msgstr ""
+"L'entité a un SIREN valide (%(siren)s) mais son numéro de TVA (%(vat)s) ne "
+"commence pas par « FR » : il a donc été supprimé."
 
 #. module: l10n_fr_einvoicing
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.onboarding_failure
@@ -3150,9 +3172,8 @@ msgid ""
 "The exact reason has been written in the Odoo server logs. Contact support "
 "for technical investigation."
 msgstr ""
-"La raison exacte a été consignée dans les journaux du serveur Odoo. Veuillez"
-" contacter votre administrateur pour qu'une analyse technique soit "
-"effectuée."
+"La raison exacte a été consignée dans les journaux du serveur Odoo. Veuillez "
+"contacter votre administrateur pour qu'une analyse technique soit effectuée."
 
 #. module: l10n_fr_einvoicing
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.view_partner_form
@@ -3161,10 +3182,10 @@ msgid ""
 "sync, do you want to continue? Please verify that no directory lines has "
 "been used on a document."
 msgstr ""
-"Ce bouton supprime les lignes d'annuaire de ce partenaire et réinitialise le"
-" siren utilisé pour la synchronisation de l'annuaire, êtes vous sr de "
-"vouloir continuer ? Veuillez vérifier qu'aucune ligne n'a été utilisée sur "
-"un document."
+"Ce bouton supprime les lignes d'annuaire de ce partenaire et réinitialise le "
+"siren utilisé pour la synchronisation de l'annuaire, êtes vous sr de vouloir "
+"continuer ? Veuillez vérifier qu'aucune ligne n'a été utilisée sur un "
+"document."
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.constraint,message:l10n_fr_einvoicing.constraint_fr_einvoicing_token_unique_company
@@ -3187,6 +3208,11 @@ msgid "This identifier already exists for this partner!"
 msgstr "Cet identifiant existe déjà pour ce partenaire !"
 
 #. module: l10n_fr_einvoicing
+#: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__statetransactionreport
+msgid "Transaction Report to PPF"
+msgstr "Rapport de transaction vers le PPF"
+
+#. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_directory_line__type
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_event_manual__move_type
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_flow__type
@@ -3195,7 +3221,7 @@ msgstr "Cet identifiant existe déjà pour ce partenaire !"
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_einvoicing_flow_search
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_einvoicing_log_search
 msgid "Type"
-msgstr ""
+msgstr "Type"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields,help:l10n_fr_einvoicing.field_fr_einvoicing_flow__activity_exception_decoration
@@ -3221,6 +3247,12 @@ msgid "Unacceptable"
 msgstr "Irrecevable"
 
 #. module: l10n_fr_einvoicing
+#: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__profile__undefined
+#: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__undefined
+msgid "Undefined"
+msgstr "Indéfini"
+
+#. module: l10n_fr_einvoicing
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_event.py:0
 msgid "Undisclosed Factored"
@@ -3229,7 +3261,7 @@ msgstr "Affacturage confidentiel"
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__syntax__ubl
 msgid "Universal Business Language (UBL)"
-msgstr ""
+msgstr "Universal Business Language (UBL)"
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_directory_line__state__upcoming
@@ -3297,6 +3329,11 @@ msgid "Vendor Bill Created"
 msgstr "Facture fournisseur créée"
 
 #. module: l10n_fr_einvoicing
+#: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_account_move_cancel__move_id
+msgid "Vendor Bill/Refund"
+msgstr "Facture/avoir fournisseur"
+
+#. module: l10n_fr_einvoicing
 #: model:mail.activity.type,name:l10n_fr_einvoicing.warning_invoice_event_mail_activity_type
 msgid "Warning/danger invoice event received"
 msgstr "Réception d'un événement Avertissement/Danger lié à une facture"
@@ -3352,8 +3389,8 @@ msgid ""
 "%(details)s"
 msgstr ""
 "Vous ne pouvez pas supprimer la ou les ligne(s) d'annuaire suivante(s), car "
-"elles sont utilisées sur des documents. Sélectionnez d'abord une autre "
-"ligne d'annuaire sur ces documents.\n"
+"elles sont utilisées sur des documents. Sélectionnez d'abord une autre ligne "
+"d'annuaire sur ces documents.\n"
 "\n"
 "%(details)s"
 
@@ -3364,8 +3401,8 @@ msgid ""
 "You cannot reset to draft '%s' because it is linked to an eInvoicing flow "
 "that has already been generated."
 msgstr ""
-"Vous ne pouvez pas remettre en brouillon la facture '%s' car elle est liée à"
-" un flux de facturation qui a été généré."
+"Vous ne pouvez pas remettre en brouillon la facture '%s' car elle est liée à "
+"un flux de facturation qui a été généré."
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -3408,8 +3445,8 @@ msgid ""
 "the vendor bill temporarily, you should create an event 'Disputed'."
 msgstr ""
 "Vous devez confirmer le refus de la facture/avoir fournisseur, ou cliquer "
-"sur Annuler. Rappel : ce refus est définitif. En revanche, si vous souhaitez"
-" bloquer temporairement la facture fournisseur, vous devriez créer un "
+"sur Annuler. Rappel : ce refus est définitif. En revanche, si vous souhaitez "
+"bloquer temporairement la facture fournisseur, vous devriez créer un "
 "événement 'En litige'."
 
 #. module: l10n_fr_einvoicing

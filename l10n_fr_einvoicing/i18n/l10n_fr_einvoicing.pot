@@ -6,8 +6,6 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 15:21+0000\n"
-"PO-Revision-Date: 2026-11-04 15:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -214,16 +212,6 @@ msgstr ""
 #. module: l10n_fr_einvoicing
 #: model:ir.model,name:l10n_fr_einvoicing.model_account_move_reversal
 msgid "Account Move Reversal"
-msgstr ""
-
-#. module: l10n_fr_einvoicing
-#: model:ir.actions.act_window,name:l10n_fr_einvoicing.fr_einvoicing_account_move_cancel_action
-msgid "Account move cancel"
-msgstr ""
-
-#. module: l10n_fr_einvoicing
-#: model:ir.model,name:l10n_fr_einvoicing.model_fr_einvoicing_account_move_cancel
-msgid "Account move cancellation in fr einvoicing"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
@@ -556,6 +544,11 @@ msgid "Cancel Justification"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
+#: model:ir.actions.act_window,name:l10n_fr_einvoicing.fr_einvoicing_account_move_cancel_action
+msgid "Cancel Vendor Bill"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
 #: model:ir.model,name:l10n_fr_einvoicing.model_fr_einvoicing_flow_cancel
 msgid "Cancel an eInvoicing Flow"
 msgstr ""
@@ -602,12 +595,8 @@ msgid "Client Credentials"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
-#: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_config_settings__fr_ctc_client_id
-msgid "Client ID"
-msgstr ""
-
-#. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_company__fr_ctc_client_id
+#: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_config_settings__fr_ctc_client_id
 msgid "Client ID for AP"
 msgstr ""
 
@@ -740,6 +729,11 @@ msgid "Confirm Required"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
+#: model:ir.model,name:l10n_fr_einvoicing.model_fr_einvoicing_account_move_cancel
+msgid "Confirm generation of rejection event upon vendor bill cancellation"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
 #: model:ir.model,name:l10n_fr_einvoicing.model_res_partner
 msgid "Contact"
 msgstr ""
@@ -816,13 +810,13 @@ msgid "Customer Directory Entity Type"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
-#: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__stateinvoice
-msgid "Customer Invoice To Chorus ???"
+#: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__customerinvoice
+msgid "Customer Invoice/Refund"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
-#: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__customerinvoice
-msgid "Customer Invoice/Refund"
+#: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__statecustomerinvoice
+msgid "Customer Invoice/Refund to PPF"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
@@ -1066,7 +1060,7 @@ msgstr ""
 
 #. module: l10n_fr_einvoicing
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_einvoicing_account_move_cancel_form
-msgid "Do you want to send the rejection event?"
+msgid "Do you want to send the rejection event for this vendor bill/refund?"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
@@ -1258,11 +1252,6 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__syntax__factur-x
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__res_company__fr_ctc_send_invoice_format__facturx
 msgid "Factur-X"
-msgstr ""
-
-#. module: l10n_fr_einvoicing
-#: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_flow__failed_message_ids
-msgid "Failed Messages"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
@@ -1542,6 +1531,7 @@ msgstr ""
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields,help:l10n_fr_einvoicing.field_fr_einvoicing_flow__message_has_error
+#: model:ir.model.fields,help:l10n_fr_einvoicing.field_fr_einvoicing_flow__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr ""
 
@@ -1802,13 +1792,23 @@ msgid "Last update of the flow"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
+#: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__statetransactionreportlc
+msgid "Life Cycle Transaction Report to PPF"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__customerinvoicelc
 msgid "Life Cycle for Customer Invoice/Refund"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__statecustomerinvoicelc
-msgid "Life Cycle for Customer Invoice/Refund sent to Chorus Pro"
+msgid "Life Cycle for Customer Invoice/Refund to PPF"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__statepaymentreportlc
+msgid "Life Cycle for Payment Report to PPF"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
@@ -1818,7 +1818,7 @@ msgstr ""
 
 #. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__statesupplierinvoicelc
-msgid "Life Cycle for Supplier Invoice/Refund from Chorus Pro"
+msgid "Life Cycle for Supplier Invoice/Refund to PPF"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
@@ -2333,6 +2333,11 @@ msgid "Payment Received"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
+#: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__statepaymentreport
+msgid "Payment Report to PPF"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_event.py:0
 msgid "Payment Sent"
@@ -2388,11 +2393,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_partner__fr_directory_siret
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_res_users__fr_directory_siret
 msgid "Query SIRET"
-msgstr ""
-
-#. module: l10n_fr_einvoicing
-#: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_flow__rating_ids
-msgid "Ratings"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
@@ -2611,6 +2611,11 @@ msgid ""
 msgstr ""
 
 #. module: l10n_fr_einvoicing
+#: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_flow__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__res_company__fr_ctc_accredited_platform__superpdp
 msgid "SUPER PDP"
 msgstr ""
@@ -2808,6 +2813,11 @@ msgid "Supplier Invoice/Refund"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
+#: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__statesupplierinvoice
+msgid "Supplier Invoice/Refund to PPF"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_event.py:0
 msgid "Suspended"
@@ -2954,6 +2964,11 @@ msgid "This identifier already exists for this partner!"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
+#: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__statetransactionreport
+msgid "Transaction Report to PPF"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_directory_line__type
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_event_manual__move_type
 #: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_flow__type
@@ -2985,6 +3000,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_event.py:0
 msgid "Unacceptable"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__profile__undefined
+#: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__type__undefined
+msgid "Undefined"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
@@ -3057,6 +3078,11 @@ msgid "Vendor Bill Created"
 msgstr ""
 
 #. module: l10n_fr_einvoicing
+#: model:ir.model.fields,field_description:l10n_fr_einvoicing.field_fr_einvoicing_account_move_cancel__move_id
+msgid "Vendor Bill/Refund"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
 #: model:mail.activity.type,name:l10n_fr_einvoicing.warning_invoice_event_mail_activity_type
 msgid "Warning/danger invoice event received"
 msgstr ""
@@ -3106,8 +3132,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/fr_directory_line.py:0
 msgid ""
-"You cannot delete the following directory line(s) because they are used on "
-"documents. Select another directory line on those documents first.\n"
+"You cannot delete the following directory line(s) because they are used on documents. Select another directory line on those documents first.\n"
 "\n"
 "%(details)s"
 msgstr ""

@@ -29,9 +29,8 @@ msgid ""
 "%(mline_url)s Total VAT Amount %(vat_amount_fmt)s ; %(product_pct_fmt)s%% "
 "goods → VAT Amount %(product_vat_amount_fmt)s"
 msgstr ""
-"%(mline_url)s Total de TVA %(vat_amount_fmt)s ; "
-"%(product_pct_fmt)s%% des biens → Montant de TVA "
-"%(product_vat_amount_fmt)s"
+"%(mline_url)s Total de TVA %(vat_amount_fmt)s ; %(product_pct_fmt)s%% des "
+"biens → Montant de TVA %(product_vat_amount_fmt)s"
 
 #. module: l10n_fr_ereporting
 #. odoo-python
@@ -40,8 +39,8 @@ msgid ""
 "%(mline_url)s Total VAT Amount %(vat_amount_fmt)s ; %(service_pct_fmt)s%% "
 "services → VAT Amount %(service_vat_amount_fmt)s"
 msgstr ""
-"%(mline_url)s Total de TVA %(vat_amount_fmt)s; "
-"%(service_pct_fmt)s%% services → Montant de TVA %(service_vat_amount_fmt)s"
+"%(mline_url)s Total de TVA %(vat_amount_fmt)s; %(service_pct_fmt)s%% "
+"services → Montant de TVA %(service_vat_amount_fmt)s"
 
 #. module: l10n_fr_ereporting
 #. odoo-python
@@ -63,23 +62,38 @@ msgstr "(pas de partenaire)"
 
 #. module: l10n_fr_ereporting
 #: model:ir.model.fields.selection,name:l10n_fr_ereporting.selection__res_company__fr_ctc_ereporting_deadline_days__1
-msgid "1 day before Deadline"
-msgstr "1 jour avant la date limite"
+msgid "1 day before Deadline (not enough for SUPER PDP)"
+msgstr "1 jour avant l'échéance (insuffisant pour SUPER PDP)"
 
 #. module: l10n_fr_ereporting
 #: model:ir.model.fields.selection,name:l10n_fr_ereporting.selection__res_company__fr_ctc_ereporting_deadline_days__2
-msgid "2 days before Deadline"
-msgstr "2 jours avant la date limite"
+msgid "2 days before Deadline (not enough for SUPER PDP)"
+msgstr "2 jours avant l'échéance (insuffisant pour SUPER PDP)"
 
 #. module: l10n_fr_ereporting
 #: model:ir.model.fields.selection,name:l10n_fr_ereporting.selection__res_company__fr_ctc_ereporting_deadline_days__3
-msgid "3 days before Deadline"
-msgstr "3 jours avant la date limite"
+msgid "3 days before Deadline (not enough for SUPER PDP)"
+msgstr "3 jours avant l'échéance (insuffisant pour SUPER PDP)"
 
 #. module: l10n_fr_ereporting
 #: model:ir.model.fields.selection,name:l10n_fr_ereporting.selection__res_company__fr_ctc_ereporting_deadline_days__4
-msgid "4 days before Deadline"
-msgstr "4 jours avant la date limite"
+msgid "4 days before Deadline (not enough for SUPER PDP)"
+msgstr "4 jours avant l'échéance (insuffisant pour SUPER PDP)"
+
+#. module: l10n_fr_ereporting
+#: model:ir.model.fields.selection,name:l10n_fr_ereporting.selection__res_company__fr_ctc_ereporting_deadline_days__5
+msgid "5 days before Deadline"
+msgstr "5 jours avant l'échéance"
+
+#. module: l10n_fr_ereporting
+#: model:ir.model.fields.selection,name:l10n_fr_ereporting.selection__res_company__fr_ctc_ereporting_deadline_days__6
+msgid "6 days before Deadline"
+msgstr "6 jours avant l'échéance"
+
+#. module: l10n_fr_ereporting
+#: model:ir.model.fields.selection,name:l10n_fr_ereporting.selection__res_company__fr_ctc_ereporting_deadline_days__7
+msgid "7 days before Deadline"
+msgstr "7 jours avant l'échéance"
 
 #. module: l10n_fr_ereporting
 #: model:mail.template,body_html:l10n_fr_ereporting.fr_ereporting_mail_template
@@ -95,6 +109,7 @@ msgid ""
 "'selection')['fr_vat_periodicity']['selection'])[object."
 "fr_vat_periodicity]\"/>\n"
 "                </strong>.</p>\n"
+"                <p/>\n"
 "                <table style=\"border-spacing: 0; border-collapse: collapse; "
 "width: 100%; text-align: center;\">\n"
 "                    <tr>\n"
@@ -135,6 +150,7 @@ msgid ""
 "                        </tr>\n"
 "                    </t>\n"
 "                </table>\n"
+"                <p/>\n"
 "                <p style=\"margin: 0px; padding: 0px; font-size: 10px; font-"
 "family: 'Courier New', Courier, Prestige, monospace\" data-o-mail-"
 "quote=\"1\">\n"
@@ -147,14 +163,15 @@ msgstr ""
 "<div style=\"margin: 0px; padding: 0px;\" data-o-mail-quote-"
 "container=\"1\">\n"
 "                <p style=\"margin: 0px; padding: 0px; font-size: 12px; font-"
-"family: Arial, Helvetica, sans-serif\">Veuillez trouver ci-dessous les actions effectuées "
+"family: Arial, Helvetica, sans-serif\">Voici les actions effectuées "
 "automatiquement pour le e-Reporting de la société <strong>\n"
 "                    <t t-out=\"object.display_name\"/>\n"
-"                </strong> configurée avec une périodicité de TVA <strong>\n"
+"                </strong>, dont la périodicité de TVA est <strong>\n"
 "                    <t t-out=\"dict(object.fields_get('fr_vat_periodicity', "
 "'selection')['fr_vat_periodicity']['selection'])[object."
 "fr_vat_periodicity]\"/>\n"
 "                </strong>.</p>\n"
+"                <p/>\n"
 "                <table style=\"border-spacing: 0; border-collapse: collapse; "
 "width: 100%; text-align: center;\">\n"
 "                    <tr>\n"
@@ -195,11 +212,12 @@ msgstr ""
 "                        </tr>\n"
 "                    </t>\n"
 "                </table>\n"
+"                <p/>\n"
 "                <p style=\"margin: 0px; padding: 0px; font-size: 10px; font-"
 "family: 'Courier New', Courier, Prestige, monospace\" data-o-mail-"
 "quote=\"1\">\n"
 "-- <br data-o-mail-quote=\"1\"/>\n"
-"E-mail automatique envoyé par Odoo.\n"
+"Courriel envoyé automatiquement par Odoo.\n"
 "</p>\n"
 "            </div>\n"
 "        "
@@ -211,8 +229,8 @@ msgid ""
 "<strong>Base Amount</strong> = VAT Amount %(vat_amount_fmt)s / VAT Rate "
 "%(vat_rate_fmt)s%% = %(base_amount_fmt)s"
 msgstr ""
-"<strong>Base</strong> = Montant de TVA %(vat_amount_fmt)s / "
-"Taux de TVA %(vat_rate_fmt)s%% = %(base_amount_fmt)s"
+"<strong>Base</strong> = Montant de TVA %(vat_amount_fmt)s / Taux de TVA "
+"%(vat_rate_fmt)s%% = %(base_amount_fmt)s"
 
 #. module: l10n_fr_ereporting
 #: model:ir.model.fields,field_description:l10n_fr_ereporting.field_fr_ereporting__message_needaction
@@ -261,8 +279,8 @@ msgid ""
 "An eReporting with the same type and same start date already exists in this "
 "company."
 msgstr ""
-"Un e-Reporting du même type et ayant la même date de début existe "
-"déjà dans cette société."
+"Un e-Reporting du même type et ayant la même date de début existe déjà dans "
+"cette société."
 
 #. module: l10n_fr_ereporting
 #: model_terms:ir.ui.view,arch_db:l10n_fr_ereporting.fr_ereporting_form
@@ -411,9 +429,9 @@ msgid ""
 "it is not reconciled with a sale journal entry, so we can't know the VAT "
 "rate(s)."
 msgstr ""
-"Le paiement client n° %(amount)s daté du %(date)s %(partner)s est ignoré "
-"car il n'est pas lettré avec une pièce comptable de vente ; "
-"il n'est donc pas possible de connaître le(s) taux de TVA."
+"Le paiement client n° %(amount)s daté du %(date)s %(partner)s est ignoré car "
+"il n'est pas lettré avec une pièce comptable de vente ; il n'est donc pas "
+"possible de connaître le(s) taux de TVA."
 
 #. module: l10n_fr_ereporting
 #: model:ir.model.fields,field_description:l10n_fr_ereporting.field_fr_ereporting_transaction__date
@@ -426,8 +444,7 @@ msgstr "Date"
 #: model:ir.model.fields,field_description:l10n_fr_ereporting.field_res_company__fr_ctc_ereporting_deadline_days
 #: model:ir.model.fields,field_description:l10n_fr_ereporting.field_res_config_settings__fr_ctc_ereporting_deadline_days
 msgid "Day when e-Reporting is auto-Generated and Transmitted"
-msgstr ""
-"Jour où le e-reporting est générée automatiquement et transmis"
+msgstr "Jour où le e-reporting est générée automatiquement et transmis"
 
 #. module: l10n_fr_ereporting
 #: model:ir.model.fields,field_description:l10n_fr_ereporting.field_fr_ereporting__deadline_date
@@ -461,6 +478,12 @@ msgid "End Date"
 msgstr "Date de fin"
 
 #. module: l10n_fr_ereporting
+#: model:ir.model.fields,field_description:l10n_fr_ereporting.field_fr_ereporting__event_ids
+#: model_terms:ir.ui.view,arch_db:l10n_fr_ereporting.fr_ereporting_form
+msgid "Events"
+msgstr "Événements"
+
+#. module: l10n_fr_ereporting
 #: model:mail.template,subject:l10n_fr_ereporting.fr_ereporting_mail_template
 msgid "FR e-Reporting for {{object.name}}"
 msgstr "e-Reporting FR pour {{object.name}}"
@@ -474,6 +497,26 @@ msgstr "e-Reporting FR : génération automatique et envoi"
 #: model:mail.template,name:l10n_fr_ereporting.fr_ereporting_mail_template
 msgid "FR e-Reporting: mail notification"
 msgstr "Déclaration électronique FR : notification par e-mail"
+
+#. module: l10n_fr_ereporting
+#. odoo-python
+#: code:addons/l10n_fr_ereporting/models/fr_ereporting.py:0
+msgid ""
+"Failed to generate the payment e-Reporting XML file.\n"
+"Error: %s"
+msgstr ""
+"Échec de la génération du fichier XML de e-Reporting des paiements.\n"
+"Erreur : %s"
+
+#. module: l10n_fr_ereporting
+#. odoo-python
+#: code:addons/l10n_fr_ereporting/models/fr_ereporting.py:0
+msgid ""
+"Failed to generate the transaction e-Reporting XML file.\n"
+"Error: %s"
+msgstr ""
+"Échec de la génération du fichier XML de e-Reporting des transactions.\n"
+"Erreur : %s"
 
 #. module: l10n_fr_ereporting
 #: model:ir.model.fields,field_description:l10n_fr_ereporting.field_fr_ereporting__flow_id
@@ -515,6 +558,11 @@ msgstr "Fr e-Reporting des paiements"
 #: model:ir.model.fields,field_description:l10n_fr_ereporting.field_fr_ereporting_transaction_rate__fr_ereporting_transaction_id
 msgid "Fr Ereporting Transaction"
 msgstr "Fr e-Reporting des transactions"
+
+#. module: l10n_fr_ereporting
+#: model:ir.model,name:l10n_fr_ereporting.model_fr_einvoicing_flow
+msgid "France eInvoicing Flows"
+msgstr "Flux de facturation électronique pour la France"
 
 #. module: l10n_fr_ereporting
 #: model:ir.actions.act_window,name:l10n_fr_ereporting.fr_ereporting_action
@@ -601,6 +649,7 @@ msgstr "Si activé, de nouveaux messages nécessitent votre attention."
 
 #. module: l10n_fr_ereporting
 #: model:ir.model.fields,help:l10n_fr_ereporting.field_fr_ereporting__message_has_error
+#: model:ir.model.fields,help:l10n_fr_ereporting.field_fr_ereporting__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "Si activé, des messages ont une erreur d'envoi."
 
@@ -617,8 +666,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_fr_ereporting/models/fr_ereporting.py:0
 msgid "In company '%s', there is no cash journal nor bank journal."
-msgstr ""
-"Dans la société '%s', il n'y a aucun journal de caisse ni de banque."
+msgstr "Dans la société '%s', il n'y a aucun journal de caisse ni de banque."
 
 #. module: l10n_fr_ereporting
 #: model:ir.model.fields.selection,name:l10n_fr_ereporting.selection__fr_ereporting__transmission_type__initial
@@ -635,6 +683,11 @@ msgstr "Facture"
 #: model:ir.model.fields,field_description:l10n_fr_ereporting.field_fr_ereporting_payment__move_invoice_date
 msgid "Invoice Date"
 msgstr "Date de facture"
+
+#. module: l10n_fr_ereporting
+#: model:ir.model,name:l10n_fr_ereporting.model_fr_einvoicing_event
+msgid "Invoice Event"
+msgstr "Événement de facture"
 
 #. module: l10n_fr_ereporting
 #: model:ir.model.fields,field_description:l10n_fr_ereporting.field_fr_ereporting__move_ids
@@ -656,6 +709,16 @@ msgstr "Pièce comptable"
 #: model:ir.actions.act_window,name:l10n_fr_ereporting.account_move_line_action
 msgid "Journal Items"
 msgstr "Écritures comptables"
+
+#. module: l10n_fr_ereporting
+#: model:ir.model.fields,field_description:l10n_fr_ereporting.field_fr_ereporting__last_event_id
+msgid "Last Event"
+msgstr "Dernier événement"
+
+#. module: l10n_fr_ereporting
+#: model:ir.model.fields,field_description:l10n_fr_ereporting.field_fr_ereporting__last_event_status
+msgid "Last Event Status"
+msgstr "Statut du dernier événement"
 
 #. module: l10n_fr_ereporting
 #: model:ir.model.fields,field_description:l10n_fr_ereporting.field_fr_ereporting__write_uid
@@ -754,8 +817,8 @@ msgstr "Nombre de messages en échec d'envoi"
 
 #. module: l10n_fr_ereporting
 #: model:ir.model.fields.selection,name:l10n_fr_ereporting.selection__res_company__fr_ctc_ereporting_deadline_days__0
-msgid "On Deadline Day"
-msgstr "Le jour de la date limite"
+msgid "On Deadline Day (not enough for SUPER PDP)"
+msgstr "Le jour de l'échéance (insuffisant pour SUPER PDP)"
 
 #. module: l10n_fr_ereporting
 #. odoo-python
@@ -764,8 +827,8 @@ msgid ""
 "On journal '%(journal)s', the account %(default_account)s is also used on "
 "another bank or cash journal."
 msgstr ""
-"Dans le journal '%(journal)s', le compte %(default_account)s est "
-"également utilisé dans un autre journal de banque ou de caisse."
+"Dans le journal '%(journal)s', le compte %(default_account)s est également "
+"utilisé dans un autre journal de banque ou de caisse."
 
 #. module: l10n_fr_ereporting
 #: model:ir.model.fields,field_description:l10n_fr_ereporting.field_fr_ereporting_payment__date
@@ -824,6 +887,11 @@ msgid "Responsible User"
 msgstr "Utilisateur responsable"
 
 #. module: l10n_fr_ereporting
+#: model:ir.model.fields,field_description:l10n_fr_ereporting.field_fr_ereporting__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Erreur d'envoi SMS"
+
+#. module: l10n_fr_ereporting
 #. odoo-python
 #: code:addons/l10n_fr_ereporting/models/fr_ereporting.py:0
 msgid "Sale Lock Date updated to %s."
@@ -867,6 +935,11 @@ msgstr "Date de début"
 #: model:ir.model.fields,field_description:l10n_fr_ereporting.field_fr_ereporting__state
 msgid "State"
 msgstr "État"
+
+#. module: l10n_fr_ereporting
+#: model:ir.model.fields,field_description:l10n_fr_ereporting.field_fr_ereporting__last_event_decoration
+msgid "Status Decoration"
+msgstr "Décoration de statut"
 
 #. module: l10n_fr_ereporting
 #: model:ir.model.fields,help:l10n_fr_ereporting.field_fr_ereporting__activity_state
@@ -935,8 +1008,7 @@ msgstr "Type de l'activité-alerte sur l'enregistrement."
 #: model:ir.model.fields,field_description:l10n_fr_ereporting.field_res_company__fr_ctc_ereporting_update_lock_dates
 #: model:ir.model.fields,field_description:l10n_fr_ereporting.field_res_config_settings__fr_ctc_ereporting_update_lock_dates
 msgid "Update Lock Date when e-Reporting is Sent"
-msgstr ""
-"Mise à jour de la date de verrouillage lors de l'envoi du e-reporting"
+msgstr "Mise à jour de la date de verrouillage lors de l'envoi du e-reporting"
 
 #. module: l10n_fr_ereporting
 #: model:ir.model.fields,field_description:l10n_fr_ereporting.field_fr_ereporting_transaction__vat_amount
@@ -949,6 +1021,14 @@ msgstr "Montant de TVA"
 #: model:ir.model.fields,field_description:l10n_fr_ereporting.field_fr_ereporting_transaction_rate__vat_exigibility
 msgid "VAT Exigibility"
 msgstr "Exigibilité de la TVA"
+
+#. module: l10n_fr_ereporting
+#. odoo-python
+#: code:addons/l10n_fr_ereporting/models/fr_ereporting.py:0
+msgid "VAT Number is not set on partner '%(partner)s' (invoice %(invoice)s)."
+msgstr ""
+"Le numéro de TVA n'est pas défini sur le partenaire '%(partner)s' (facture "
+"%(invoice)s)."
 
 #. module: l10n_fr_ereporting
 #: model:ir.model.fields,field_description:l10n_fr_ereporting.field_fr_ereporting__vat_periodicity
@@ -1005,9 +1085,9 @@ msgid ""
 "1st, May 1st, July 1st, September 1st or November 1st (first day of a two-"
 "month period)."
 msgstr ""
-"Quand le champ 'Périodicité de la TVA' est vide, la date de début doit "
-"être le 1er janvier, le 1er mars, le 1er mai, le 1er juillet, le 1er "
-"septembre ou le 1er novembre (premier jour d'une période de deux mois)."
+"Quand le champ 'Périodicité de la TVA' est vide, la date de début doit être "
+"le 1er janvier, le 1er mars, le 1er mai, le 1er juillet, le 1er septembre ou "
+"le 1er novembre (premier jour d'une période de deux mois)."
 
 #. module: l10n_fr_ereporting
 #. odoo-python
@@ -1016,9 +1096,8 @@ msgid ""
 "When VAT Periodicity is Monthly, the start date of a Payments e-Reporting "
 "must be the first day of a month."
 msgstr ""
-"Quand la périodicité de la TVA est mensuelle, la date de début d'un "
-"e-reporting des paiements doit correspondre au premier jour du "
-"mois."
+"Quand la périodicité de la TVA est mensuelle, la date de début d'un e-"
+"reporting des paiements doit correspondre au premier jour du mois."
 
 #. module: l10n_fr_ereporting
 #. odoo-python
@@ -1027,9 +1106,9 @@ msgid ""
 "When VAT Periodicity is Monthly, the start date of a Transactions e-"
 "Reporting must be the first day of a month, the 11th or the 21st."
 msgstr ""
-"Quand la périodicité de la TVA est mensuelle, la date de début d'un "
-"e-reporting des transactions doit correspondre au premier jour du "
-"mois, au 11 ou au 21."
+"Quand la périodicité de la TVA est mensuelle, la date de début d'un e-"
+"reporting des transactions doit correspondre au premier jour du mois, au 11 "
+"ou au 21."
 
 #. module: l10n_fr_ereporting
 #. odoo-python
@@ -1060,9 +1139,9 @@ msgid ""
 "return module for France."
 msgstr ""
 "Vous n'utilisez pas le module OCA de déclaration de TVA pour la France dans "
-"la société '%s'. Le module communautaire de e-reporting pour la "
-"France implique que vous utilisiez le module OCA de déclaration de TVA pour "
-"la France."
+"la société '%s'. Le module communautaire de e-reporting pour la France "
+"implique que vous utilisiez le module OCA de déclaration de TVA pour la "
+"France."
 
 #. module: l10n_fr_ereporting
 #. odoo-python
@@ -1074,11 +1153,11 @@ msgid ""
 "VAT number in Odoo. Please add the VAT number of this partner in Odoo and "
 "try again."
 msgstr ""
-"Vous essayez de valider la facture '%(move)s', qui a une position "
-"fiscale 'Intra-UE B2B', or ce type de position fiscale exige que le "
-"client/fournisseur ait un numéro de TVA. Or, le partenaire "
-"'%(partner)s' n'a pas de numéro de TVA dans Odoo. Veuillez ajouter "
-"le numéro de TVA de ce partenaire dans Odoo, puis réessayez."
+"Vous essayez de valider la facture '%(move)s', qui a une position fiscale "
+"'Intra-UE B2B', or ce type de position fiscale exige que le client/"
+"fournisseur ait un numéro de TVA. Or, le partenaire '%(partner)s' n'a pas de "
+"numéro de TVA dans Odoo. Veuillez ajouter le numéro de TVA de ce partenaire "
+"dans Odoo, puis réessayez."
 
 #. module: l10n_fr_ereporting
 #. odoo-python
@@ -1087,8 +1166,8 @@ msgid ""
 "You cannot delete '%(move)s' because it is used in e-reporting "
 "'%(reporting)s'."
 msgstr ""
-"Vous ne pouvez pas supprimer '%(move)s' car elle est utilisée dans le "
-"e-reporting '%(reporting)s'."
+"Vous ne pouvez pas supprimer '%(move)s' car elle est utilisée dans le e-"
+"reporting '%(reporting)s'."
 
 #. module: l10n_fr_ereporting
 #. odoo-python
@@ -1096,12 +1175,13 @@ msgstr ""
 msgid ""
 "You cannot go back to draft because the flow '%s' has already been sent."
 msgstr ""
-"Vous ne pouvez pas revenir à l'état brouillon car le flux '%s' a déjà "
-"été envoyé."
+"Vous ne pouvez pas revenir à l'état brouillon car le flux '%s' a déjà été "
+"envoyé."
 
 #. module: l10n_fr_ereporting
 #: model:ir.model.fields,field_description:l10n_fr_ereporting.field_account_bank_statement_line__fr_ereporting_id
 #: model:ir.model.fields,field_description:l10n_fr_ereporting.field_account_move__fr_ereporting_id
+#: model:ir.model.fields,field_description:l10n_fr_ereporting.field_fr_einvoicing_event__fr_ereporting_id
 #: model_terms:ir.ui.view,arch_db:l10n_fr_ereporting.view_move_form
 msgid "e-Reporting"
 msgstr "e-Reporting"
@@ -1111,6 +1191,17 @@ msgstr "e-Reporting"
 #: code:addons/l10n_fr_ereporting/models/res_company.py:0
 msgid "e-Reporting sent by the scheduled action."
 msgstr "e-reporting envoyé par l'action planifiée."
+
+#. module: l10n_fr_ereporting
+#: model:ir.model.fields,field_description:l10n_fr_ereporting.field_fr_einvoicing_flow__ereporting_id
+#: model:ir.model.fields,field_description:l10n_fr_ereporting.field_fr_einvoicing_flow__ereporting_ids
+msgid "eReporting"
+msgstr "e-Reporting"
+
+#. module: l10n_fr_ereporting
+#: model_terms:ir.ui.view,arch_db:l10n_fr_ereporting.fr_ereporting_form
+msgid "eReporting Data"
+msgstr "Données e-Reporting"
 
 #. module: l10n_fr_ereporting
 #: model:ir.model,name:l10n_fr_ereporting.model_fr_ereporting_transaction
