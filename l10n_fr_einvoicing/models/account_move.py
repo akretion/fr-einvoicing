@@ -931,3 +931,139 @@ class AccountMove(models.Model):
         if self.fr_directory_partner_entity_type == "public":
             res.append({"BT-21": "ADN", "BT-22": "B2G"})
         return res
+
+    def _fr_ctc_in_invoice_import_post_process(self, flow_vals, result):
+        self.ensure_one()
+        assert self.move_type in ("in_invoice", "in_refund")
+        log_obj = self.env["fr.einvoicing.log"]
+        if self.company_id.fr_ctc_event_auto_send_in_hand:
+            event = self._fr_ctc_create_simple_event("in_hand")
+            msg = (
+                f"In hand event ID {event.id} successfully created "
+                f"for invoice {self.display_name} ID {self.id}"
+            )
+            log_obj._info_log(result, msg)
+        if (
+            self.move_type == "in_invoice"
+            and self.invoice_type_code == "384"
+            and self.partner_id
+            and "data_dict" in flow_vals
+            and isinstance(flow_vals["data_dict"], dict)
+        ):
+            data_dict = flow_vals["data_dict"]
+            if (
+                len(data_dict.get("BG-3", [])) == 1
+                and isinstance(data_dict["BG-3"][0], dict)
+                and data_dict["BG-3"][0].get("BT-25")
+            ):
+                prev_invoice_number = data_dict["BG-3"][0]["BT-25"]
+                domain = [
+                    ("company_id", "=", self.company_id.id),
+                    ("move_type", "=", "in_invoice"),
+                    ("commercial_partner_id", "=", self.commercial_partner_id.id),
+                    ("ref", "=", prev_invoice_number),
+                    ("fr_einvoicing_flow_id", "!=", False),
+                ]
+                prev_invoice = self.search(domain, limit=1)
+                if prev_invoice:
+                    msg = (
+                        f"Vendor bill {self.display_name} (ID {self.id}) "
+                        f"is a corrective invoice: it is supposed to replace "
+                        f"invoice {prev_invoice.display_name} (ID {prev_invoice.id})"
+                        f"which is currently in state '{prev_invoice.state}'"
+                    )
+                    log_obj._info_log(result, msg)
+                    if prev_invoice.state == "draft":
+                        prev_invoice.with_context(
+                            by_pass_refusal_event_wizard=True
+                        ).button_cancel()
+                        cancel_event = prev_invoice._fr_ctc_create_simple_event(
+                            "cancelled", post_message=False
+                        )
+                        prev_invoice.message_post(
+                            body=Markup(
+                                self.env._(
+                                    "Following the reception of the corrective "
+                                    "vendor bill "
+                                    "<a href=# data-oe-model=account.move "
+                                    "data-oe-id=%(move_id)s>%(move_name)s</a> which "
+                                    "is supposed to replace this vendor bill, "
+                                    "it has been automatically cancelled by Odoo and a "
+                                    "<a href=# data-oe-model=fr.einvoicing.event "
+                                    "data-oe-id=%(event_id)s>cancel event</a> "
+                                    "has been created.",
+                                    move_id=self.id,
+                                    move_name=self.display_name,
+                                    event_id=cancel_event.id,
+                                )
+                            )
+                        )
+                        self.message_post(
+                            body=Markup(
+                                self.env._(
+                                    "This is a <strong>corrective invoice</strong> "
+                                    "which is supposed to replace invoice "
+                                    "<a href=# data-oe-model=account.move "
+                                    "data-oe-id=%(prev_invoice_id)s>"
+                                    "%(prev_invoice_name)s</a>. "
+                                    "That vendor bill has been cancelled and a "
+                                    "<a href=# data-oe-model=fr.einvoicing.event "
+                                    "data-oe-id=%(event_id)s>cancel event</a> "
+                                    "has been issued.",
+                                    prev_invoice_id=prev_invoice.id,
+                                    prev_invoice_name=prev_invoice.display_name,
+                                    event_id=cancel_event.id,
+                                )
+                            )
+                        )
+                    elif prev_invoice.state == "cancel":
+                        self.message_post(
+                            body=Markup(
+                                self.env._(
+                                    "This is a corrective invoice which is supposed to "
+                                    "replace invoice "
+                                    "<a href=# data-oe-model=account.move "
+                                    "data-oe-id=%(prev_invoice_id)s>"
+                                    "%(prev_invoice_name)s</a> "
+                                    "and this vendor bill is already cancelled.",
+                                    prev_invoice_id=prev_invoice.id,
+                                    prev_invoice_name=prev_invoice.display_name,
+                                )
+                            )
+                        )
+                    elif prev_invoice.state == "posted":
+                        self.message_post(
+                            body=Markup(
+                                self.env._(
+                                    "This is a <strong>corrective invoice</strong> "
+                                    "which is supposed to replace invoice "
+                                    "<a href=# data-oe-model=account.move "
+                                    "data-oe-id=%(prev_invoice_id)s>"
+                                    "%(prev_invoice_name)s</a> "
+                                    "but this vendor bill is posted.",
+                                    prev_invoice_id=prev_invoice.id,
+                                    prev_invoice_name=prev_invoice.display_name,
+                                )
+                            )
+                        )
+
+                else:
+                    msg = (
+                        f"Vendor bill {self.display_name} (ID {self.id}) is "
+                        f"a corrective invoice but no vendor bill was found "
+                        f"in odoo with domain {domain}"
+                    )
+                    log_obj._info_log(result, msg)
+                    self.message_post(
+                        body=Markup(
+                            self.env._(
+                                "This is a <strong>corrective invoice</strong> "
+                                "which is supposed to "
+                                "replace invoice number "
+                                "<strong>%(prev_invoice_number)s</strong>, "
+                                "but no vendor bill was found in Odoo "
+                                "for the same vendor with that reference.",
+                                prev_invoice_number=prev_invoice_number,
+                            )
+                        )
+                    )

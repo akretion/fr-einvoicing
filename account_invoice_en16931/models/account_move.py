@@ -120,7 +120,7 @@ class AccountMove(models.Model):
         "these attachments are added as additional attachments of the PDF.",
     )
 
-    @api.depends("move_type", "invoice_line_ids")
+    @api.depends("move_type")
     def _compute_invoice_type_code(self):
         # sale module
         has_is_downpayment = hasattr(self.env["account.move.line"], "is_downpayment")
