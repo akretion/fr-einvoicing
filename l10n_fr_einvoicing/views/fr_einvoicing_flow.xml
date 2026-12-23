@@ -220,6 +220,13 @@
                         string="Process"
                         groups="account.group_account_invoice"
                     />
+                    <button
+                        name="back2created_button"
+                        type="object"
+                        string="Back to Created"
+                        groups="account.group_account_invoice"
+                        confirm="Are you sure you want to go back to Created?"
+                    />
                 </header>
                 <field name="identifier" decoration-bf="1" />
                 <field

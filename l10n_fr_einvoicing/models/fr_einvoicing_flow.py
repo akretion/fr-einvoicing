@@ -1399,8 +1399,20 @@ class FrEinvoicingFlow(models.Model):
         log_obj._create_log(result)
 
     def back2created_button(self):
-        self.ensure_one()
-        assert self.state in ("error", "cancel", "generated")
+        for flow in self:
+            if flow.state not in ("error", "cancel", "generated", "downloaded"):
+                raise UserError(
+                    self.env._(
+                        "You cannot set back to created flow '%(flow)s' because "
+                        "it is in state '%(flow_state)s'. It is only possible "
+                        "on flows in state 'Error', 'Cancelled', 'Generated' "
+                        "or 'Downloaded'.",
+                        flow=flow.display_name,
+                        flow_state=dict(
+                            flow._fields["state"]._description_selection(self.env)
+                        ).get(flow.state),
+                    )
+                )
         self.sudo().write(
             {
                 "state": "created",
