@@ -96,9 +96,10 @@ class FrEinvoicingFlow(models.Model):
                 )
             else:
                 scenario = "created"
-                msg = (
-                    f"Invoice {invoice.display_name} ID {invoice.id} successfully "
-                    "created"
+                msg = self.env._(
+                    "Invoice %(invoice)s ID %(invoice_id)s successfully created",
+                    invoice=invoice.display_name,
+                    invoice_id=invoice.id,
                 )
                 self.env["fr.einvoicing.log"]._info_log(result, msg)
                 if self.syntax == "Factur-X":
