@@ -816,6 +816,12 @@ msgstr ""
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "Correction not written, Odoo refuses it: %s. Nothing has been changed."
+msgstr "Correction non enregistrée, refusée par Odoo : %s. Rien n'a été modifié."
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/res_company.py:0
 msgid "Country is not set on company '%s'."
 msgstr "Le pays n'est pas défini pour la société '%s'."
@@ -2698,6 +2704,20 @@ msgstr "Le SIREN <strong>%s</strong> est invalide : il a été retiré."
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
 msgid ""
+"SIREN and SIRET emptied: the SIREN does not match the French VAT number %s, "
+"which is kept."
+msgstr "SIREN et SIRET vidés : le SIREN ne correspond pas au numéro de TVA français %s, qui est gardé."
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "SIREN and SIRET emptied: the SIREN is not valid (wrong check digit)."
+msgstr "SIREN et SIRET vidés : le SIREN n'est pas valide (clé fausse)."
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid ""
 "SIREN currently configured on partner '%(partner)s' is %(siren)s, which is "
 "different from the SIREN previously used to query the directory "
 "(%(fr_directory_siren)s). It means that a user changed the SIREN on this "
@@ -2787,6 +2807,24 @@ msgstr ""
 "'%(partner)s' est %(siret)s, ce qui diffère du SIRET précédemment utilisé "
 "pour interroger l'annuaire (%(fr_directory_siret)s). Le SIRET ne doit pas "
 "être modifié pour les partenaires du secteur public."
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "SIRET emptied: it is not a SIRET of the SIREN %s."
+msgstr "SIRET vidé : ce n'est pas un SIRET du SIREN %s."
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "SIRET emptied: it is not valid (wrong check digit or format)."
+msgstr "SIRET vidé : il n'est pas valide (clé ou format faux)."
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "SIRET emptied: it is not valid and it does not contain a valid SIREN."
+msgstr "SIRET vidé : il n'est pas valide et ne contient pas de SIREN valide."
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
@@ -3501,3 +3539,45 @@ msgstr "✅ Inscription réussie à la Palteforme Agréée"
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.onboarding_failure
 msgid "❌ Accredited Platform Onboarding Failed"
 msgstr "❌ Échec de l'inscription à la Plateforme Agréée"
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "%(action)s Old value(s), to restore if needed: %(old)s."
+msgstr "%(action)s Ancienne(s) valeur(s), à remettre si besoin : %(old)s."
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "SIREN %(siren)s set from the SIRET %(siret)s."
+msgstr "SIREN %(siren)s repris du SIRET %(siret)s."
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "The SIRET %(siret)s and the French VAT number %(vat)s do not match: the SIREN has not been filled. Nothing has been changed."
+msgstr "Le SIRET %(siret)s et le numéro de TVA français %(vat)s ne correspondent pas : le SIREN n'a pas été rempli. Rien n'a été modifié."
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "VAT"
+msgstr "TVA"
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "VAT number emptied: it is not valid (wrong check digits or format)."
+msgstr "Numéro de TVA vidé : il n'est pas valide (clé ou format faux)."
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "VAT number emptied: it is not valid, but the SIREN it contains, %s, is valid and has been set."
+msgstr "Numéro de TVA vidé : il n'est pas valide, mais le SIREN qu'il contient, %s, est valide et a été repris."
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "VAT number emptied: python-stdnum cannot check it (no country code, or a country it does not know)."
+msgstr "Numéro de TVA vidé : python-stdnum ne sait pas le vérifier (pas de code pays, ou pays qu'il ne connaît pas)."

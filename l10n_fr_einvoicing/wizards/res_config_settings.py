@@ -5,7 +5,6 @@
 import logging
 
 from odoo import fields, models
-from odoo.exceptions import UserError
 
 from ..models.res_partner import (
     DEFAULT_UPDATE_PARTNER_IF_OLDER_THAN_DAYS,
@@ -113,13 +112,18 @@ class ResConfigSettings(models.TransientModel):
         return action
 
     def fr_ctc_check_siren_siret_vat_button(self):
-        raise UserError(self.env._("Not ported to Odoo 20 yet"))
         domain = [
-            ("l10n_fr_siren", "!=", False),  # would need improvement on l10n_fr_siret
+            ("additional_identifiers", "!=", False),
             ("parent_id", "=", False),
         ]
         partners = (
-            self.env["res.partner"].with_context(active_test=False).search(domain)
+            self.env["res.partner"]
+            .with_context(active_test=False)
+            .search(domain)
+            .filtered(
+                lambda p: p._get_additional_identifier("FR_SIRET")
+                or p._get_additional_identifier("FR_SIREN")
+            )
         )
         logger.info("Start to check SIREN/SIRET/VAT on %s partners", len(partners))
         bad_partner_ids = set()
