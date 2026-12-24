@@ -746,6 +746,12 @@ msgstr ""
 
 #. module: l10n_fr_einvoicing
 #. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "Correction not written, Odoo refuses it: %s. Nothing has been changed."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/res_company.py:0
 msgid "Country is not set on company '%s'."
 msgstr ""
@@ -2524,6 +2530,20 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
 msgid ""
+"SIREN and SIRET emptied: the SIREN does not match the French VAT number %s, "
+"which is kept."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "SIREN and SIRET emptied: the SIREN is not valid (wrong check digit)."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid ""
 "SIREN currently configured on partner '%(partner)s' is %(siren)s, which is "
 "different from the SIREN previously used to query the directory "
 "(%(fr_directory_siren)s). It means that a user changed the SIREN on this "
@@ -2592,6 +2612,24 @@ msgid ""
 "%(siret)s, which is different from SIRET previously used to query the "
 "directory (%(fr_directory_siret)s). SIRET should not be changed on public-"
 "sector partners."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "SIRET emptied: it is not a SIRET of the SIREN %s."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "SIRET emptied: it is not valid (wrong check digit or format)."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "SIRET emptied: it is not valid and it does not contain a valid SIREN."
 msgstr ""
 
 #. module: l10n_fr_einvoicing
@@ -3236,4 +3274,46 @@ msgstr ""
 #. module: l10n_fr_einvoicing
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.onboarding_failure
 msgid "❌ Accredited Platform Onboarding Failed"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "%(action)s Old value(s), to restore if needed: %(old)s."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "SIREN %(siren)s set from the SIRET %(siret)s."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "The SIRET %(siret)s and the French VAT number %(vat)s do not match: the SIREN has not been filled. Nothing has been changed."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "VAT"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "VAT number emptied: it is not valid (wrong check digits or format)."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "VAT number emptied: it is not valid, but the SIREN it contains, %s, is valid and has been set."
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/res_partner.py:0
+msgid "VAT number emptied: python-stdnum cannot check it (no country code, or a country it does not know)."
 msgstr ""

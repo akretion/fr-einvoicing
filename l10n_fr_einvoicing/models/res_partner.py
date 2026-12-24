@@ -6,18 +6,50 @@ import logging
 from datetime import timedelta
 
 from markupsafe import Markup
+from stdnum import vatin
+from stdnum.exceptions import InvalidComponent
+from stdnum.exceptions import ValidationError as NumberError
 from stdnum.fr.siren import is_valid as siren_is_valid
 from stdnum.fr.siret import is_valid as siret_is_valid
-from stdnum.vatin import is_valid as vat_is_valid
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools import html2plaintext
 
 logger = logging.getLogger(__name__)
 
 DEFAULT_UPDATE_PARTNER_IF_OLDER_THAN_DAYS = 30
 DEFAULT_UPDATE_PRIVATE_INACTIVE_PARTNER_IF_OLDER_THAN_DAYS = 5
 SUPERPDP_SANDBOX_SIREN = ("000000001", "000000002")
+# SIREN of the French State (« État ») used to invoice the State services through
+# Chorus Pro: the VAT number of each ministry or agency is another one
+STATE_SIREN = "110002011"
+# SIRET of a partner with a SIREN and no NIC, as found in data migrated from older
+# versions. Odoo 20 refuses to write it, but it is not an error to be reported
+MASKED_NIC = "*****"
+
+
+def _no_spaces(value):
+    return value and "".join(x for x in value if not x.isspace()) or False
+
+
+def _vat_status(vat):
+    """« valid », « invalid » (python-stdnum checks the number of this country and
+    it is wrong) or « unknown » (no country code, or a country python-stdnum cannot
+    check: the number is not proved wrong)"""
+    if not vat[:2].isalpha():
+        return "unknown"
+    try:
+        # Validator of the country (same lookup as vatin.validate)
+        vatin._get_cc_module(vat[:2])
+    except InvalidComponent:
+        return "unknown"
+    try:
+        vatin.validate(vat)
+    except NumberError:
+        return "invalid"
+    return "valid"
+
 
 try:
     from pyfrctc import (
@@ -698,261 +730,293 @@ class ResPartner(models.Model):
 
     def _fr_directory_check_siren_siret_vat(self):  # noqa: C901
         """Called by method of res.config.settings
-        Returns True if the partner has been modified.
-        Return False if no change occured or it is only the removal of spaces
-        This method is pretty complex: the aim is to cleanup all bad data
-        that could have accumulated over the years despite the constraints
-        and remove spaces (if not done right during upgrades)
+        Returns True if something was emptied, rewritten, filled or is to be
+        checked (the partner is listed).
+
+        SIREN and SIRET are the entries FR_SIREN and FR_SIRET of
+        additional_identifiers (there is no NIC field any more).
+
+        A value proved wrong is emptied; before each emptying, the old values and
+        the reason are posted in the chatter of the partner, to restore them if
+        needed. Not emptied:
+        - a foreign VAT next to a French SIREN (establishment in France of a foreign
+          company);
+        - the State SIREN 110002011 (Chorus Pro) with the VAT of a ministry;
+        - a SIRET « 123456789***** » (SIREN without NIC) of the SIREN of the partner;
+        - a SIREN because of the SIRET: a SIRET which is not a SIRET of the SIREN is
+          emptied; it only fills an empty SIREN.
+        A VAT in small letters or with spaces is normalised. The write never makes
+        the button fail: a correction refused by Odoo is reported instead.
         """
         self.ensure_one()
-        raise UserError(self.env._("Not ported to Odoo 20 yet"))
-        ini_siren = self._get_siren()
-        siren = ini_siren and "".join(x for x in ini_siren if not x.isspace()) or False
-        ini_nic = self._get_nic()
-        nic = ini_nic and "".join(x for x in ini_nic if not x.isspace()) or False
+        identifiers = dict(self.additional_identifiers or {})
+        ini_siren = identifiers.get("FR_SIREN") or False
+        ini_siret = identifiers.get("FR_SIRET") or False
         ini_vat = self.vat
-        ini_siret = self._get_siret()
-        siret = ini_siret and "".join(x for x in ini_siret if not x.isspace()) or False
-        if ini_siren in ("000000001", "000000002") or ini_vat in (
+        if ini_siren in SUPERPDP_SANDBOX_SIREN or ini_vat in (
             "FR42000000001",
             "FR43000000002",
         ):
             logger.info(
-                f"Partner {self.display_name} is a SUPERPDP demo "
-                f"partner. No change."
+                f"Partner {self.display_name} is a SUPERPDP demo partner. No change."
             )
             return False
+        _ = self.env._
+        siren = _no_spaces(ini_siren)
+        siret = _no_spaces(ini_siret)
         vals = {}
-        msgs = []
-        if ini_vat and ini_vat != "/":
-            vat = "".join(x for x in ini_vat if not x.isspace()).upper() or False
+        # (action, [(field, old value)]): posted before the write
+        traces = []
+        # Posted once, nothing written
+        reports = []
+
+        def olds(*names):
+            values = {"SIREN": ini_siren, "SIRET": ini_siret}
+            return [(name, values[name]) for name in names if values[name]]
+
+        # VAT
+        vat = False
+        vat_valid = False
+        if ini_vat:
+            vat = (_no_spaces(ini_vat) or "").upper() or False
             if not vat:
+                # Spaces only
                 vals["vat"] = False
+            elif vat == "/":
+                if vat != ini_vat:
+                    vals["vat"] = vat
             else:
-                if vat == "/" or vat_is_valid(vat):
-                    if ini_vat != vat:
-                        vals["vat"] = vat
-                        logger.info(
-                            f"Spaces removed in VAT {vat} on partner "
-                            f"{self.display_name}"
-                        )
-                else:
-                    siren_from_vat = vat[4:]
-                    if (
-                        vat.startswith("FR")
-                        and siren_is_valid(siren_from_vat)
-                        and not siren
-                    ):
-                        vals.update({"siren": siren_from_vat, "vat": False})
-                        msgs.append(
-                            self.env._(
-                                "VAT <strong>%(vat)s</strong> is not valid "
-                                "but it contains a valid SIREN "
-                                "<strong>%(siren)s</strong>. VAT has been removed "
-                                "and SIREN has been set.",
-                                vat=vat,
-                                siren=siren_from_vat,
-                            )
-                        )
-                        vat = False
-                        siren = siren_from_vat
-                    else:
-                        vals["vat"] = False
-                        msgs.append(
-                            self.env._(
-                                "VAT <strong>%s</strong> is not valid: "
-                                "it has been <strong>removed</strong>.",
-                                vat,
-                            )
-                        )
-                        vat = False
-        if ini_siren:
-            if not siren:
-                if not siret:
-                    vals.update({"siren": False, "nic": False})
-                    siren = nic = False
-            else:
-                if not siren_is_valid(siren):
-                    vals.update({"siren": False, "nic": False})
-                    msgs.append(
-                        self.env._(
-                            "SIREN <strong>%s</strong> is invalid: "
-                            "it has been removed.",
-                            siren,
-                        )
-                    )
-                    siren = nic = False
-                elif (
-                    ini_vat
-                    and ini_vat != "/"
-                    and vat
-                    and vat != "/"
-                    and vat_is_valid(vat)
-                ):
-                    if vat.startswith("FR"):
-                        if not vat.endswith(siren):
-                            vals.update({"siren": False, "nic": False})
-                            # I decided to reset SIREN rather than VAT.
-                            # Anyway, we can't know which of the 2 information
-                            # is right. If the SIREN was right and the VAT was
-                            # wrong, the user can get the removed SIREN
-                            # in the chatter and update the partner.
-                            msgs.append(
-                                self.env._(
-                                    "SIREN <strong>%(siren)s</strong> is not "
-                                    "consistent with VAT <strong>%(vat)s</strong>: "
-                                    "<strong>SIREN has been removed</strong>.",
-                                    siren=siren,
-                                    vat=vat,
+                status = _vat_status(vat)
+                if status == "invalid":
+                    vals["vat"] = False
+                    if vat.startswith("FR") and not siren and siren_is_valid(vat[4:]):
+                        siren = vat[4:]
+                        action = (
+                            Markup(
+                                _(
+                                    "VAT number emptied: it is not valid, but the "
+                                    "SIREN it contains, %s, is valid and has been "
+                                    "set."
                                 )
                             )
-                            siren = nic = False
+                            % siren
+                        )
                     else:
-                        vals["vat"] = False
-                        msgs.append(
-                            self.env._(
-                                "The entity has a valid SIREN (%(siren)s)"
-                                "but its VAT number (%(vat)s) "
-                                "doesn't start with 'FR', so it's VAT "
-                                "number has been removed.",
-                                siren=siren,
-                                vat=vat,
+                        action = Markup(
+                            _(
+                                "VAT number emptied: it is not valid (wrong check "
+                                "digits or format)."
                             )
                         )
-                        vat = False
-
-            if siren and siren_is_valid(siren) and ini_siren != siren:
-                vals["siren"] = siren
-                logger.info(
-                    f"Spaces removed in SIREN {siren} on partner {self.display_name}"
-                )
-
-            if siren and ini_nic and "nic" not in vals:
-                ini_siret = self.siret
-                siret = (
-                    ini_siret
-                    and "".join(x for x in ini_siret if not x.isspace())
-                    or False
-                )
-                if nic:
-                    siret_from_siren_nic = siren + nic
-                    if not siret_is_valid(siret_from_siren_nic):
-                        vals["nic"] = False
-                        msgs.append(
-                            self.env._(
-                                "NIC <strong>%s</strong> has been "
-                                "<strong>removed</strong>.",
-                                self.nic,
-                            )
-                        )
-                        nic = False
-                    elif siret != siret_from_siren_nic:
-                        # This will re-build proper siret
-                        vals["nic"] = nic
-                        msgs.append(
-                            self.env._(
-                                "SIRET (%(ini_siret)s) was inconsistent with "
-                                "SIREN (%(siren)s) and NIC (%(nic)s). "
-                                "SIRET has been re-written to "
-                                "<strong>%(new_siret)s</strong>.",
-                                ini_siret=ini_siret,
-                                siren=siren,
-                                nic=nic,
-                                new_siret=siret_from_siren_nic,
-                            )
-                        )
-                    elif ini_nic != nic:
-                        vals["nic"] = nic
+                    traces.append((action, [(_("VAT"), ini_vat)]))
+                    vat = False
+                elif status == "valid":
+                    vat_valid = True
+                    if vat != ini_vat:
+                        vals["vat"] = vat
                 else:
-                    vals["nic"] = False
-        # now we go from siret to siren/nic
-        # but we only have to handle the case where siren and nic
-        # are not set (case when you install l10n_fr_siret after
-        # go-live and at the time where there was no post-install scripts
-        # CAUTION with siret = '792377731*****'
-        if ini_siret and "siren" not in vals and "nic" not in vals:
-            if not siret:
-                vals.update({"siren": False, "nic": False})
-            else:
-                if siret_is_valid(siret):
-                    siren_from_siret = siret[:9]
-                    nic_from_siret = siret[9:]
-                    if siren and siren != siren_from_siret:
-                        # we don't know what is the right value between siren
-                        # and siren extracted from siret, so reset both
-                        vals.update(
-                            {"siren": False, "nic": False}
-                        )  # it will update siret
-                        msgs.append(
-                            self.env._(
-                                "SIRET (%(siret)s) was inconsistent with SIREN "
-                                "(%(siren)s) and NIC (%(nic)s). "
-                                "The 3 fields have been emptied.",
-                                siret=siret,
-                                siren=siren,
-                                nic=nic,
+                    vals["vat"] = False
+                    traces.append(
+                        (
+                            Markup(
+                                _(
+                                    "VAT number emptied: python-stdnum cannot check "
+                                    "it (no country code, or a country it does not "
+                                    "know)."
+                                )
+                            ),
+                            [(_("VAT"), ini_vat)],
+                        )
+                    )
+                    vat = False
+
+        def vat_mismatch(a_siren):
+            return (
+                vat_valid
+                and vat.startswith("FR")
+                and not vat.endswith(a_siren)
+                and a_siren != STATE_SIREN
+            )
+
+        # SIREN
+        siren_emptied = False
+        if siren:
+            action = False
+            if not siren_is_valid(siren):
+                action = Markup(
+                    _(
+                        "SIREN and SIRET emptied: the SIREN is not valid (wrong "
+                        "check digit)."
+                    )
+                )
+            elif vat_mismatch(siren):
+                action = (
+                    Markup(
+                        _(
+                            "SIREN and SIRET emptied: the SIREN does not match the "
+                            "French VAT number %s, which is kept."
+                        )
+                    )
+                    % vat
+                )
+            if action:
+                traces.append((action, olds("SIREN", "SIRET")))
+                siren = siret = False
+                siren_emptied = True
+
+        # SIRET: it never empties the SIREN; it fills an empty SIREN, and a SIRET
+        # which is not a SIRET of the SIREN is emptied, its old value posted
+        infos = []
+        if siret and not siren_emptied:
+            masked = siret.endswith(MASKED_NIC)
+            head = siret[:9]
+            full_valid = not masked and siret_is_valid(siret)
+            if not siren:
+                if not siren_is_valid(head):
+                    traces.append(
+                        (
+                            Markup(
+                                _(
+                                    "SIRET emptied: it is not valid and it does not "
+                                    "contain a valid SIREN."
+                                )
+                            ),
+                            olds("SIRET"),
+                        )
+                    )
+                    siret = False
+                elif vat_mismatch(head):
+                    reports.append(
+                        Markup(
+                            _(
+                                "The SIRET %(siret)s and the French VAT number "
+                                "%(vat)s do not match: the SIREN has not been "
+                                "filled. Nothing has been changed."
                             )
                         )
-                    elif nic and nic != nic_from_siret:
-                        vals["nic"] = False
-                        msgs.append(
-                            self.env._(
-                                "SIRET (%(siret)s) was inconsistent with NIC "
-                                "(%(nic)s). NIC has been emptied and "
-                                "SIRET has been updated.",
-                                siret=siret,
-                                nic=nic,
+                        % {"siret": siret, "vat": vat}
+                    )
+                else:
+                    siren = head
+                    infos.append(
+                        Markup(_("SIREN %(siren)s set from the SIRET %(siret)s."))
+                        % {"siren": siren, "siret": siret}
+                    )
+                    if not full_valid:
+                        if not masked:
+                            traces.append(
+                                (
+                                    Markup(
+                                        _(
+                                            "SIRET emptied: it is not valid (wrong "
+                                            "check digit or format)."
+                                        )
+                                    ),
+                                    olds("SIRET"),
+                                )
                             )
-                        )
-                    elif not siren and not nic:
-                        vals.update({"siren": siren_from_siret, "nic": nic_from_siret})
-                        msgs.append(
-                            self.env._(
-                                "SIREN (%(siren)s) and NIC (%(nic)s) have been "
-                                "set from SIRET (%(siret)s).",
-                                siren=siren_from_siret,
-                                nic=nic_from_siret,
-                                siret=siret,
+                        siret = False
+            elif head != siren:
+                traces.append(
+                    (
+                        Markup(_("SIRET emptied: it is not a SIRET of the SIREN %s."))
+                        % siren,
+                        olds("SIRET"),
+                    )
+                )
+                siret = False
+            elif not full_valid and not masked:
+                traces.append(
+                    (
+                        Markup(
+                            _(
+                                "SIRET emptied: it is not valid (wrong check digit "
+                                "or format)."
                             )
+                        ),
+                        olds("SIRET"),
+                    )
+                )
+                siret = False
+
+        if not reports:
+            new_identifiers = dict(identifiers)
+            for key, value in (("FR_SIREN", siren), ("FR_SIRET", siret)):
+                if value:
+                    new_identifiers[key] = value
+                else:
+                    new_identifiers.pop(key, None)
+            if new_identifiers != identifiers:
+                # Odoo refuses to write a masked SIRET, which holds nothing more
+                # than the SIREN
+                if (siret or "").endswith(MASKED_NIC):
+                    new_identifiers.pop("FR_SIRET")
+                vals["additional_identifiers"] = new_identifiers
+
+        if traces or vals:
+            try:
+                with self.env.cr.savepoint():
+                    # The old values are posted before they are emptied
+                    for action, old_values in traces:
+                        self.message_post(
+                            body=Markup(
+                                _(
+                                    "%(action)s Old value(s), to restore if needed: "
+                                    "%(old)s."
+                                )
+                            )
+                            % {
+                                "action": action,
+                                "old": Markup(", ").join(
+                                    Markup("%s <strong>%s</strong>") % (name, value)
+                                    for name, value in old_values
+                                ),
+                            }
                         )
-                    if (
-                        ini_siren
-                        and siren == siren_from_siret
-                        and nic == nic_from_siret
-                        and ini_siret != siret
-                    ):
-                        # just to regen siret without spaces
-                        vals.update({"siren": siren, "nic": nic})
+                    for info in infos:
+                        self.message_post(body=info)
+                    if vals:
                         logger.info(
-                            f"Spaces removed in SIRET {ini_siret} "
-                            f"on partner {self.display_name}"
+                            "Writing %s on partner %s ID %s",
+                            vals,
+                            self.display_name,
+                            self.id,
                         )
-                else:
-                    siren_from_siret = siret[:9]
-                    if siren_from_siret and siren_is_valid(siren_from_siret):
-                        vals.update({"siren": siren_from_siret, "nic": False})
-                        msgs.append(
-                            self.env._(
-                                "Set SIREN to %(siren)s from SIRET %(siret)s.",
-                                siren=siren_from_siret,
-                                siret=siret,
-                            )
+                        self.write(vals)
+            except ValidationError as error:
+                logger.info(
+                    "Check of partner %s ID %s not written: %s",
+                    self.display_name,
+                    self.id,
+                    error,
+                )
+                if not traces:
+                    return False
+                reports.append(
+                    Markup(
+                        _(
+                            "Correction not written, Odoo refuses it: %s. "
+                            "Nothing has been changed."
                         )
-                    else:
-                        vals.update({"siren": False, "nic": False})
-                        msgs.append(
-                            self.env._(
-                                "SIRET %(siret)s is invalid and SIREN extracted from "
-                                "it is invalid too. SIRET has been emptied.",
-                                siret=siret,
-                            )
-                        )
-        if vals:
-            logger.info(f"Writing {vals} on partner {self.display_name} ID {self.id}")
-            self.write(vals)
-            for msg in msgs:
-                self.message_post(body=Markup(msg))
-        return bool(msgs)
+                    )
+                    % str(error)
+                )
+                traces = infos = []
+        if reports:
+            self._fr_directory_check_post_once(reports)
+        return bool(traces or infos or reports)
+
+    def _fr_directory_check_post_once(self, msgs):
+        """Post each message of the check once: a message already in the chatter of
+        the partner is not posted again at the next run."""
+        self.ensure_one()
+        done = {
+            html2plaintext(body or "").strip()
+            for body in self.message_ids.mapped("body")
+        }
+        for msg in msgs:
+            if html2plaintext(msg).strip() not in done:
+                self.message_post(body=msg)
 
     def _fr_directory_should_sync_upon_confirmation(self):
         self.ensure_one()
