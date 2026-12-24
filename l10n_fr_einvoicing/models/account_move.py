@@ -938,9 +938,12 @@ class AccountMove(models.Model):
         log_obj = self.env["fr.einvoicing.log"]
         if self.company_id.fr_ctc_event_auto_send_in_hand:
             event = self._fr_ctc_create_simple_event("in_hand")
-            msg = (
-                f"In hand event ID {event.id} successfully created "
-                f"for invoice {self.display_name} ID {self.id}"
+            msg = self.env._(
+                "In hand event ID %(event_id)s successfully created"
+                " for invoice %(invoice)s ID %(invoice_id)s",
+                event_id=event.id,
+                invoice=self.display_name,
+                invoice_id=self.id,
             )
             log_obj._info_log(result, msg)
         if (
@@ -966,11 +969,16 @@ class AccountMove(models.Model):
                 ]
                 prev_invoice = self.search(domain, limit=1)
                 if prev_invoice:
-                    msg = (
-                        f"Vendor bill {self.display_name} (ID {self.id}) "
-                        f"is a corrective invoice: it is supposed to replace "
-                        f"invoice {prev_invoice.display_name} (ID {prev_invoice.id})"
-                        f"which is currently in state '{prev_invoice.state}'"
+                    msg = self.env._(
+                        "Vendor bill %(invoice)s (ID %(invoice_id)s) is a corrective "
+                        "invoice: it is supposed to replace invoice %(prev_invoice)s "
+                        "(ID %(prev_invoice_id)s) which is currently in state "
+                        "'%(state)s'",
+                        invoice=self.display_name,
+                        invoice_id=self.id,
+                        prev_invoice=prev_invoice.display_name,
+                        prev_invoice_id=prev_invoice.id,
+                        state=prev_invoice.state,
                     )
                     log_obj._info_log(result, msg)
                     if prev_invoice.state == "draft":
@@ -1048,10 +1056,13 @@ class AccountMove(models.Model):
                         )
 
                 else:
-                    msg = (
-                        f"Vendor bill {self.display_name} (ID {self.id}) is "
-                        f"a corrective invoice but no vendor bill was found "
-                        f"in odoo with domain {domain}"
+                    msg = self.env._(
+                        "Vendor bill %(invoice)s (ID %(invoice_id)s) is a corrective "
+                        "invoice but no vendor bill was found in Odoo with domain "
+                        "%(domain)s",
+                        invoice=self.display_name,
+                        invoice_id=self.id,
+                        domain=domain,
                     )
                     log_obj._info_log(result, msg)
                     self.message_post(

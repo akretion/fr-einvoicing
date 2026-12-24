@@ -38,9 +38,9 @@ class AccountInvoiceImport(models.TransientModel):
         if company_fr_dir_line:
             vals["company_fr_directory_line_id"] = company_fr_dir_line.id
             if company_fr_dir_line.state != "active":
-                msg = (
-                    f"Company directory line state is {company_fr_dir_line.state} "
-                    "(should be active)"
+                msg = self.env._(
+                    "Company directory line state is %(state)s (should be active)",
+                    state=company_fr_dir_line.state,
                 )
                 self._warning_log(import_config, msg)
             if company_fr_dir_line.purchase_journal_id:

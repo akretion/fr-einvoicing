@@ -294,23 +294,34 @@ class ResPartner(models.Model):
             except Exception:
                 continue
         if not session:
-            log_obj._error_log(result, "Could not find a company that has access to AP")
+            log_obj._error_log(
+                result, self.env._("Could not find a company that has access to AP")
+            )
             log_obj._create_log(result)
             return
         days_active, days_inactive = self._fr_directory_sync_if_old_get_days(result)
         log_obj._info_log(
             result,
-            f"Start of the directory sync cron using company {company.display_name}.",
+            self.env._(
+                "Start of the directory sync cron using company %(company)s.",
+                company=company.display_name,
+            ),
         )
         log_obj._info_log(
             result,
-            f"Partners with active directory lines with last update date older "
-            f"than {days_active} days will be updated.",
+            self.env._(
+                "Partners with active directory lines with last update date"
+                " older than %(days_active)s days will be updated.",
+                days_active=days_active,
+            ),
         )
         log_obj._info_log(
             result,
-            f"Partners without active directory lines with last update date older "
-            f"than {days_inactive} days will be updated.",
+            self.env._(
+                "Partners without active directory lines with last update "
+                "date older than %(days_inactive)s days will be updated.",
+                days_inactive=days_inactive,
+            ),
         )
         active_domain = [
             ("parent_id", "=", False),
@@ -365,7 +376,7 @@ class ResPartner(models.Model):
         )
         dir_lines_to_update.peppol_status_update()
         logger.info("End of PEPPOL status update")
-        log_obj._info_log(result, "End of the directory sync cron.")
+        log_obj._info_log(result, self.env._("End of the directory sync cron."))
         log_obj._create_log(result)
         logger.info("End of FR eInvoicing directory sync cron")
 
@@ -374,15 +385,23 @@ class ResPartner(models.Model):
         log_obj = self.env["fr.einvoicing.log"]
         partners = self.search(domain)
         log_obj._info_log(
-            result, f"Start to update {len(partners)} partners {partner_type}"
+            result,
+            self.env._(
+                "Start to update %(count)s partners %(partner_type)s",
+                count=len(partners),
+                partner_type=partner_type,
+            ),
         )
         for partner in partners:
             try:
                 partner._fr_directory_sync(session, result)
             except Exception as e:
-                msg = (
-                    f"Directory sync for partner {partner.display_name} "
-                    f"ID {partner.id} failed. Error: {str(e)}"
+                msg = self.env._(
+                    "Directory sync for partner %(partner)s ID "
+                    "%(partner_id)s failed. Error: %(error)s",
+                    partner=partner.display_name,
+                    partner_id=partner.id,
+                    error=str(e),
                 )
                 log_obj._warning_log(result, msg)
 
@@ -409,9 +428,11 @@ class ResPartner(models.Model):
             msg = f"{key} = {days} days"
             if days < 0:
                 days = day_config["default"]
-                msg = (
-                    f"ir.config_parameter {key} ({days}) is negative. "
-                    f"Using default value: {days} days"
+                msg = self.env._(
+                    "ir.config_parameter %(key)s (%(days)s) is negative. "
+                    "Using default value: %(days)s days",
+                    key=key,
+                    days=days,
                 )
                 log_obj._warning_log(result, msg)
             res.append(days)
@@ -439,9 +460,11 @@ class ResPartner(models.Model):
         if err_msg:
             raise UserError(err_msg)
         if siren in SUPERPDP_SANDBOX_SIREN:
-            msg = (
-                f"SUPER PDP demo partner {self.display_name} SIREN {siren} "
-                "is not in the directory"
+            msg = self.env._(
+                "SUPER PDP demo partner %(partner)s SIREN %(siren)s is not "
+                "in the directory",
+                partner=self.display_name,
+                siren=siren,
             )
             log_obj._info_log(result, msg)
             return
@@ -501,9 +524,11 @@ class ResPartner(models.Model):
                     vals["fr_directory_entity_type"] = "no"
         self.write(vals)
         if vals.get("fr_directory_closed"):
-            msg = (
-                f"Partner {self.display_name} ID {self.id} is marked as closed "
-                "in FR directory. Disabling all its directory lines."
+            msg = self.env._(
+                "Partner %(partner)s ID %(partner_id)s is marked as closed "
+                "in FR directory. Disabling all its directory lines.",
+                partner=self.display_name,
+                partner_id=self.id,
             )
             log_obj._warning_log(result, msg)
             self.fr_directory_line_ids.filtered(lambda x: x.state != "disabled").write(
@@ -523,7 +548,11 @@ class ResPartner(models.Model):
             )
             return action
         if vals["fr_directory_entity_type"] == "no":
-            msg = f"Partner {self.display_name} SIREN {siren} is not in the directory."
+            msg = self.env._(
+                "Partner %(partner)s SIREN %(siren)s is not in the directory.",
+                partner=self.display_name,
+                siren=siren,
+            )
             log_obj._info_log(result, msg)
             self.fr_directory_line_ids.filtered(lambda x: x.state != "disabled").write(
                 {"state": "disabled"}
@@ -554,9 +583,12 @@ class ResPartner(models.Model):
                     err=err,
                 )
             ) from err
-        msg = (
-            f"{len(api_dir_lines_dict)} directory lines retreived by API for "
-            f"partner {self.display_name} ID {self.id}"
+        msg = self.env._(
+            "%(count)s directory lines retrieved by API for partner "
+            "%(partner)s ID %(partner_id)s",
+            count=len(api_dir_lines_dict),
+            partner=self.display_name,
+            partner_id=self.id,
         )
         log_obj._info_log(result, msg)
         # Compare with existing lines: create/update/archive
@@ -631,9 +663,16 @@ class ResPartner(models.Model):
         message = msgs and " ".join(msgs) or self.env._("Directory line(s) unchanged.")
         log_obj._info_log(
             result,
-            f"Directory lines of partner {self.display_name} ID {self.id}: "
-            f"{len(to_create_vals_list)} created, {updated_line_count} "
-            f"updated and {len(to_archive_line_ids)} archived.",
+            self.env._(
+                "Directory lines of partner %(partner)s ID %(partner_id)s: "
+                "%(created_count)s created, %(updated_count)s updated and "
+                "%(archived_count)s archived.",
+                partner=self.display_name,
+                partner_id=self.id,
+                created_count=len(to_create_vals_list),
+                updated_count=updated_line_count,
+                archived_count=len(to_archive_line_ids),
+            ),
         )
         action["params"]["message"] = message
         return action
@@ -811,9 +850,9 @@ class ResPartner(models.Model):
                         vals["vat"] = False
                         msgs.append(
                             self.env._(
-                                "The entity has a valid SIREN (%(siren)s)"
+                                "The entity has a valid SIREN (%(siren)s) "
                                 "but its VAT number (%(vat)s) "
-                                "doesn't start with 'FR', so it's VAT "
+                                "doesn't start with 'FR', so its VAT "
                                 "number has been removed.",
                                 siren=siren,
                                 vat=vat,
